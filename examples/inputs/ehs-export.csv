@@ -1,0 +1,15 @@
+Incident register export - Site North
+Exported 30/04/2024
+
+Ref;Date;Unit;Equipment;Title;Description;Severity (site);Actions
+NM-24-001;03/01/2024;Unit 200;P-101B;Pump seal drip;Mechanical seal on P-101B started dripping hexane after restart following seal change. Drip rate approx 1 drop/s. Pump switched to P-101A and isolated.;Low;Seal replaced
+NM-24-002;17/01/2024;Tank farm;TK-12;High level alarm;During transfer from Unit 200 rundown, TK-12 high level alarm came in but operator was on the phone and did not notice for 10 minutes. Level reached 94%. Transfer stopped manually. LT-12 reading checked against dip, gauge was reading 6% low.;Medium;Gauge recalibrated
+NM-24-003;02/02/2024;Unit 300;F-3;Ammonia from filter;"When the contractor opened strainer F-3 for cleaning, ammonia came out. The upstream isolation valve was passing; only one valve had been closed. Contractor stepped back, no injury.";Low;Toolbox talk
+OBS-24-014;09/02/2024;Unit 200;6-PL-2034;Weeping flange;Found flange weeping on 6-PL-2034 near E-201, bolts retorqued.;Low;Closed
+NM-24-005;21/02/2024;Tank farm;TK-07;Hot work permit;Hot work permit issued for welding a support on the roof of TK-07 (gasoline). Gas test done at ground level only, not at the roof vents. Area authority stopped the job when a portable detector alarmed near the vent.;Medium;Permit procedure reviewed
+NM-24-006;04/03/2024;Unit 200;P-101B;Seal leak again;P-101B seal leaking hexane again, third time since January. Small puddle under pump. Pump isolated, spare running.;Low;WO raised
+INJ-24-002;11/03/2024;Workshop;;Slip on stairs;Operator slipped on wet stairs at workshop entrance, bruised knee, returned to work.;Low;Anti-slip strips fitted
+NM-24-008;25/03/2024;Loading bay;;Wrong tank connection;Road tanker with sodium hypochlorite was connected to the line for the hydrochloric acid tank. Driver noticed the label before opening the valve. No transfer took place.;High;Keyed couplings proposed
+NM-24-009;08/04/2024;Unit 300;R-301;Relief valve lifted;PSV-301 on reactor R-301 lifted during batch when cooling water flow dropped. Discharge went to the scrubber. Temperature peaked at 92 C (limit 85 C).;Medium;Cooling water strainer cleaned
+NM-24-010;15/04/2024;Unit 200;;Leak;leak at pump;Low;
+NM-24-001;03/01/2024;Unit 200;P-101B;Pump seal drip;Mechanical seal on P-101B started dripping hexane after restart following seal change. Drip rate approx 1 drop/s. Pump switched to P-101A and isolated.;Low;Seal replaced

@@ -1,0 +1,10 @@
+{
+  "name": "process-safety-lessons",
+  "version": "0.1.0",
+  "description": "Learn from 1,376 real chemical accidents (EU eMARS + US CSB): tag your own near-miss reports and compare them with deadly accident patterns, and write cited pre-job briefings.",
+  "author": {
+    "name": "Luis Antezana Tomasi"
+  },
+  "license": "MIT",
+  "keywords": ["process-safety", "near-miss", "incident", "chemical-engineering", "CSB", "eMARS", "API-RP-754", "toolbox-talk"]
+}

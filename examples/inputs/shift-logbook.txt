@@ -1,0 +1,13 @@
+Shift log - Unit 400 - week 22
+
+Entry 1 - 27/05/2024 night
+Steam trace line on 2-HC-440 found leaking at threaded union, small steam plume. Isolated steam. No hydrocarbon involved.
+
+Entry 2 - 28/05/2024 day
+During startup of furnace H-401, second burner failed to light on first attempt. Operator re-tried without purging the firebox. Supervisor stopped it and enforced purge. No ignition event.
+
+Entry 3 - 29/05/2024 night
+Grinding near the open drain hub at the east side of the unit, hydrocarbon smell from the drain. Work stopped, drain covered, gas test showed 15% LEL at drain.
+
+Entry 4 - 30/05/2024 day
+Dust layer about 3 mm found on beams above the sugar mill M-402 during housekeeping round. Cleaning scheduled.

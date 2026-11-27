@@ -1,0 +1,4 @@
+* text=auto
+*.csv -text
+*.xlsx binary
+*.docx binary

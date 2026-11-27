@@ -1,0 +1,13 @@
+{
+  "name": "process-safety-lessons",
+  "owner": {
+    "name": "Luis Antezana Tomasi"
+  },
+  "plugins": [
+    {
+      "name": "process-safety-lessons",
+      "source": "./",
+      "description": "Tag near-miss reports against 1,376 real chemical accidents and write cited pre-job briefings."
+    }
+  ]
+}

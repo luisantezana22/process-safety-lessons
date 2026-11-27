@@ -1,0 +1,157 @@
+{
+ "n": 17,
+ "loss_of_containment": 6,
+ "tier_1_2_to_verify": [
+  "IR-0457",
+  "NM-24-003",
+  "PA-2024-11"
+ ],
+ "major_or_catastrophic_potential": [
+  "IR-0457",
+  "NM-24-003",
+  "NM-24-005",
+  "NM-24-008",
+  "NM-24-009",
+  "PA-2024-11",
+  "PA-2024-12",
+  "shift-logbook-2",
+  "shift-logbook-3",
+  "shift-logbook-4"
+ ],
+ "non_routine": "35% (6 of 17)",
+ "non_routine_accidents": "37% (280 of 767)",
+ "scenarios": {
+  "Leak from corroded or failed equipment": 5,
+  "Opening equipment not isolated": 2,
+  "Hot work ignites flammables": 2,
+  "Other or unclear": 2,
+  "Overfill or overpressure": 1,
+  "Incompatible chemicals mixed": 1,
+  "Runaway or decomposition reaction": 1,
+  "Toxic or oxygen-poor confined space": 1,
+  "Fired equipment explosion": 1,
+  "Combustible dust explosion": 1
+ },
+ "silent_deadly_patterns": [],
+ "high_potential_no_pattern": [],
+ "other_matched": [
+  "NM-24-001",
+  "NM-24-006",
+  "NM-24-010",
+  "OBS-24-014"
+ ],
+ "watchlist_top": [
+  {
+   "id": "IR-0457",
+   "pattern": "Opening equipment not isolated + Piping",
+   "deaths_share": "17 of 27",
+   "precedents": [
+    "E001303",
+    "E000385",
+    "E000747"
+   ]
+  },
+  {
+   "id": "NM-24-003",
+   "pattern": "Opening equipment not isolated",
+   "deaths_share": "30 of 56",
+   "precedents": [
+    "E000005",
+    "E001168",
+    "E000940"
+   ]
+  },
+  {
+   "id": "PA-2024-11",
+   "pattern": "Leak from corroded or failed equipment",
+   "deaths_share": "12 of 159",
+   "precedents": [
+    "E000303",
+    "E000732",
+    "C3529"
+   ]
+  },
+  {
+   "id": "NM-24-005",
+   "pattern": "Hot work ignites flammables + Storage tank",
+   "deaths_share": "14 of 18",
+   "precedents": [
+    "E001305",
+    "E000921",
+    "E001422"
+   ]
+  },
+  {
+   "id": "NM-24-008",
+   "pattern": "Incompatible chemicals mixed",
+   "deaths_share": "15 of 39",
+   "precedents": [
+    "E000443",
+    "E000594",
+    "E000346"
+   ]
+  },
+  {
+   "id": "PA-2024-12",
+   "pattern": "Toxic or oxygen-poor confined space",
+   "deaths_share": "9 of 9",
+   "precedents": [
+    "E000912",
+    "C3520",
+    "C3549"
+   ]
+  },
+  {
+   "id": "shift-logbook-4",
+   "pattern": "Combustible dust explosion + Building / enclosed space",
+   "deaths_share": "4 of 5",
+   "precedents": [
+    "C3504",
+    "C3592",
+    "E000185"
+   ]
+  },
+  {
+   "id": "shift-logbook-3",
+   "pattern": "Hot work ignites flammables",
+   "deaths_share": "19 of 28",
+   "precedents": [
+    "E000231",
+    "E000951",
+    "E000278"
+   ]
+  },
+  {
+   "id": "NM-24-009",
+   "pattern": "Runaway or decomposition reaction + Reactor",
+   "deaths_share": "9 of 27",
+   "precedents": [
+    "E000354",
+    "E000651",
+    "C3505"
+   ]
+  },
+  {
+   "id": "shift-logbook-2",
+   "pattern": "Fired equipment explosion",
+   "deaths_share": "8 of 24",
+   "precedents": [
+    "E000281",
+    "E000573",
+    "E000983"
+   ]
+  }
+ ],
+ "repeat_assets": {
+  "P-101B": [
+   "NM-24-001",
+   "NM-24-006"
+  ]
+ },
+ "confidence": {
+  "medium": 8,
+  "high": 8,
+  "low": 1
+ },
+ "validator_warnings": []
+}

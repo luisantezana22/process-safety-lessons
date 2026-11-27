@@ -1,0 +1,143 @@
+{
+ "job_title": "Apertura y limpieza del filtro F-3, línea de amoníaco líquido",
+ "job": "Mañana, turno de día: un contratista abre el filtro F-3 de la línea de amoníaco líquido para limpiarlo.",
+ "site": "",
+ "date": "Mañana, turno de día",
+ "prepared_by": "",
+ "tags": {
+  "scenario": "Opening equipment not isolated",
+  "phase": "Cleaning / decontamination",
+  "equipment": [
+   "Other equipment",
+   "Piping",
+   "Valve"
+  ],
+  "hazards": [
+   "Toxic or corrosive chemicals",
+   "Stored pressure"
+  ],
+  "keywords": [
+   "ammonia",
+   "filter",
+   "strainer"
+  ]
+ },
+ "profiles": [
+  {
+   "scenario": "Opening equipment not isolated",
+   "phase": null,
+   "equipment": null
+  }
+ ],
+ "headline": "Abrir un equipo que no está totalmente aislado es uno de los trabajos más mortales de los datos: hubo al menos un muerto en 21 de 44 accidentes europeos de este tipo y en 9 de 12 de los investigados en EE. UU.",
+ "stats": [
+  {
+   "text": "Hubo al menos un muerto en 21 de 44 accidentes europeos y en 9 de 12 estadounidenses en los que se abrió un equipo sin aislarlo del todo.",
+   "source": "psl.py profile --scenario 'Opening equipment not isolated' (conjunto de comparación EU eMARS + US CSB)"
+  },
+  {
+   "text": "Fallo de aislamiento más frecuente en los accidentes europeos de apertura: una sola válvula que dejó pasar o se abrió (15 de 44); equipo no drenado, despresurizado o purgado (10 de 44); se abrió el equipo equivocado (7 de 44).",
+   "source": "psl.py profile --scenario 'Opening equipment not isolated', detalle line_opening_isolation_gap (solo UE, en su mayoría confianza baja)"
+  },
+  {
+   "text": "En los informes europeos que lo indican, el trabajo lo hacía un contratista en 19 de 29.",
+   "source": "psl.py profile --scenario 'Opening equipment not isolated', contractor_doing_work (solo UE)"
+  }
+ ],
+ "checks": [
+  {
+   "check": "¿Quién ha comprobado que F-3 está aislado, drenado y despresurizado, y cómo (manómetro a cero, purga abierta y sin salida de líquido ni gas)?",
+   "why": "En los precedentes se trabajó en equipos de amoníaco que se creían vacíos (E000232) o con las válvulas manuales sin cerrar (E000190).",
+   "cases": [
+    "E000232",
+    "E000190"
+   ],
+   "stat": "10 de 44 accidentes europeos de apertura: no drenado, despresurizado o purgado"
+  },
+  {
+   "check": "¿El aislamiento de F-3 depende de una sola válvula a cada lado? Si es así, ¿se puede hacer doble bloqueo y purga o poner una brida ciega?",
+   "why": "Limpiando un filtro de bomba, una válvula que no cerraba por la suciedad dejó salir producto que se incendió (E000005).",
+   "cases": [
+    "E000005"
+   ],
+   "stat": "15 de 44 accidentes europeos de apertura: una sola válvula dejó pasar o se abrió"
+  },
+  {
+   "check": "¿Se ha comprobado en campo, contra el permiso, que lo que se abre es F-3 y (si es un filtro doble) el lado fuera de servicio?",
+   "why": "Dos veces se abrió el lado presurizado de un filtro en vez del aislado (E000906, E001264).",
+   "cases": [
+    "E000906",
+    "E001264"
+   ],
+   "stat": "7 de 44 accidentes europeos de apertura: se abrió el equipo equivocado"
+  },
+  {
+   "check": "¿Están las válvulas de aislamiento bloqueadas con candado y etiquetadas, y protegidas para que nadie las golpee o abra al aflojar pernos en un espacio estrecho?",
+   "why": "Un trabajador que aflojaba pernos abrió sin querer una válvula de cuarto de vuelta: se escaparon 3,8 t de amoníaco (E000758). Otro, quitando una brida ciega, abrió en parte una válvula de fosgeno y murió (E001330).",
+   "cases": [
+    "E000758",
+    "E001330"
+   ]
+  },
+  {
+   "check": "¿Está acordado que nadie maniobre válvulas ni pruebe controles en la línea de amoníaco o en equipos conectados mientras F-3 esté abierto?",
+   "why": "Un operador probó válvulas en una línea de amoníaco líquido presurizada y el escape mató a un contratista que trabajaba cerca (E000190); una válvula automática se abrió durante la preparación de un tanque de amoníaco (E001168).",
+   "cases": [
+    "E000190",
+    "E001168"
+   ]
+  },
+  {
+   "check": "¿Se ha explicado al contratista el peligro del amoníaco líquido de esta línea, y no solo la tarea? ¿Quién de la planta verifica su aislamiento antes de que abra?",
+   "why": "Dos trabajadores de un contratista murieron al reparar una válvula en una esfera de amoníaco presurizada (E000671).",
+   "cases": [
+    "E000671"
+   ],
+   "stat": "Contratista en 19 de 29 accidentes europeos de apertura en que se indica"
+  },
+  {
+   "check": "¿Lleva el contratista protección respiratoria adecuada para el amoníaco durante toda la apertura, hay ruta de escape a favor del viento acordada y alguien sabe a quién llamar para primeros auxilios?",
+   "why": "La mascarilla de filtro de un trabajador falló durante una apertura, no se llamó a primeros auxilios y murió (E001330); en E000758 también se intoxicaron bomberos.",
+   "cases": [
+    "E001330",
+    "E000758"
+   ]
+  }
+ ],
+ "good_practice": [
+  "Ducha de emergencia y lavaojos cerca de F-3, comprobados antes de empezar",
+  "Primer aflojamiento lento, por el lado opuesto al cuerpo, sin quitar todos los pernos hasta confirmar que no sale nada",
+  "Detector portátil de amoníaco en la zona de trabajo",
+  "Los residuos del filtro se tratan como contaminados con amoníaco"
+ ],
+ "stop_conditions": [
+  "El manómetro no marca cero o la purga no confirma que F-3 está vacío.",
+  "Sale líquido, gas, escarcha u olor a amoníaco al aflojar el primer perno: volver a apretar y retirarse a favor del viento.",
+  "La etiqueta del equipo en campo no coincide con el permiso.",
+  "Salta el detector de amoníaco, cambia el viento o empieza otro trabajo en la línea o cerca."
+ ],
+ "precedents": [
+  {
+   "id": "E000190",
+   "why_relevant": "Misma sustancia y mismo tipo de línea: amoníaco líquido presurizado; murió un contratista que trabajaba cerca."
+  },
+  {
+   "id": "E000671",
+   "why_relevant": "Contratistas trabajando en equipo de amoníaco líquido a presión; los dos murieron."
+  },
+  {
+   "id": "E000005",
+   "why_relevant": "Mismo trabajo: limpieza de un filtro; la válvula de aislamiento no cerraba por la suciedad, algo esperable en un filtro."
+  },
+  {
+   "id": "E000906",
+   "why_relevant": "Al cambiar un filtro se abrió el lado presurizado: comprobar qué lado se abre."
+  },
+  {
+   "id": "E000758",
+   "why_relevant": "Amoníaco: una válvula golpeada al aflojar pernos liberó 3,8 t e intoxicó a once personas."
+  }
+ ],
+ "limits": "Supuestos que hay que confirmar (no se pudo preguntar): F-3 se aísla con válvulas a ambos lados y se puede drenar y despresurizar antes de abrir; no se sabe si es un filtro simple o doble, quién hace el aislamiento ni si habrá brida ciega. No hay precedentes de EE. UU. de apertura de líneas de amoníaco en los datos; todos los precedentes son europeos, y E000671 y E000758 son registros eMARS antiguos fuera del conjunto estadístico. Las cifras de detalle (15, 10 y 7 de 44; 19 de 29) son solo de la UE y en su mayoría de confianza baja. Los títulos y resúmenes de los casos aparecen en inglés porque se copian del fichero de datos, y los encabezados del documento los genera el programa en inglés. Las buenas prácticas no proceden de los datos. Esta charla apoya, y no sustituye, el permiso de trabajo, el análisis de riesgos (JSA) y los procedimientos de la planta.",
+ "language": "es"
+}
