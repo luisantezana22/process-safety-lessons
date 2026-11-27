@@ -41,7 +41,7 @@ Or copy `skills/incident-tagger` and `skills/job-briefing` into `~/.claude/skill
 **Claude.ai / Claude Desktop:** zip one skill folder (e.g. `skills/job-briefing`) and upload it under
 Settings → Capabilities → Skills.
 
-**Requirements:** Python 3.9+. The core needs no extra packages. For .xlsx, .pdf and .docx input:
+**Requirements:** Python 3.10+. The core needs no extra packages. For .xlsx, .pdf and .docx input:
 `pip install openpyxl pypdf python-docx`.
 
 ## Use
