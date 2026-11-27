@@ -9,3 +9,5 @@ bundled EU eMARS and US CSB data, linked to their original reports.
 
 - `outputs/incident-tagger/report.html`: the near-miss report
 - `outputs/job-briefing/*/briefing.md` and `.html`: four pre-job briefings (one in Spanish)
+
+- `demo.html`: a walkthrough of both use cases, from the user's message to Claude's answer and the files produced

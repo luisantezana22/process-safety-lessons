@@ -64,6 +64,9 @@ language. Tags are in English and quotes stay in the original language.
 - **CCPS** loss-of-primary-containment definitions.
 - Accident categories follow the tagging rules published with the dataset (`core/source-tagging-rules.md`).
 
+### See it in action
+Open [`examples/demo.html`](examples/demo.html) (download the repo, then open the file in a browser). It walks through two real runs, from what the user types to the files they get.
+
 ### Try it on the examples
 `examples/inputs/` holds fictional reports in four formats (EHS export, French Excel, shift logbook,
 Word report). `examples/outputs/` has what the skills produced from them.
