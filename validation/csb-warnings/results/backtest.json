@@ -1,0 +1,4000 @@
+{
+ "results": {
+  "warnings": 108,
+  "accidents": 39,
+  "deaths_in_these_accidents": 75,
+  "flagged": "100 of 108",
+  "accidents_with_at_least_one_flagged_warning": "39 of 39",
+  "stopped_by_chance": "10 of 108",
+  "scenario_match": "71 of 108",
+  "scenario_match_by_chance_mean": 12.3,
+  "scenario_p_value": 0.0001,
+  "barrier_match": "87 of 108",
+  "barrier_match_by_chance_mean": 58.6,
+  "barrier_p_value": 0.0001,
+  "accidents_where_a_warning_showed_the_barrier_that_later_failed": "37 of 39",
+  "accidents_barrier_match_by_chance_mean": 33.3,
+  "accidents_barrier_p_value": 0.0368,
+  "same_barrier_counts": {
+   "Hazard identification and risk assessment": 24,
+   "Process control and operating limits": 15,
+   "Inspection and testing (mechanical integrity)": 15,
+   "Operating procedure / checklist": 15,
+   "Inherent safety / design": 12,
+   "Safety instrumented function / interlock / trip": 8,
+   "Pressure relief / overflow protection": 8,
+   "Housekeeping (dust, spills, combustibles)": 6,
+   "Maintenance quality (right parts, assembly)": 5,
+   "Management of change": 5,
+   "Competence, supervision and staffing": 5,
+   "Personal protective equipment": 4,
+   "Siting and separation of people": 3,
+   "Alarm and operator response": 3,
+   "Material receipt and compatibility control": 3,
+   "Leak / gas detection": 3,
+   "Fire and explosion protection": 2,
+   "Isolation and energy control": 2,
+   "Emergency isolation / shutdown": 1,
+   "Equipment and line identification": 1,
+   "Permit to work": 1,
+   "Containment (bund, drains, secondary)": 1
+  },
+  "derived_vs_report_barriers": {
+   "derived": 98,
+   "from_reports": 226,
+   "agree": 81,
+   "precision": "81 of 98",
+   "recall": "81 of 226"
+  },
+  "permutations": 10000,
+  "validator_warnings": 1
+ },
+ "cases": [
+  {
+   "warning": "R001",
+   "accident": "C3576",
+   "accident_title": "US Ink Fire",
+   "year": "2012",
+   "deaths": 0,
+   "url": "https://www.csb.gov/us-ink-fire/",
+   "warning_summary": "Overheated ink mixing tank caught fire and burned the ductwork; extinguisher attempt failed and the fire department put it out.",
+   "csb_quote": "According to the East Rutherford Bureau of Fire Safety, the fire occurred because of overheating of ingredients in the mixing tank.",
+   "warning_scenario": "Overfill or overpressure",
+   "accident_scenario": "Combustible dust explosion",
+   "scenario_match": false,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential; pattern deadly in 30% of accidents",
+   "warning_barriers_not_held": [
+    "Fire and explosion protection",
+    "Process control and operating limits",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "accident_barriers_failed": [
+    "Competence, supervision and staffing",
+    "Emergency response and rescue",
+    "Inspection and testing (mechanical integrity)",
+    "Management of change",
+    "Personal protective equipment",
+    "Process control and operating limits"
+   ],
+   "same_barrier": [
+    "Process control and operating limits"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Inherent safety / design",
+    "Management of change"
+   ]
+  },
+  {
+   "warning": "R002",
+   "accident": "C3620",
+   "accident_title": "BP - Husky Oregon Chemical Release and Fire",
+   "year": "2022",
+   "deaths": 2,
+   "url": "https://www.csb.gov/bp---husky-oregon-chemical-release-and-fire-/",
+   "warning_summary": "Relief valve PSV-D lifted to flare below its set pressure; operators blocked it in, let it cool and returned it to service.",
+   "csb_quote": "PSV-D opened to the flare. Operators blocked in this emergency pressure-relief valve, allowed it to cool, and then returned it to service",
+   "warning_scenario": "Overfill or overpressure",
+   "accident_scenario": "Overfill or overpressure",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "pattern deadly in 28% of accidents",
+   "warning_barriers_not_held": [
+    "Inspection and testing (mechanical integrity)",
+    "Pressure relief / overflow protection"
+   ],
+   "accident_barriers_failed": [
+    "Alarm and operator response",
+    "Emergency isolation / shutdown",
+    "Hazard identification and risk assessment",
+    "Isolation and energy control",
+    "Operating procedure / checklist",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "same_barrier": [],
+   "barrier_match": false,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Alarm and operator response",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R003",
+   "accident": "C3629",
+   "accident_title": "TS USA Molten Salt Eruption",
+   "year": "2024",
+   "deaths": 1,
+   "url": "https://www.csb.gov/ts-usa-molten-salt-eruption/",
+   "warning_summary": "Molten salt ejected from the oxidizing bath when a hollow cylinder carried trapped nitriding salt into it; no injuries, no written investigation.",
+   "csb_quote": "Shortly after, molten salts were ejected from the oxidizing salt bath. Some employees described it as an explosion event, while others stated that the salt just foamed and overflowed out of the oxidizing salt bath. No one was injured during this incident.",
+   "warning_scenario": "Incompatible chemicals mixed",
+   "accident_scenario": "Fired equipment explosion",
+   "scenario_match": false,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential; stopped by chance; pattern deadly in 57% of accidents",
+   "warning_barriers_not_held": [
+    "Hazard identification and risk assessment"
+   ],
+   "accident_barriers_failed": [
+    "Competence, supervision and staffing",
+    "Fire and explosion protection",
+    "Hazard identification and risk assessment",
+    "Management of change",
+    "Material receipt and compatibility control",
+    "Operating procedure / checklist"
+   ],
+   "same_barrier": [
+    "Hazard identification and risk assessment"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": true,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R004",
+   "accident": "C3529",
+   "accident_title": "Honeywell Chemical Incidents",
+   "year": "2003",
+   "deaths": 1,
+   "url": "https://www.csb.gov/honeywell-chemical-incidents/",
+   "warning_summary": "Chlorine odours repeatedly noticed in a positive-pressure control room; sources removed each time but the ingress path never investigated.",
+   "csb_quote": "Employee interviews indicated that on several occasions Honeywell personnel noticed chlorine odors in the Omni control room. Actions were taken to eliminate the source of the odors, but no formal investigation was conducted of how the chlorine entered the positive pressure control room.",
+   "warning_scenario": "Other or unclear",
+   "accident_scenario": "Leak from corroded or failed equipment",
+   "scenario_match": false,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential; stopped by chance",
+   "warning_barriers_not_held": [
+    "Inspection and testing (mechanical integrity)",
+    "Operating procedure / checklist",
+    "Siting and separation of people"
+   ],
+   "accident_barriers_failed": [
+    "Emergency isolation / shutdown",
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)",
+    "Leak / gas detection",
+    "Material receipt and compatibility control",
+    "Personal protective equipment"
+   ],
+   "same_barrier": [
+    "Inspection and testing (mechanical integrity)"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": true,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Inspection and testing (mechanical integrity)"
+   ]
+  },
+  {
+   "warning": "R005",
+   "accident": "C3631",
+   "accident_title": "Bio-Lab Inc. Conyers Fire and Chemical Release",
+   "year": "2024",
+   "deaths": 0,
+   "url": "https://www.csb.gov/bio-lab-inc-conyers-fire-and-chemical-release-/",
+   "warning_summary": "Leaking water line flooded a building; wetted TCCA decomposed and released fumes, exposing staff and firefighters and closing the interstate.",
+   "csb_quote": "A 3/8-inch polyethylene water line connected to the water heater developed a leak, causing flooding in the building. The floodwater came into contact with TCCA-based formulation material on the floor, causing a decomposition event",
+   "warning_scenario": "Incompatible chemicals mixed",
+   "accident_scenario": "Runaway or decomposition reaction",
+   "scenario_match": false,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential; pattern deadly in 45% of accidents",
+   "warning_barriers_not_held": [
+    "Hazard identification and risk assessment",
+    "Inherent safety / design"
+   ],
+   "accident_barriers_failed": [
+    "Emergency response and rescue",
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)"
+   ],
+   "same_barrier": [
+    "Hazard identification and risk assessment",
+    "Inherent safety / design"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Emergency response and rescue",
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)"
+   ]
+  },
+  {
+   "warning": "R006",
+   "accident": "C3501",
+   "accident_title": "Bayer CropScience Pesticide Waste Tank Explosion",
+   "year": "2008",
+   "deaths": 2,
+   "url": "https://www.csb.gov/bayer-cropscience-pesticide-waste-tank-explosion/",
+   "warning_summary": "PSM self-assessment found 2005 PHA action items, including safeguard control, still incomplete and earlier audit findings unaddressed.",
+   "csb_quote": "dated Oct 30-Nov 9, 2007, again identified that many action items, called “risk sheets,” from the 2005 PHA remained incomplete and unassigned.",
+   "warning_scenario": "Other or unclear",
+   "accident_scenario": "Runaway or decomposition reaction",
+   "scenario_match": false,
+   "flagged": false,
+   "why_flagged": "",
+   "warning_barriers_not_held": [
+    "Hazard identification and risk assessment"
+   ],
+   "accident_barriers_failed": [
+    "Competence, supervision and staffing",
+    "Emergency response and rescue",
+    "Hazard identification and risk assessment",
+    "Leak / gas detection",
+    "Operating procedure / checklist",
+    "Pressure relief / overflow protection",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "same_barrier": [
+    "Hazard identification and risk assessment"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Management of change",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R007",
+   "accident": "C3568",
+   "accident_title": "NDK Crystal Inc. Explosion with Offsite Fatality",
+   "year": "2009",
+   "deaths": 1,
+   "url": "https://www.csb.gov/ndk-crystal-inc-explosion-with-offsite-fatality-/",
+   "warning_summary": "After a vessel lid cracked, the insurer's consultant warned of catastrophic scenarios; only one vessel partly inspected and seven others still operating.",
+   "csb_quote": "The consultant recommended a thorough interior examination of the vessels to identify cracks, as well as a Fitness-for-Service evaluation under the ASME and American Petroleum Institute (API) Recommended Practice 579.",
+   "warning_scenario": "Leak from corroded or failed equipment",
+   "accident_scenario": "Leak from corroded or failed equipment",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential",
+   "warning_barriers_not_held": [
+    "Inspection and testing (mechanical integrity)",
+    "Siting and separation of people"
+   ],
+   "accident_barriers_failed": [
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [
+    "Inspection and testing (mechanical integrity)",
+    "Siting and separation of people"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)"
+   ]
+  },
+  {
+   "warning": "R008",
+   "accident": "C3583",
+   "accident_title": "Tesoro Martinez Sulfuric Acid Spill",
+   "year": "2014",
+   "deaths": 0,
+   "url": "https://www.csb.gov/tesoro-martinez-sulfuric-acid-spill/",
+   "warning_summary": "Temporary pump installed without MOC failed in sulfuric acid service and injured a worker; the temporary hose stays in service.",
+   "csb_quote": "Tesoro installed this temporary pump without a Management of Change (MOC)18 and the pump failed because it was not suitable for sulfuric acid service.",
+   "warning_scenario": "Leak from corroded or failed equipment",
+   "accident_scenario": "Leak from corroded or failed equipment",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential",
+   "warning_barriers_not_held": [
+    "Inspection and testing (mechanical integrity)",
+    "Maintenance quality (right parts, assembly)",
+    "Management of change"
+   ],
+   "accident_barriers_failed": [
+    "Hazard identification and risk assessment",
+    "Inspection and testing (mechanical integrity)",
+    "Isolation and energy control",
+    "Maintenance quality (right parts, assembly)",
+    "Permit to work",
+    "Personal protective equipment"
+   ],
+   "same_barrier": [
+    "Inspection and testing (mechanical integrity)",
+    "Maintenance quality (right parts, assembly)"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Inspection and testing (mechanical integrity)"
+   ]
+  },
+  {
+   "warning": "R009",
+   "accident": "C3572",
+   "accident_title": "Tesoro Anacortes Refinery Fatal Explosion and Fire",
+   "year": "2010",
+   "deaths": 7,
+   "url": "https://www.csb.gov/tesoro-anacortes-refinery-fatal-explosion-and-fire-/",
+   "warning_summary": "PHA flagged HTHA risk in NHT exchangers, but exchangers B and E are not inspected for HTHA and lack inlet temperature instruments.",
+   "csb_quote": "The initial NHT unit PHA completed by Shell Oil in 1996 identified the potential for HTHA in the NHT heat exchangers.",
+   "warning_scenario": "Leak from corroded or failed equipment",
+   "accident_scenario": "Leak from corroded or failed equipment",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential",
+   "warning_barriers_not_held": [
+    "Hazard identification and risk assessment",
+    "Inspection and testing (mechanical integrity)",
+    "Process control and operating limits"
+   ],
+   "accident_barriers_failed": [
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)",
+    "Process control and operating limits",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [
+    "Hazard identification and risk assessment",
+    "Inspection and testing (mechanical integrity)",
+    "Process control and operating limits"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)"
+   ]
+  },
+  {
+   "warning": "R010",
+   "accident": "C3498",
+   "accident_title": "AL Solutions Fatal Dust Explosion",
+   "year": "2010",
+   "deaths": 3,
+   "url": "https://www.csb.gov/al-solutions-fatal-dust-explosion/",
+   "warning_summary": "Blender paddles keep scraping the housing, cutting a shaft groove and cracking the wall; crack welded and blender still processing milled zirconium.",
+   "csb_quote": "they discovered a large groove cut in the shaft and an 8-inch to 12-inch crack in the sidewall of the blender, most likely caused by the paddle blades scraping the sidewall. The maintenance worker welded this crack, and operators continued to use the blender.",
+   "warning_scenario": "Combustible dust explosion",
+   "accident_scenario": "Combustible dust explosion",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 53% of accidents",
+   "warning_barriers_not_held": [
+    "Maintenance quality (right parts, assembly)"
+   ],
+   "accident_barriers_failed": [
+    "Fire and explosion protection",
+    "Hazard identification and risk assessment",
+    "Housekeeping (dust, spills, combustibles)",
+    "Inherent safety / design",
+    "Maintenance quality (right parts, assembly)",
+    "Personal protective equipment"
+   ],
+   "same_barrier": [
+    "Maintenance quality (right parts, assembly)"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Housekeeping (dust, spills, combustibles)",
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)"
+   ]
+  },
+  {
+   "warning": "R011",
+   "accident": "C3603",
+   "accident_title": "KMCO LLC Fatal Fire and Explosion",
+   "year": "2019",
+   "deaths": 1,
+   "url": "https://www.csb.gov/kmco-llc-fatal-fire-and-explosion-/",
+   "warning_summary": "Insurer repeats a 2010 recommendation for remote isolation valves on large flammable inventories; only five vessels done, isobutylene system has none.",
+   "csb_quote": "The report stated that the lack of remote isolation capability has the potential for a significant incident and recommends providing remote isolation capability at the “earliest opportunity.”",
+   "warning_scenario": "Other or unclear",
+   "accident_scenario": "Overfill or overpressure",
+   "scenario_match": false,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential",
+   "warning_barriers_not_held": [
+    "Emergency isolation / shutdown",
+    "Hazard identification and risk assessment"
+   ],
+   "accident_barriers_failed": [
+    "Emergency isolation / shutdown",
+    "Emergency response and rescue",
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Management of change",
+    "Pressure relief / overflow protection"
+   ],
+   "same_barrier": [
+    "Emergency isolation / shutdown",
+    "Hazard identification and risk assessment"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Management of change"
+   ]
+  },
+  {
+   "warning": "R012",
+   "accident": "C3545",
+   "accident_title": "Bethlehem Steel Corporation Gas Condensate Fire",
+   "year": "2001",
+   "deaths": 2,
+   "url": "https://www.csb.gov/bethlehem-steel-corporation-gas-condensate-fire/",
+   "warning_summary": "During switchover to coke oven gas, #5 furnace twice failed to light and spewed black smoke into the mill aisle; switched back to natural gas.",
+   "csb_quote": "“Attempted (twice) to switch #5 furnace over to coke gas, but each time it would not light and spewed heavy black smoke – filling the mill aisle.",
+   "warning_scenario": "Fired equipment explosion",
+   "accident_scenario": "Opening equipment not isolated",
+   "scenario_match": false,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential; pattern deadly in 33% of accidents",
+   "warning_barriers_not_held": [
+    "Process control and operating limits"
+   ],
+   "accident_barriers_failed": [
+    "Hazard identification and risk assessment",
+    "Isolation and energy control",
+    "Maintenance quality (right parts, assembly)",
+    "Management of change",
+    "Operating procedure / checklist"
+   ],
+   "same_barrier": [],
+   "barrier_match": false,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Isolation and energy control",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R013",
+   "accident": "C3583",
+   "accident_title": "Tesoro Martinez Sulfuric Acid Spill",
+   "year": "2014",
+   "deaths": 0,
+   "url": "https://www.csb.gov/tesoro-martinez-sulfuric-acid-spill/",
+   "warning_summary": "Contract worker burned by sulfuric acid while removing butane seal-flush piping believed acid-free; proposed check valves later dropped by management review.",
+   "csb_quote": "Two months later a management review eliminated these action items from the corrective action plan because Tesoro management determined they were not causally related to the incident.",
+   "warning_scenario": "Opening equipment not isolated",
+   "accident_scenario": "Leak from corroded or failed equipment",
+   "scenario_match": false,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential; pattern deadly in 63% of accidents",
+   "warning_barriers_not_held": [
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Personal protective equipment"
+   ],
+   "accident_barriers_failed": [
+    "Hazard identification and risk assessment",
+    "Inspection and testing (mechanical integrity)",
+    "Isolation and energy control",
+    "Maintenance quality (right parts, assembly)",
+    "Permit to work",
+    "Personal protective equipment"
+   ],
+   "same_barrier": [
+    "Hazard identification and risk assessment",
+    "Personal protective equipment"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Inspection and testing (mechanical integrity)"
+   ]
+  },
+  {
+   "warning": "R014",
+   "accident": "C3529",
+   "accident_title": "Honeywell Chemical Incidents",
+   "year": "2003",
+   "deaths": 1,
+   "url": "https://www.csb.gov/honeywell-chemical-incidents/",
+   "warning_summary": "PHA revalidation found a chlorine cooler tube leak could contaminate the coolant system, but consequences and safeguards were not evaluated.",
+   "csb_quote": "During this PHA, Honeywell looked at the possibility of a tube leak in the chlorine cooler and identified the possibility of chlorine getting into the coolant system.",
+   "warning_scenario": "Leak from corroded or failed equipment",
+   "accident_scenario": "Leak from corroded or failed equipment",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential",
+   "warning_barriers_not_held": [
+    "Hazard identification and risk assessment"
+   ],
+   "accident_barriers_failed": [
+    "Emergency isolation / shutdown",
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)",
+    "Leak / gas detection",
+    "Material receipt and compatibility control",
+    "Personal protective equipment"
+   ],
+   "same_barrier": [
+    "Hazard identification and risk assessment"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Inspection and testing (mechanical integrity)"
+   ]
+  },
+  {
+   "warning": "R015",
+   "accident": "C3574",
+   "accident_title": "Horsehead Holding Company Fatal Explosion and Fire",
+   "year": "2010",
+   "deaths": 2,
+   "url": "https://www.csb.gov/horsehead-holding-company-fatal-explosion-and-fire/",
+   "warning_summary": "After rebuild, Column B sump never reached its 650 C warm-up target, yet column feed was started with the sump still too cold.",
+   "csb_quote": "the Column Heat-Up log [Ref: 6 and shown in Appendix I] shows the sump temperature well below target;",
+   "warning_scenario": "Loss of control at startup, shutdown or upset",
+   "accident_scenario": "Overfill or overpressure",
+   "scenario_match": false,
+   "flagged": false,
+   "why_flagged": "",
+   "warning_barriers_not_held": [
+    "Operating procedure / checklist",
+    "Process control and operating limits"
+   ],
+   "accident_barriers_failed": [
+    "Alarm and operator response",
+    "Competence, supervision and staffing",
+    "Inherent safety / design",
+    "Maintenance quality (right parts, assembly)",
+    "Operating procedure / checklist",
+    "Process control and operating limits"
+   ],
+   "same_barrier": [
+    "Operating procedure / checklist",
+    "Process control and operating limits"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R016",
+   "accident": "C3542",
+   "accident_title": "Motiva Enterprises Sulfuric Acid Tank Explosion",
+   "year": "2001",
+   "deaths": 1,
+   "url": "https://www.csb.gov/motiva-enterprises-sulfuric-acid-tank-explosion/",
+   "warning_summary": "New shell leak above an earlier patch on spent acid Tank 393; repair not made, level held below leak, tank kept in service.",
+   "csb_quote": "A leak in the shell of tank 393, observed in May 2001, was not repaired. Instead, the tank liquid level was lowered below the leak point, and the tank remained in service.",
+   "warning_scenario": "Leak from corroded or failed equipment",
+   "accident_scenario": "Hot work ignites flammables",
+   "scenario_match": false,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential",
+   "warning_barriers_not_held": [
+    "Maintenance quality (right parts, assembly)",
+    "Operating procedure / checklist"
+   ],
+   "accident_barriers_failed": [
+    "Atmosphere / gas testing",
+    "Fire and explosion protection",
+    "Hot work precautions",
+    "Inspection and testing (mechanical integrity)",
+    "Management of change",
+    "Pressure relief / overflow protection"
+   ],
+   "same_barrier": [],
+   "barrier_match": false,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hot work precautions",
+    "Inspection and testing (mechanical integrity)",
+    "Management of change"
+   ]
+  },
+  {
+   "warning": "R017",
+   "accident": "C3547",
+   "accident_title": "Morton International Inc. Runaway Chemical Reaction",
+   "year": "1998",
+   "deaths": 0,
+   "url": "https://www.csb.gov/morton-international-inc-runaway-chemical-reaction/",
+   "warning_summary": "Batch temperature ran off the 150 C chart for 45 minutes, reaching an estimated 180-200 C; same happened before and is treated as quality.",
+   "csb_quote": "As in batch 30, the reactor temperature rose quickly and remained off the chart for approximately 45 minutes.",
+   "warning_scenario": "Runaway or decomposition reaction",
+   "accident_scenario": "Runaway or decomposition reaction",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 35% of accidents",
+   "warning_barriers_not_held": [
+    "Hazard identification and risk assessment",
+    "Process control and operating limits"
+   ],
+   "accident_barriers_failed": [
+    "Hazard identification and risk assessment",
+    "Management of change",
+    "Operating procedure / checklist",
+    "Pressure relief / overflow protection",
+    "Process control and operating limits",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "same_barrier": [
+    "Hazard identification and risk assessment",
+    "Process control and operating limits"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R018",
+   "accident": "C3581",
+   "accident_title": "DuPont La Porte Facility Toxic Chemical Release",
+   "year": "2014",
+   "deaths": 4,
+   "url": "https://www.csb.gov/dupont-la-porte-facility-toxic-chemical-release-/",
+   "warning_summary": "Both PSM-critical dilution exhaust fans of a building holding chlorine and methyl mercaptan are out of service; one since June.",
+   "csb_quote": "One fan had been down since June 2014, five months prior to the incident, due to an electrical problem.",
+   "warning_scenario": "Toxic or oxygen-poor confined space",
+   "accident_scenario": "Loss of control at startup, shutdown or upset",
+   "scenario_match": false,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 100% of accidents",
+   "warning_barriers_not_held": [
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)"
+   ],
+   "accident_barriers_failed": [
+    "Emergency response and rescue",
+    "Hazard identification and risk assessment",
+    "Leak / gas detection",
+    "Management of change",
+    "Operating procedure / checklist",
+    "Permit to work",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "same_barrier": [],
+   "barrier_match": false,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Emergency response and rescue",
+    "Inherent safety / design",
+    "Management of change",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R019",
+   "accident": "C3517",
+   "accident_title": "Formosa Plastics Vinyl Chloride Explosion",
+   "year": "2004",
+   "deaths": 5,
+   "url": "https://www.csb.gov/formosa-plastics-vinyl-chloride-explosion/",
+   "warning_summary": "Operator opened the drain valve of the wrong, operating reactor, releasing about 8,000 lb VCM; closed remotely, vapour did not ignite.",
+   "csb_quote": "In June 2003, at Formosa’s Baton Rouge facility, about 8,000 pounds of VCM were released when an operator cleaning a reactor mistakenly opened the bottom valve and blind flange on an operating reactor.",
+   "warning_scenario": "Opening equipment not isolated",
+   "accident_scenario": "Opening equipment not isolated",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential; stopped by chance; pattern deadly in 53% of accidents",
+   "warning_barriers_not_held": [
+    "Equipment and line identification",
+    "Isolation and energy control"
+   ],
+   "accident_barriers_failed": [
+    "Competence, supervision and staffing",
+    "Emergency response and rescue",
+    "Equipment and line identification",
+    "Hazard identification and risk assessment",
+    "Operating procedure / checklist",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "same_barrier": [
+    "Equipment and line identification"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": true,
+   "derived_barriers": [
+    "Alarm and operator response",
+    "Emergency response and rescue",
+    "Inherent safety / design"
+   ]
+  },
+  {
+   "warning": "R020",
+   "accident": "C3631",
+   "accident_title": "Bio-Lab Inc. Conyers Fire and Chemical Release",
+   "year": "2024",
+   "deaths": 0,
+   "url": "https://www.csb.gov/bio-lab-inc-conyers-fire-and-chemical-release-/",
+   "warning_summary": "Sprinkler inspection found 1,124 corroded brass heads above stored chlorinated isocyanurates; failed heads still replaced in kind as they leak.",
+   "csb_quote": "In December 2023, corrosion was visually observed on 1,124 sprinkler heads located outside the bunker, across four of the seven zones of the fire protection system. The corroded sprinkler heads outside the bunker were replaced in-kind (brass-finish heads) as they failed.",
+   "warning_scenario": "Incompatible chemicals mixed",
+   "accident_scenario": "Runaway or decomposition reaction",
+   "scenario_match": false,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 57% of accidents",
+   "warning_barriers_not_held": [
+    "Fire and explosion protection",
+    "Maintenance quality (right parts, assembly)"
+   ],
+   "accident_barriers_failed": [
+    "Emergency response and rescue",
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)"
+   ],
+   "same_barrier": [],
+   "barrier_match": false,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Emergency response and rescue",
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)"
+   ]
+  },
+  {
+   "warning": "R021",
+   "accident": "C3542",
+   "accident_title": "Motiva Enterprises Sulfuric Acid Tank Explosion",
+   "year": "2001",
+   "deaths": 1,
+   "url": "https://www.csb.gov/motiva-enterprises-sulfuric-acid-tank-explosion/",
+   "warning_summary": "Hot work permit for the acid tank catwalk refused due to high flammable vapour from holed tanks; hot work still planned above them.",
+   "csb_quote": "This report cited the holes in tanks 393 and 396, and noted that a hose inserted into an open hole in the tank roof supplied the inerting gas for tank 393.",
+   "warning_scenario": "Hot work ignites flammables",
+   "accident_scenario": "Hot work ignites flammables",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 76% of accidents",
+   "warning_barriers_not_held": [
+    "Fire and explosion protection",
+    "Inspection and testing (mechanical integrity)"
+   ],
+   "accident_barriers_failed": [
+    "Atmosphere / gas testing",
+    "Fire and explosion protection",
+    "Hot work precautions",
+    "Inspection and testing (mechanical integrity)",
+    "Management of change",
+    "Pressure relief / overflow protection"
+   ],
+   "same_barrier": [
+    "Fire and explosion protection",
+    "Inspection and testing (mechanical integrity)"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hot work precautions",
+    "Inspection and testing (mechanical integrity)",
+    "Management of change"
+   ]
+  },
+  {
+   "warning": "R022",
+   "accident": "C3517",
+   "accident_title": "Formosa Plastics Vinyl Chloride Explosion",
+   "year": "2004",
+   "deaths": 5,
+   "url": "https://www.csb.gov/formosa-plastics-vinyl-chloride-explosion/",
+   "warning_summary": "PHA found the reactor bottom valve interlock can be bypassed with an emergency air hose on verbal supervisor approval only; key control recommended.",
+   "csb_quote": "replacing the emergency air hose system with one that required a supervisor’s key to override it.",
+   "warning_scenario": "Loss of control at startup, shutdown or upset",
+   "accident_scenario": "Opening equipment not isolated",
+   "scenario_match": false,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential",
+   "warning_barriers_not_held": [
+    "Operating procedure / checklist",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "accident_barriers_failed": [
+    "Competence, supervision and staffing",
+    "Emergency response and rescue",
+    "Equipment and line identification",
+    "Hazard identification and risk assessment",
+    "Operating procedure / checklist",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "same_barrier": [
+    "Operating procedure / checklist",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Alarm and operator response",
+    "Emergency response and rescue",
+    "Inherent safety / design"
+   ]
+  },
+  {
+   "warning": "R023",
+   "accident": "C3581",
+   "accident_title": "DuPont La Porte Facility Toxic Chemical Release",
+   "year": "2014",
+   "deaths": 4,
+   "url": "https://www.csb.gov/dupont-la-porte-facility-toxic-chemical-release-/",
+   "warning_summary": "Operators drain unknown noxious liquid from a methyl mercaptan vent header low point each shift via hose inside the building; no MOC, procedure or permit.",
+   "csb_quote": "DuPont La Porte personnel never sampled or analyzed the liquid workers routinely drained from this system",
+   "warning_scenario": "Opening equipment not isolated",
+   "accident_scenario": "Loss of control at startup, shutdown or upset",
+   "scenario_match": false,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential; pattern deadly in 63% of accidents",
+   "warning_barriers_not_held": [
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Management of change",
+    "Permit to work"
+   ],
+   "accident_barriers_failed": [
+    "Emergency response and rescue",
+    "Hazard identification and risk assessment",
+    "Leak / gas detection",
+    "Management of change",
+    "Operating procedure / checklist",
+    "Permit to work",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "same_barrier": [
+    "Hazard identification and risk assessment",
+    "Management of change",
+    "Permit to work"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Emergency response and rescue",
+    "Inherent safety / design",
+    "Management of change",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R024",
+   "accident": "C3567",
+   "accident_title": "Caribbean Petroleum Corporation (CAPECO) Refinery Tank Explosion and Fire",
+   "year": "2009",
+   "deaths": 0,
+   "url": "https://www.csb.gov/caribbean-petroleum-corporation-capeco-refinery-tank-explosion-and-fire/",
+   "warning_summary": "18 spills and overfills during tank transfers since 1992; levels still hand-calculated from hourly rounds and no independent high-level alarm.",
+   "csb_quote": "CAPECO records show a history of 15 separate incidents involving tanks of varying sizes from 1992 to 1999 and 3 others after 2005, when spills or overfills occurred during filling, draining, or transferring operations.",
+   "warning_scenario": "Overfill or overpressure",
+   "accident_scenario": "Overfill or overpressure",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "pattern deadly in 40% of accidents",
+   "warning_barriers_not_held": [
+    "Alarm and operator response",
+    "Inspection and testing (mechanical integrity)",
+    "Operating procedure / checklist",
+    "Process control and operating limits"
+   ],
+   "accident_barriers_failed": [
+    "Alarm and operator response",
+    "Containment (bund, drains, secondary)",
+    "Emergency response and rescue",
+    "Inspection and testing (mechanical integrity)",
+    "Operating procedure / checklist",
+    "Process control and operating limits",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "same_barrier": [
+    "Alarm and operator response",
+    "Inspection and testing (mechanical integrity)",
+    "Operating procedure / checklist",
+    "Process control and operating limits"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Inspection and testing (mechanical integrity)"
+   ]
+  },
+  {
+   "warning": "R025",
+   "accident": "C3528",
+   "accident_title": "Hayes Lemmerz Dust Explosions and Fire",
+   "year": "2003",
+   "deaths": 1,
+   "url": "https://www.csb.gov/hayes-lemmerz-dust-explosions-and-fire/",
+   "warning_summary": "Aluminum dust collected in feed pipes regularly flashes above furnace 5 sidewell when chip feed starts; treated as normal.",
+   "csb_quote": "Employees reported that it was common to see a flare-up or bright flash above the sidewell whenever chip feed",
+   "warning_scenario": "Combustible dust explosion",
+   "accident_scenario": "Combustible dust explosion",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 53% of accidents",
+   "warning_barriers_not_held": [
+    "Hazard identification and risk assessment",
+    "Housekeeping (dust, spills, combustibles)"
+   ],
+   "accident_barriers_failed": [
+    "Fire and explosion protection",
+    "Hazard identification and risk assessment",
+    "Housekeeping (dust, spills, combustibles)",
+    "Management of change",
+    "Personal protective equipment",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [
+    "Hazard identification and risk assessment",
+    "Housekeeping (dust, spills, combustibles)"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Housekeeping (dust, spills, combustibles)",
+    "Inherent safety / design",
+    "Management of change"
+   ]
+  },
+  {
+   "warning": "R026",
+   "accident": "C3537",
+   "accident_title": "First Chemical Corp. Reactive Chemical Explosion",
+   "year": "2002",
+   "deaths": 0,
+   "url": "https://www.csb.gov/first-chemical-corp-reactive-chemical-explosion/",
+   "warning_summary": "Runaway self-heating during batch distillation of meta-chloroaniline overwhelmed relief, destroyed the column and threw debris offsite.",
+   "csb_quote": "FCC experienced an explosion and fire in a batch process under development for a third party in 1986. A runaway self-heating reaction in a process used to distill meta-chloroaniline overwhelmed equipment relief devices.",
+   "warning_scenario": "Runaway or decomposition reaction",
+   "accident_scenario": "Runaway or decomposition reaction",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential; pattern deadly in 25% of accidents",
+   "warning_barriers_not_held": [
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Pressure relief / overflow protection"
+   ],
+   "accident_barriers_failed": [
+    "Alarm and operator response",
+    "Hazard identification and risk assessment",
+    "Inspection and testing (mechanical integrity)",
+    "Isolation and energy control",
+    "Pressure relief / overflow protection",
+    "Safety instrumented function / interlock / trip",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [
+    "Hazard identification and risk assessment",
+    "Pressure relief / overflow protection"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Siting and separation of people"
+   ]
+  },
+  {
+   "warning": "R027",
+   "accident": "C3499",
+   "accident_title": "Hoeganaes Corporation Fatal Flash Fires",
+   "year": "2011",
+   "deaths": 5,
+   "url": "https://www.csb.gov/hoeganaes-corporation-fatal-flash-fires/",
+   "warning_summary": "Workers regularly caught in minor iron dust flash fires; dust escapes enclosures, collectors unreliable, dust on elevated surfaces, no hazard training.",
+   "csb_quote": "Rarely would operators report the minor ﬂash ﬁres and near-misses that periodically occurred.",
+   "warning_scenario": "Combustible dust explosion",
+   "accident_scenario": "Combustible dust explosion",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential; pattern deadly in 53% of accidents",
+   "warning_barriers_not_held": [
+    "Competence, supervision and staffing",
+    "Containment (bund, drains, secondary)",
+    "Housekeeping (dust, spills, combustibles)"
+   ],
+   "accident_barriers_failed": [
+    "Atmosphere / gas testing",
+    "Housekeeping (dust, spills, combustibles)",
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)",
+    "Operating procedure / checklist",
+    "Personal protective equipment"
+   ],
+   "same_barrier": [
+    "Housekeeping (dust, spills, combustibles)"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Housekeeping (dust, spills, combustibles)"
+   ]
+  },
+  {
+   "warning": "R028",
+   "accident": "C3543",
+   "accident_title": "BP Amoco Thermal Decomposition Incident",
+   "year": "2001",
+   "deaths": 3,
+   "url": "https://www.csb.gov/bp-amoco-thermal-decomposition-incident/",
+   "warning_summary": "During first startup, molten polymer pods made while the pelletizer was down later exploded, throwing heavy shell fragments 30 feet or more.",
+   "csb_quote": "By one estimate, 500 pods were made during the first night of startup; the next morning the pods began to explode.",
+   "warning_scenario": "Loss of control at startup, shutdown or upset",
+   "accident_scenario": "Opening equipment not isolated",
+   "scenario_match": false,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 33% of accidents",
+   "warning_barriers_not_held": [
+    "Hazard identification and risk assessment",
+    "Process control and operating limits"
+   ],
+   "accident_barriers_failed": [
+    "Hazard identification and risk assessment",
+    "Isolation and energy control",
+    "Management of change",
+    "Operating procedure / checklist",
+    "Pressure relief / overflow protection",
+    "Process control and operating limits"
+   ],
+   "same_barrier": [
+    "Hazard identification and risk assessment",
+    "Process control and operating limits"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Isolation and energy control"
+   ]
+  },
+  {
+   "warning": "R029",
+   "accident": "C3631",
+   "accident_title": "Bio-Lab Inc. Conyers Fire and Chemical Release",
+   "year": "2024",
+   "deaths": 0,
+   "url": "https://www.csb.gov/bio-lab-inc-conyers-fire-and-chemical-release-/",
+   "warning_summary": "Repeated corroded and leaking sprinkler heads and piping above stored chlorinated isocyanurates; only emergency repairs done, upgrade not started.",
+   "csb_quote": "On July 16 and 17, 2024, emergency repairs were performed to repair a hole in the fire protection piping in the storage warehouse. In September 2024, several leaking sprinkler heads were reported at the warehouse",
+   "warning_scenario": "Runaway or decomposition reaction",
+   "accident_scenario": "Runaway or decomposition reaction",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 25% of accidents",
+   "warning_barriers_not_held": [
+    "Fire and explosion protection",
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)"
+   ],
+   "accident_barriers_failed": [
+    "Emergency response and rescue",
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)"
+   ],
+   "same_barrier": [
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Emergency response and rescue",
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)"
+   ]
+  },
+  {
+   "warning": "R030",
+   "accident": "C3629",
+   "accident_title": "TS USA Molten Salt Eruption",
+   "year": "2024",
+   "deaths": 1,
+   "url": "https://www.csb.gov/ts-usa-molten-salt-eruption/",
+   "warning_summary": "A part with a sealed air cavity burst while being lowered into a molten salt bath, throwing molten salt out; no injuries.",
+   "csb_quote": "In May 2020, an incident in which molten salt was ejected from a nitriding bath occurred at the TS REW facility in Valentigney, France, although no injuries resulted from the incident.",
+   "warning_scenario": "Other or unclear",
+   "accident_scenario": "Fired equipment explosion",
+   "scenario_match": false,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential",
+   "warning_barriers_not_held": [
+    "Material receipt and compatibility control"
+   ],
+   "accident_barriers_failed": [
+    "Competence, supervision and staffing",
+    "Fire and explosion protection",
+    "Hazard identification and risk assessment",
+    "Management of change",
+    "Material receipt and compatibility control",
+    "Operating procedure / checklist"
+   ],
+   "same_barrier": [
+    "Material receipt and compatibility control"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R031",
+   "accident": "C3528",
+   "accident_title": "Hayes Lemmerz Dust Explosions and Fire",
+   "year": "2003",
+   "deaths": 1,
+   "url": "https://www.csb.gov/hayes-lemmerz-dust-explosions-and-fire/",
+   "warning_summary": "Smoldering dust on furnace 5 fume hood was raked off, dispersing dust and causing a deflagration; two employees unhurt. Rafter fires recurring.",
+   "csb_quote": "As they disturbed the debris, the two employees dispersed dust into the air, initiating a deflagration.",
+   "warning_scenario": "Combustible dust explosion",
+   "accident_scenario": "Combustible dust explosion",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 80% of accidents",
+   "warning_barriers_not_held": [
+    "Housekeeping (dust, spills, combustibles)",
+    "Operating procedure / checklist"
+   ],
+   "accident_barriers_failed": [
+    "Fire and explosion protection",
+    "Hazard identification and risk assessment",
+    "Housekeeping (dust, spills, combustibles)",
+    "Management of change",
+    "Personal protective equipment",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [
+    "Housekeeping (dust, spills, combustibles)"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Housekeeping (dust, spills, combustibles)",
+    "Inherent safety / design",
+    "Management of change"
+   ]
+  },
+  {
+   "warning": "R032",
+   "accident": "C3545",
+   "accident_title": "Bethlehem Steel Corporation Gas Condensate Fire",
+   "year": "2001",
+   "deaths": 2,
+   "url": "https://www.csb.gov/bethlehem-steel-corporation-gas-condensate-fire/",
+   "warning_summary": "Coke oven gas leaked from a valve cracked by frozen condensate in a deadleg; slip blind fitted four days later without a written procedure.",
+   "csb_quote": "On January 1, 2001, coke oven gas was found to be leaking from a crack in a 10-inch valve used to close off the COG line that fed the out-of-service #4 furnace.",
+   "warning_scenario": "Leak from corroded or failed equipment",
+   "accident_scenario": "Opening equipment not isolated",
+   "scenario_match": false,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential",
+   "warning_barriers_not_held": [
+    "Inherent safety / design",
+    "Operating procedure / checklist"
+   ],
+   "accident_barriers_failed": [
+    "Hazard identification and risk assessment",
+    "Isolation and energy control",
+    "Maintenance quality (right parts, assembly)",
+    "Management of change",
+    "Operating procedure / checklist"
+   ],
+   "same_barrier": [
+    "Operating procedure / checklist"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Isolation and energy control",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R033",
+   "accident": "C3515",
+   "accident_title": "BP America (Texas City) Refinery Explosion",
+   "year": "2005",
+   "deaths": 15,
+   "url": "https://www.csb.gov/bp-america-texas-city-refinery-explosion/",
+   "warning_summary": "Before startup the tower level transmitter and sight glass were unreliable, the pressure control valve failed, and alarm checks were cut short.",
+   "csb_quote": "During pre-startup equipment checks, key splitter tower instrumentation and equipment were identified as malfunctioning but were not repaired.",
+   "warning_scenario": "Overfill or overpressure",
+   "accident_scenario": "Overfill or overpressure",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 28% of accidents",
+   "warning_barriers_not_held": [
+    "Competence, supervision and staffing",
+    "Inspection and testing (mechanical integrity)",
+    "Process control and operating limits"
+   ],
+   "accident_barriers_failed": [
+    "Alarm and operator response",
+    "Competence, supervision and staffing",
+    "Inspection and testing (mechanical integrity)",
+    "Operating procedure / checklist",
+    "Pressure relief / overflow protection",
+    "Safety instrumented function / interlock / trip",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [
+    "Competence, supervision and staffing",
+    "Inspection and testing (mechanical integrity)"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Alarm and operator response",
+    "Inspection and testing (mechanical integrity)",
+    "Operating procedure / checklist",
+    "Siting and separation of people"
+   ]
+  },
+  {
+   "warning": "R034",
+   "accident": "C3532",
+   "accident_title": "Isotec/Sigma Aldrich Nitric Oxide Explosion",
+   "year": "2003",
+   "deaths": 0,
+   "url": "https://www.csb.gov/isotec/sigma-aldrich-nitric-oxide-explosion/",
+   "warning_summary": "Nitric oxide leaked from column N4 piping into the vacuum jacket and vented to atmosphere; column emptied, cause never found.",
+   "csb_quote": "Distillation column N4 (same design as N3) had developed an NO leak into the vacuum jacket and vented nitric oxide from the vacuum exhaust",
+   "warning_scenario": "Leak from corroded or failed equipment",
+   "accident_scenario": "Runaway or decomposition reaction",
+   "scenario_match": false,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential",
+   "warning_barriers_not_held": [
+    "Containment (bund, drains, secondary)"
+   ],
+   "accident_barriers_failed": [
+    "Emergency response and rescue",
+    "Fire and explosion protection",
+    "Hazard identification and risk assessment",
+    "Pressure relief / overflow protection",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [],
+   "barrier_match": false,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)"
+   ]
+  },
+  {
+   "warning": "R035",
+   "accident": "C3620",
+   "accident_title": "BP - Husky Oregon Chemical Release and Fire",
+   "year": "2022",
+   "deaths": 2,
+   "url": "https://www.csb.gov/bp---husky-oregon-chemical-release-and-fire-/",
+   "warning_summary": "Relief valve set pressure on HE-6 shell side is above the piping design pressure, and operating pressure runs too close to set pressure.",
+   "csb_quote": "BP identified that the operating pressure was too close to the 680 psig emergency pressure-relief valve setpoints of PSV-D and PSV-E since the operating pressure at times would be above 600 psig.",
+   "warning_scenario": "Overfill or overpressure",
+   "accident_scenario": "Overfill or overpressure",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 28% of accidents",
+   "warning_barriers_not_held": [
+    "Pressure relief / overflow protection",
+    "Process control and operating limits"
+   ],
+   "accident_barriers_failed": [
+    "Alarm and operator response",
+    "Emergency isolation / shutdown",
+    "Hazard identification and risk assessment",
+    "Isolation and energy control",
+    "Operating procedure / checklist",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "same_barrier": [],
+   "barrier_match": false,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Alarm and operator response",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R036",
+   "accident": "C3603",
+   "accident_title": "KMCO LLC Fatal Fire and Explosion",
+   "year": "2019",
+   "deaths": 1,
+   "url": "https://www.csb.gov/kmco-llc-fatal-fire-and-explosion-/",
+   "warning_summary": "PHA siting review found a building near the isobutylene unit with ignition sources and loose doors; no recommendation made.",
+   "csb_quote": "As part of its facility siting evaluation, the PHA team documented that the R2 Building still contained electrical equipment that could ignite flammable vapors. The team identified that the doors to the R2 Building “are always closed but not tightly.”",
+   "warning_scenario": "Other or unclear",
+   "accident_scenario": "Overfill or overpressure",
+   "scenario_match": false,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential",
+   "warning_barriers_not_held": [
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Siting and separation of people"
+   ],
+   "accident_barriers_failed": [
+    "Emergency isolation / shutdown",
+    "Emergency response and rescue",
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Management of change",
+    "Pressure relief / overflow protection"
+   ],
+   "same_barrier": [
+    "Hazard identification and risk assessment",
+    "Inherent safety / design"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Management of change"
+   ]
+  },
+  {
+   "warning": "R037",
+   "accident": "C3592",
+   "accident_title": "Didion Milling Company Explosion and Fire",
+   "year": "2017",
+   "deaths": 5,
+   "url": "https://www.csb.gov/didion-milling-company-explosion-and-fire-/",
+   "warning_summary": "A fugitive corn dust cloud ignited near the Torit filter, burning a worker without fire-retardant clothing; dust deposits and a gas burner in the room.",
+   "csb_quote": "On June 21, 2013, an employee sustained burns to his hands, arms, neck, and face due to a flash fire near the Torit Filter.",
+   "warning_scenario": "Combustible dust explosion",
+   "accident_scenario": "Combustible dust explosion",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential; pattern deadly in 53% of accidents",
+   "warning_barriers_not_held": [
+    "Housekeeping (dust, spills, combustibles)",
+    "Inherent safety / design",
+    "Personal protective equipment"
+   ],
+   "accident_barriers_failed": [
+    "Emergency response and rescue",
+    "Fire and explosion protection",
+    "Hazard identification and risk assessment",
+    "Housekeeping (dust, spills, combustibles)",
+    "Management of change",
+    "Personal protective equipment"
+   ],
+   "same_barrier": [
+    "Housekeeping (dust, spills, combustibles)",
+    "Personal protective equipment"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Emergency response and rescue",
+    "Housekeeping (dust, spills, combustibles)",
+    "Management of change"
+   ]
+  },
+  {
+   "warning": "R038",
+   "accident": "C3532",
+   "accident_title": "Isotec/Sigma Aldrich Nitric Oxide Explosion",
+   "year": "2003",
+   "deaths": 0,
+   "url": "https://www.csb.gov/isotec/sigma-aldrich-nitric-oxide-explosion/",
+   "warning_summary": "Control system failure on column N1 let nitric oxide freeze, and a small explosion of liquid nitric oxide occurred in a trap.",
+   "csb_quote": "In 1982, Isotec experienced one explosion involving liquid nitric oxide, which was attributed to impurities or system plugging.",
+   "warning_scenario": "Runaway or decomposition reaction",
+   "accident_scenario": "Runaway or decomposition reaction",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 25% of accidents",
+   "warning_barriers_not_held": [
+    "Process control and operating limits"
+   ],
+   "accident_barriers_failed": [
+    "Emergency response and rescue",
+    "Fire and explosion protection",
+    "Hazard identification and risk assessment",
+    "Pressure relief / overflow protection",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [],
+   "barrier_match": false,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)"
+   ]
+  },
+  {
+   "warning": "R039",
+   "accident": "C3581",
+   "accident_title": "DuPont La Porte Facility Toxic Chemical Release",
+   "year": "2014",
+   "deaths": 4,
+   "url": "https://www.csb.gov/dupont-la-porte-facility-toxic-chemical-release-/",
+   "warning_summary": "PHA identified methyl mercaptan hydrate plugging and clearing by heating, but ranked it lowest risk and added no safeguard or procedure.",
+   "csb_quote": "The PHA team identified a scenario in which water back-flowing into the methyl mercaptan feed system could cause the formation of methyl mercaptan hydrate",
+   "warning_scenario": "Loss of control at startup, shutdown or upset",
+   "accident_scenario": "Loss of control at startup, shutdown or upset",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential",
+   "warning_barriers_not_held": [
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Operating procedure / checklist"
+   ],
+   "accident_barriers_failed": [
+    "Emergency response and rescue",
+    "Hazard identification and risk assessment",
+    "Leak / gas detection",
+    "Management of change",
+    "Operating procedure / checklist",
+    "Permit to work",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "same_barrier": [
+    "Hazard identification and risk assessment",
+    "Operating procedure / checklist"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Emergency response and rescue",
+    "Inherent safety / design",
+    "Management of change",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R040",
+   "accident": "C3568",
+   "accident_title": "NDK Crystal Inc. Explosion with Offsite Fatality",
+   "year": "2009",
+   "deaths": 1,
+   "url": "https://www.csb.gov/ndk-crystal-inc-explosion-with-offsite-fatality-/",
+   "warning_summary": "400°F caustic sprayed uncontrolled from a cracked closure head at the pressure sensor connection; stress corrosion cracks found in four other heads.",
+   "csb_quote": "In January 2007, the closure head in Vessel No. 6 experienced an uncontrolled leak of the 400°F caustic sodium hydroxide solution that expelled through the threaded pressure sensor connection at the top of the vessel while in service.",
+   "warning_scenario": "Leak from corroded or failed equipment",
+   "accident_scenario": "Leak from corroded or failed equipment",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential",
+   "warning_barriers_not_held": [
+    "Inherent safety / design"
+   ],
+   "accident_barriers_failed": [
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [
+    "Inherent safety / design"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)"
+   ]
+  },
+  {
+   "warning": "R041",
+   "accident": "C3547",
+   "accident_title": "Morton International Inc. Runaway Chemical Reaction",
+   "year": "1998",
+   "deaths": 0,
+   "url": "https://www.csb.gov/morton-international-inc-runaway-chemical-reaction/",
+   "warning_summary": "An early batch in the new, larger kettle heated much faster than expected and cooling water did not help; operators regained control.",
+   "csb_quote": "Batch 28 (April 1997): The operators noted on the batch sheet “cooling water of no use,” when trying to maintain the batch temperature at 110 °C.",
+   "warning_scenario": "Runaway or decomposition reaction",
+   "accident_scenario": "Runaway or decomposition reaction",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 35% of accidents",
+   "warning_barriers_not_held": [
+    "Process control and operating limits"
+   ],
+   "accident_barriers_failed": [
+    "Hazard identification and risk assessment",
+    "Management of change",
+    "Operating procedure / checklist",
+    "Pressure relief / overflow protection",
+    "Process control and operating limits",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "same_barrier": [
+    "Process control and operating limits"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R042",
+   "accident": "C3603",
+   "accident_title": "KMCO LLC Fatal Fire and Explosion",
+   "year": "2019",
+   "deaths": 1,
+   "url": "https://www.csb.gov/kmco-llc-fatal-fire-and-explosion-/",
+   "warning_summary": "Operators smelled isobutylene leaking from a cracked cast iron charge pump strainer; vapour knocked down with water, unit isolated and vented to flare.",
+   "csb_quote": "KMCO’s incident and maintenance records show that on December 10, 2015, an operator and his trainee detected an isobutylene odor near the sulfurized isobutylene reactor system. The two workers found that the cast iron y-strainer was leaking.",
+   "warning_scenario": "Leak from corroded or failed equipment",
+   "accident_scenario": "Overfill or overpressure",
+   "scenario_match": false,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential; stopped by chance",
+   "warning_barriers_not_held": [],
+   "accident_barriers_failed": [
+    "Emergency isolation / shutdown",
+    "Emergency response and rescue",
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Management of change",
+    "Pressure relief / overflow protection"
+   ],
+   "same_barrier": [],
+   "barrier_match": false,
+   "stopped_by_chance": true,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Management of change"
+   ]
+  },
+  {
+   "warning": "R043",
+   "accident": "C3500",
+   "accident_title": "Texas Tech University Chemistry Lab Explosion",
+   "year": "2010",
+   "deaths": 0,
+   "url": "https://www.csb.gov/texas-tech-university-chemistry-lab-explosion/",
+   "warning_summary": "A student's unit error produced about 30 g of energetic material; the PI noticed at a group meeting and split it into smaller amounts.",
+   "csb_quote": "a student unintentionally used the wrong units of measure and created an excess of a known energetic material.",
+   "warning_scenario": "Explosives or ammonium nitrate",
+   "accident_scenario": "Explosives or ammonium nitrate",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; stopped by chance; pattern deadly in 91% of accidents",
+   "warning_barriers_not_held": [
+    "Operating procedure / checklist"
+   ],
+   "accident_barriers_failed": [
+    "Competence, supervision and staffing",
+    "Hazard identification and risk assessment",
+    "Management of change",
+    "Operating procedure / checklist",
+    "Personal protective equipment",
+    "Process control and operating limits"
+   ],
+   "same_barrier": [
+    "Operating procedure / checklist"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": true,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R044",
+   "accident": "C3578",
+   "accident_title": "Williams Olefins Plant Explosion and Fire",
+   "year": "2013",
+   "deaths": 2,
+   "url": "https://www.csb.gov/williams-olefins-plant-explosion-and-fire-/",
+   "warning_summary": "PHA action to car-seal reboiler valves open was closed as complete, but the standby reboiler is blocked in with no relief device.",
+   "csb_quote": "The PHA team identified that the propylene fractionator reboilers “potentially don’t have sufficient relief capabilities – could overpressurize equipment”",
+   "warning_scenario": "Overfill or overpressure",
+   "accident_scenario": "Overfill or overpressure",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 28% of accidents",
+   "warning_barriers_not_held": [
+    "Management of change",
+    "Pressure relief / overflow protection"
+   ],
+   "accident_barriers_failed": [
+    "Hazard identification and risk assessment",
+    "Management of change",
+    "Operating procedure / checklist",
+    "Pressure relief / overflow protection"
+   ],
+   "same_barrier": [
+    "Management of change",
+    "Pressure relief / overflow protection"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Management of change",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R045",
+   "accident": "C3633",
+   "accident_title": "Givaudan Sense Colour Explosion",
+   "year": "2024",
+   "deaths": 2,
+   "url": "https://www.csb.gov/givaudan-sense-colour-explosion-/",
+   "warning_summary": "Calorimetry of the Product 034 recipe showed a self-sustaining exotherm and gas generation; no further testing; larger reactor relief recommended.",
+   "csb_quote": "D.D. Williamson conducts reactivity testing recommended in 2008 HAZOP. Testing shows Product 034 ingredients experience a self-sustained temperature rise (exotherm), as well as a significant pressure rise due to the formation of non-condensable gases.",
+   "warning_scenario": "Runaway or decomposition reaction",
+   "accident_scenario": "Runaway or decomposition reaction",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 31% of accidents",
+   "warning_barriers_not_held": [
+    "Pressure relief / overflow protection"
+   ],
+   "accident_barriers_failed": [
+    "Alarm and operator response",
+    "Competence, supervision and staffing",
+    "Hazard identification and risk assessment",
+    "Management of change",
+    "Pressure relief / overflow protection",
+    "Process control and operating limits",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [
+    "Pressure relief / overflow protection"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R046",
+   "accident": "C3515",
+   "accident_title": "BP America (Texas City) Refinery Explosion",
+   "year": "2005",
+   "deaths": 15,
+   "url": "https://www.csb.gov/bp-america-texas-city-refinery-explosion/",
+   "warning_summary": "In most startups since 2000 the tower was overfilled with repeated high level and pressure alarms; twice relief valves likely lifted. Never investigated.",
+   "csb_quote": "Since the beginning of 2003, two startups prior to the March 23 incident had pressures above the relief valve set-points, which likely lifted the relief valves and discharged hydrocarbon vapor to the blowdown drum and stack.",
+   "warning_scenario": "Overfill or overpressure",
+   "accident_scenario": "Overfill or overpressure",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential; pattern deadly in 28% of accidents",
+   "warning_barriers_not_held": [
+    "Alarm and operator response",
+    "Operating procedure / checklist",
+    "Process control and operating limits"
+   ],
+   "accident_barriers_failed": [
+    "Alarm and operator response",
+    "Competence, supervision and staffing",
+    "Inspection and testing (mechanical integrity)",
+    "Operating procedure / checklist",
+    "Pressure relief / overflow protection",
+    "Safety instrumented function / interlock / trip",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [
+    "Alarm and operator response",
+    "Operating procedure / checklist"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Alarm and operator response",
+    "Inspection and testing (mechanical integrity)",
+    "Operating procedure / checklist",
+    "Siting and separation of people"
+   ]
+  },
+  {
+   "warning": "R047",
+   "accident": "C3497",
+   "accident_title": "Carbide Industries Fire and Explosion",
+   "year": "2011",
+   "deaths": 2,
+   "url": "https://www.csb.gov/carbide-industries-fire-explosion/",
+   "warning_summary": "Furnace overpressure damaged the reinforced control room window 12 feet away; smaller blows of hot gas and feed continue a few times a year.",
+   "csb_quote": "After the 2004 incident, Carbide replaced the single pane reinforced glass with double pane reinforced glass",
+   "warning_scenario": "Fired equipment explosion",
+   "accident_scenario": "Fired equipment explosion",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential; pattern deadly in 30% of accidents",
+   "warning_barriers_not_held": [
+    "Fire and explosion protection",
+    "Process control and operating limits",
+    "Siting and separation of people"
+   ],
+   "accident_barriers_failed": [
+    "Emergency response and rescue",
+    "Hazard identification and risk assessment",
+    "Inspection and testing (mechanical integrity)",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [
+    "Siting and separation of people"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Inspection and testing (mechanical integrity)",
+    "Siting and separation of people"
+   ]
+  },
+  {
+   "warning": "R048",
+   "accident": "C3605",
+   "accident_title": "AB Specialty Silicones, LLC",
+   "year": "2019",
+   "deaths": 4,
+   "url": "https://www.csb.gov/ab-specialty-silicones-llc/",
+   "warning_summary": "A drum of EM 652 exploded when an operator inserted a charging wand; static likely ignited hydrogen in the head space. Operator had hearing loss.",
+   "csb_quote": "In April 2014, a drum containing EM 652 exploded as an operator inserted a charging wand into the drum.",
+   "warning_scenario": "Other or unclear",
+   "accident_scenario": "Incompatible chemicals mixed",
+   "scenario_match": false,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential",
+   "warning_barriers_not_held": [
+    "Fire and explosion protection",
+    "Hazard identification and risk assessment"
+   ],
+   "accident_barriers_failed": [
+    "Emergency response and rescue",
+    "Equipment and line identification",
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Leak / gas detection",
+    "Material receipt and compatibility control",
+    "Operating procedure / checklist"
+   ],
+   "same_barrier": [
+    "Hazard identification and risk assessment"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Emergency response and rescue",
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R049",
+   "accident": "C3500",
+   "accident_title": "Texas Tech University Chemistry Lab Explosion",
+   "year": "2010",
+   "deaths": 0,
+   "url": "https://www.csb.gov/texas-tech-university-chemistry-lab-explosion/",
+   "warning_summary": "A lab reaction released nitrogen with loud bangs; removing it from the ice bath worsened it and the student fled. No hazard evaluation done.",
+   "csb_quote": "The reaction began to emit nitrogen, causing loud bangs. After another student recommended removing the reaction from the ice bath it was in, the banging increased.",
+   "warning_scenario": "Runaway or decomposition reaction",
+   "accident_scenario": "Explosives or ammonium nitrate",
+   "scenario_match": false,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential",
+   "warning_barriers_not_held": [
+    "Competence, supervision and staffing",
+    "Hazard identification and risk assessment",
+    "Process control and operating limits"
+   ],
+   "accident_barriers_failed": [
+    "Competence, supervision and staffing",
+    "Hazard identification and risk assessment",
+    "Management of change",
+    "Operating procedure / checklist",
+    "Personal protective equipment",
+    "Process control and operating limits"
+   ],
+   "same_barrier": [
+    "Competence, supervision and staffing",
+    "Hazard identification and risk assessment",
+    "Process control and operating limits"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R050",
+   "accident": "C3620",
+   "accident_title": "BP - Husky Oregon Chemical Release and Fire",
+   "year": "2022",
+   "deaths": 2,
+   "url": "https://www.csb.gov/bp---husky-oregon-chemical-release-and-fire-/",
+   "warning_summary": "During a refinery upset naphtha overfilled the absorber stripper and backed into the fuel gas mix drum; operators closed the valve before liquid reached furnaces.",
+   "csb_quote": "In November 2019, a Fuel Gas Mix Drum high level incident occurred following a refinery-wide loss of steam",
+   "warning_scenario": "Overfill or overpressure",
+   "accident_scenario": "Overfill or overpressure",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 29% of accidents",
+   "warning_barriers_not_held": [
+    "Process control and operating limits"
+   ],
+   "accident_barriers_failed": [
+    "Alarm and operator response",
+    "Emergency isolation / shutdown",
+    "Hazard identification and risk assessment",
+    "Isolation and energy control",
+    "Operating procedure / checklist",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "same_barrier": [],
+   "barrier_match": false,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Alarm and operator response",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R051",
+   "accident": "C3494",
+   "accident_title": "Chevron Richmond Refinery Fire",
+   "year": "2012",
+   "deaths": 0,
+   "url": "https://www.csb.gov/chevron-richmond-refinery-fire/",
+   "warning_summary": "Sulfidation study and thickness readings found a crude 4-sidecut component had lost a third of its wall; finding not put in the CML database.",
+   "csb_quote": "In 2002, the 52-inch component had lost roughly a third of its original wall thickness. The only documentation of this measurement was a note in a history brief in the inspection database.",
+   "warning_scenario": "Leak from corroded or failed equipment",
+   "accident_scenario": "Leak from corroded or failed equipment",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential",
+   "warning_barriers_not_held": [
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)"
+   ],
+   "accident_barriers_failed": [
+    "Emergency response and rescue",
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)",
+    "Operating procedure / checklist",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Emergency response and rescue",
+    "Inspection and testing (mechanical integrity)"
+   ]
+  },
+  {
+   "warning": "R052",
+   "accident": "C3494",
+   "accident_title": "Chevron Richmond Refinery Fire",
+   "year": "2012",
+   "deaths": 0,
+   "url": "https://www.csb.gov/chevron-richmond-refinery-fire/",
+   "warning_summary": "A high-temperature jet fuel pipe leak was left in service for two days despite operator concerns until it worsened and the unit was shut down.",
+   "csb_quote": "In April 2010, a pipe was found to be leaking on a high-temperature jet fuel pipe in the hydroprocessing unit at the Chevron Richmond Refinery. The operations staff reported the leak to management. However, no timely action was taken to repair the leak or shut down the unit.",
+   "warning_scenario": "Leak from corroded or failed equipment",
+   "accident_scenario": "Leak from corroded or failed equipment",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential",
+   "warning_barriers_not_held": [
+    "Competence, supervision and staffing"
+   ],
+   "accident_barriers_failed": [
+    "Emergency response and rescue",
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)",
+    "Operating procedure / checklist",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [],
+   "barrier_match": false,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Emergency response and rescue",
+    "Inspection and testing (mechanical integrity)"
+   ]
+  },
+  {
+   "warning": "R053",
+   "accident": "C3625",
+   "accident_title": "Marathon Martinez Renewable Fuels Fire",
+   "year": "2023",
+   "deaths": 0,
+   "url": "https://www.csb.gov/marathon-martinez-renewable-fuels-fire-/",
+   "warning_summary": "On first startup, convection tube temperatures alarmed and reached about 900°F; an IR scan of the wrong surface led staff to blame thermocouples; no follow-up.",
+   "csb_quote": "Some of the convection section tube metal temperature indicators triggered high-temperature alarms at 790 °F within the first half hour of the routing change and eventually reached approximately 900 °F",
+   "warning_scenario": "Fired equipment explosion",
+   "accident_scenario": "Fired equipment explosion",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 35% of accidents",
+   "warning_barriers_not_held": [
+    "Alarm and operator response",
+    "Inspection and testing (mechanical integrity)"
+   ],
+   "accident_barriers_failed": [
+    "Competence, supervision and staffing",
+    "Equipment and line identification",
+    "Hazard identification and risk assessment",
+    "Operating procedure / checklist",
+    "Process control and operating limits",
+    "Safety instrumented function / interlock / trip",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [],
+   "barrier_match": false,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R054",
+   "accident": "C3578",
+   "accident_title": "Williams Olefins Plant Explosion and Fire",
+   "year": "2013",
+   "deaths": 2,
+   "url": "https://www.csb.gov/williams-olefins-plant-explosion-and-fire-/",
+   "warning_summary": "New block valves on the propylene fractionator reboilers were put in service before MOC completion, with no car seal or relief specified.",
+   "csb_quote": "But the Williams 2001 MOC review did not identify the significant overpressure hazard introduced by the valves.",
+   "warning_scenario": "Overfill or overpressure",
+   "accident_scenario": "Overfill or overpressure",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 28% of accidents",
+   "warning_barriers_not_held": [
+    "Equipment and line identification",
+    "Hazard identification and risk assessment",
+    "Management of change",
+    "Pressure relief / overflow protection"
+   ],
+   "accident_barriers_failed": [
+    "Hazard identification and risk assessment",
+    "Management of change",
+    "Operating procedure / checklist",
+    "Pressure relief / overflow protection"
+   ],
+   "same_barrier": [
+    "Hazard identification and risk assessment",
+    "Management of change",
+    "Pressure relief / overflow protection"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Management of change",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R055",
+   "accident": "C3497",
+   "accident_title": "Carbide Industries Fire and Explosion",
+   "year": "2011",
+   "deaths": 2,
+   "url": "https://www.csb.gov/carbide-industries-fire-explosion/",
+   "warning_summary": "Large furnace blow in the electric arc furnace blew in the window of the continuously staffed control room 12 feet away.",
+   "csb_quote": "In 1991 a large overpressure incident blew in the window to the control room; Carbide replaced the window glass with reinforced glass",
+   "warning_scenario": "Fired equipment explosion",
+   "accident_scenario": "Fired equipment explosion",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential; pattern deadly in 30% of accidents",
+   "warning_barriers_not_held": [
+    "Inherent safety / design",
+    "Process control and operating limits",
+    "Siting and separation of people"
+   ],
+   "accident_barriers_failed": [
+    "Emergency response and rescue",
+    "Hazard identification and risk assessment",
+    "Inspection and testing (mechanical integrity)",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [
+    "Siting and separation of people"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Inspection and testing (mechanical integrity)",
+    "Siting and separation of people"
+   ]
+  },
+  {
+   "warning": "R056",
+   "accident": "C3500",
+   "accident_title": "Texas Tech University Chemistry Lab Explosion",
+   "year": "2010",
+   "deaths": 0,
+   "url": "https://www.csb.gov/texas-tech-university-chemistry-lab-explosion/",
+   "warning_summary": "Lab audits repeatedly find safety violations; findings reported but remedial actions often not taken and policies missing or not enforced.",
+   "csb_quote": "they frequently found general laboratory safety violations and reported their ﬁndings to the PI and the Department Chair. However, remedial actions were often not taken.",
+   "warning_scenario": "Other or unclear",
+   "accident_scenario": "Explosives or ammonium nitrate",
+   "scenario_match": false,
+   "flagged": false,
+   "why_flagged": "",
+   "warning_barriers_not_held": [
+    "Operating procedure / checklist"
+   ],
+   "accident_barriers_failed": [
+    "Competence, supervision and staffing",
+    "Hazard identification and risk assessment",
+    "Management of change",
+    "Operating procedure / checklist",
+    "Personal protective equipment",
+    "Process control and operating limits"
+   ],
+   "same_barrier": [
+    "Operating procedure / checklist"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R057",
+   "accident": "C3605",
+   "accident_title": "AB Specialty Silicones, LLC",
+   "year": "2019",
+   "deaths": 4,
+   "url": "https://www.csb.gov/ab-specialty-silicones-llc/",
+   "warning_summary": "Wrong chemical drum supplied for a batch; operator read the second drum's label before charging, stopped the batch and reported it.",
+   "csb_quote": "Aside from the printed text on the paper label, the two drums looked identical (Figure 10).",
+   "warning_scenario": "Incompatible chemicals mixed",
+   "accident_scenario": "Incompatible chemicals mixed",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "pattern deadly in 40% of accidents",
+   "warning_barriers_not_held": [
+    "Inherent safety / design",
+    "Material receipt and compatibility control"
+   ],
+   "accident_barriers_failed": [
+    "Emergency response and rescue",
+    "Equipment and line identification",
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Leak / gas detection",
+    "Material receipt and compatibility control",
+    "Operating procedure / checklist"
+   ],
+   "same_barrier": [
+    "Inherent safety / design",
+    "Material receipt and compatibility control"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Emergency response and rescue",
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R058",
+   "accident": "C3537",
+   "accident_title": "First Chemical Corp. Reactive Chemical Explosion",
+   "year": "2002",
+   "deaths": 0,
+   "url": "https://www.csb.gov/first-chemical-corp-reactive-chemical-explosion/",
+   "warning_summary": "PHA set limits, alarm and interlock on the batch MNT column only; continuous MNT columns have no thermal stability hazard analysis.",
+   "csb_quote": "The safe conditions under which to operate the still were set at <370°F, with a high temperature alarm at 400°F",
+   "warning_scenario": "Runaway or decomposition reaction",
+   "accident_scenario": "Runaway or decomposition reaction",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 25% of accidents",
+   "warning_barriers_not_held": [
+    "Hazard identification and risk assessment",
+    "Process control and operating limits",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "accident_barriers_failed": [
+    "Alarm and operator response",
+    "Hazard identification and risk assessment",
+    "Inspection and testing (mechanical integrity)",
+    "Isolation and energy control",
+    "Pressure relief / overflow protection",
+    "Safety instrumented function / interlock / trip",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [
+    "Hazard identification and risk assessment",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Siting and separation of people"
+   ]
+  },
+  {
+   "warning": "R059",
+   "accident": "C3497",
+   "accident_title": "Carbide Industries Fire and Explosion",
+   "year": "2011",
+   "deaths": 2,
+   "url": "https://www.csb.gov/carbide-industries-fire-explosion/",
+   "warning_summary": "Recurring cooling-water leaks from worn, cracked EAF cover into the furnace, patched temporarily; furnace kept running though leaks can cause furnace blows.",
+   "csb_quote": "Maintenance records obtained by the CSB indicated 26 work orders to repair furnace cover water leaks in the four months prior to the March 2011 incident.",
+   "warning_scenario": "Fired equipment explosion",
+   "accident_scenario": "Fired equipment explosion",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 30% of accidents",
+   "warning_barriers_not_held": [
+    "Inherent safety / design",
+    "Maintenance quality (right parts, assembly)"
+   ],
+   "accident_barriers_failed": [
+    "Emergency response and rescue",
+    "Hazard identification and risk assessment",
+    "Inspection and testing (mechanical integrity)",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [],
+   "barrier_match": false,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Inspection and testing (mechanical integrity)",
+    "Siting and separation of people"
+   ]
+  },
+  {
+   "warning": "R060",
+   "accident": "C3528",
+   "accident_title": "Hayes Lemmerz Dust Explosions and Fire",
+   "year": "2003",
+   "deaths": 1,
+   "url": "https://www.csb.gov/hayes-lemmerz-dust-explosions-and-fire/",
+   "warning_summary": "Frequent smoldering fires in the aluminum dust/chip fume duct; feed and exhaust shut down and fire left to burn out, handled inconsistently.",
+   "csb_quote": "In some cases, employees simply shut down the dry chip feed and fume exhaust systems, and waited for a smoldering fire to go out.",
+   "warning_scenario": "Combustible dust explosion",
+   "accident_scenario": "Combustible dust explosion",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 53% of accidents",
+   "warning_barriers_not_held": [
+    "Operating procedure / checklist"
+   ],
+   "accident_barriers_failed": [
+    "Fire and explosion protection",
+    "Hazard identification and risk assessment",
+    "Housekeeping (dust, spills, combustibles)",
+    "Management of change",
+    "Personal protective equipment",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [],
+   "barrier_match": false,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Housekeeping (dust, spills, combustibles)",
+    "Inherent safety / design",
+    "Management of change"
+   ]
+  },
+  {
+   "warning": "R061",
+   "accident": "C3572",
+   "accident_title": "Tesoro Anacortes Refinery Fatal Explosion and Fire",
+   "year": "2010",
+   "deaths": 7,
+   "url": "https://www.csb.gov/tesoro-anacortes-refinery-fatal-explosion-and-fire-/",
+   "warning_summary": "Three NHT exchangers leaked steady streams of hot hydrocarbon at startup; startup continued without alarm, isolation or shutdown until leaks stopped.",
+   "csb_quote": "The 2009 report states that the “exchangers leaked substantially” and that the leaks were “steady streams” flowing from each of the three heat exchangers being put in service.",
+   "warning_scenario": "Leak from corroded or failed equipment",
+   "accident_scenario": "Leak from corroded or failed equipment",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential; stopped by chance",
+   "warning_barriers_not_held": [
+    "Alarm and operator response",
+    "Emergency isolation / shutdown",
+    "Emergency response and rescue",
+    "Personal protective equipment"
+   ],
+   "accident_barriers_failed": [
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)",
+    "Process control and operating limits",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [],
+   "barrier_match": false,
+   "stopped_by_chance": true,
+   "derived_barriers": [
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)"
+   ]
+  },
+  {
+   "warning": "R062",
+   "accident": "C3584",
+   "accident_title": "Delaware City Refining Company",
+   "year": "2015",
+   "deaths": 0,
+   "url": "https://www.csb.gov/delaware-city-refining-company/",
+   "warning_summary": "Passing caustic drain valve cannot isolate a thinning pipe for replacement; vessels to be de-inventoried with no written procedure, informal steps only.",
+   "csb_quote": "Four days prior to the incident, however, operators learned that the caustic drain valve was leaking and therefore would not seal properly,",
+   "warning_scenario": "Opening equipment not isolated",
+   "accident_scenario": "Opening equipment not isolated",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 63% of accidents",
+   "warning_barriers_not_held": [
+    "Isolation and energy control",
+    "Operating procedure / checklist"
+   ],
+   "accident_barriers_failed": [
+    "Hazard identification and risk assessment",
+    "Isolation and energy control",
+    "Management of change",
+    "Operating procedure / checklist"
+   ],
+   "same_barrier": [
+    "Isolation and energy control",
+    "Operating procedure / checklist"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Isolation and energy control",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R063",
+   "accident": "C3570",
+   "accident_title": "DuPont Belle Toxic Chemical Releases",
+   "year": "2010",
+   "deaths": 1,
+   "url": "https://www.csb.gov/dupont-belle-toxic-chemical-releases-/",
+   "warning_summary": "Recurring rupture disc bursts on F3455 vent line; one went unnoticed 48 hours with strong odors in the building until an operator saw it fuming.",
+   "csb_quote": "From 2005 to 2010, the rupture disc on the F3455 unit vent line experienced nine recorded activations",
+   "warning_scenario": "Overfill or overpressure",
+   "accident_scenario": "Leak from corroded or failed equipment",
+   "scenario_match": false,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; stopped by chance; pattern deadly in 40% of accidents",
+   "warning_barriers_not_held": [
+    "Leak / gas detection",
+    "Process control and operating limits"
+   ],
+   "accident_barriers_failed": [
+    "Alarm and operator response",
+    "Hazard identification and risk assessment",
+    "Inspection and testing (mechanical integrity)",
+    "Leak / gas detection",
+    "Maintenance quality (right parts, assembly)",
+    "Operating procedure / checklist"
+   ],
+   "same_barrier": [
+    "Leak / gas detection"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": true,
+   "derived_barriers": [
+    "Inspection and testing (mechanical integrity)",
+    "Management of change"
+   ]
+  },
+  {
+   "warning": "R064",
+   "accident": "C3498",
+   "accident_title": "AL Solutions Fatal Dust Explosion",
+   "year": "2010",
+   "deaths": 3,
+   "url": "https://www.csb.gov/al-solutions-fatal-dust-explosion/",
+   "warning_summary": "Flash fire in blender soon after restart in new building, likely from friction of a broken paddle; blender and press damaged, no injuries.",
+   "csb_quote": "Soon after production operations resumed in the new building, a flash fire occurred in the blender, damaging the blender and the press located under it.",
+   "warning_scenario": "Other or unclear",
+   "accident_scenario": "Combustible dust explosion",
+   "scenario_match": false,
+   "flagged": false,
+   "why_flagged": "",
+   "warning_barriers_not_held": [
+    "Inherent safety / design"
+   ],
+   "accident_barriers_failed": [
+    "Fire and explosion protection",
+    "Hazard identification and risk assessment",
+    "Housekeeping (dust, spills, combustibles)",
+    "Inherent safety / design",
+    "Maintenance quality (right parts, assembly)",
+    "Personal protective equipment"
+   ],
+   "same_barrier": [
+    "Inherent safety / design"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Housekeeping (dust, spills, combustibles)",
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)"
+   ]
+  },
+  {
+   "warning": "R065",
+   "accident": "C3529",
+   "accident_title": "Honeywell Chemical Incidents",
+   "year": "2003",
+   "deaths": 1,
+   "url": "https://www.csb.gov/honeywell-chemical-incidents/",
+   "warning_summary": "Reactor incident contaminated the chlorine coolant system with catalyst and reactor contents; cooler inspected fine, wider effect never evaluated.",
+   "csb_quote": "In July 2001, an incident in the G-143a reactor contaminated the coolant system with catalyst and other reactor contents. The system was then drained and refilled, and all associated equipment was tested to determine if the contamination caused any damage.",
+   "warning_scenario": "Incompatible chemicals mixed",
+   "accident_scenario": "Leak from corroded or failed equipment",
+   "scenario_match": false,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 38% of accidents",
+   "warning_barriers_not_held": [
+    "Hazard identification and risk assessment"
+   ],
+   "accident_barriers_failed": [
+    "Emergency isolation / shutdown",
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)",
+    "Leak / gas detection",
+    "Material receipt and compatibility control",
+    "Personal protective equipment"
+   ],
+   "same_barrier": [
+    "Hazard identification and risk assessment"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Inspection and testing (mechanical integrity)"
+   ]
+  },
+  {
+   "warning": "R066",
+   "accident": "C3574",
+   "accident_title": "Horsehead Holding Company Fatal Explosion and Fire",
+   "year": "2010",
+   "deaths": 2,
+   "url": "https://www.csb.gov/horsehead-holding-company-fatal-explosion-and-fire/",
+   "warning_summary": "Column B sump leaked repeatedly after feed start from partial blockage; strapped and lanced while feed rate was increased; cracked tray found.",
+   "csb_quote": "The timeline shows B sump leaking (suggesting blockage) being strapped on 14 July and an air",
+   "warning_scenario": "Leak from corroded or failed equipment",
+   "accident_scenario": "Overfill or overpressure",
+   "scenario_match": false,
+   "flagged": false,
+   "why_flagged": "",
+   "warning_barriers_not_held": [
+    "Maintenance quality (right parts, assembly)",
+    "Process control and operating limits"
+   ],
+   "accident_barriers_failed": [
+    "Alarm and operator response",
+    "Competence, supervision and staffing",
+    "Inherent safety / design",
+    "Maintenance quality (right parts, assembly)",
+    "Operating procedure / checklist",
+    "Process control and operating limits"
+   ],
+   "same_barrier": [
+    "Maintenance quality (right parts, assembly)",
+    "Process control and operating limits"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R067",
+   "accident": "C3541",
+   "accident_title": "Georgia-Pacific Corp. Hydrogen Sulfide Poisoning",
+   "year": "2002",
+   "deaths": 2,
+   "url": "https://www.csb.gov/georgia-pacific-corp-hydrogen-sulfide-poisoning/",
+   "warning_summary": "Each NaSH truck offload puts about 5 gallons into a pit drained to an acid sewer dosed with sulfuric acid; no H2S monitors.",
+   "csb_quote": "Those interviewed estimated that it was typical for approximately 5 gallons of NaSH to collect in the oil pit from various sources (pump leaking, flushing unloading lines, etc.) during each offloading of a tank truck.",
+   "warning_scenario": "Incompatible chemicals mixed",
+   "accident_scenario": "Incompatible chemicals mixed",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential; pattern deadly in 50% of accidents",
+   "warning_barriers_not_held": [
+    "Containment (bund, drains, secondary)",
+    "Hazard identification and risk assessment",
+    "Leak / gas detection",
+    "Operating procedure / checklist"
+   ],
+   "accident_barriers_failed": [
+    "Competence, supervision and staffing",
+    "Emergency response and rescue",
+    "Inherent safety / design",
+    "Leak / gas detection",
+    "Management of change"
+   ],
+   "same_barrier": [
+    "Leak / gas detection"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Management of change"
+   ]
+  },
+  {
+   "warning": "R068",
+   "accident": "C3499",
+   "accident_title": "Hoeganaes Corporation Fatal Flash Fires",
+   "year": "2011",
+   "deaths": 5,
+   "url": "https://www.csb.gov/hoeganaes-corporation-fatal-flash-fires/",
+   "warning_summary": "Baghouse for bucket elevator #12 out of service on and off for 7 days, leaving fine combustible iron dust in the work area.",
+   "csb_quote": "Yet, the CSB found that the baghouses were often out of service.",
+   "warning_scenario": "Combustible dust explosion",
+   "accident_scenario": "Combustible dust explosion",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 53% of accidents",
+   "warning_barriers_not_held": [
+    "Housekeeping (dust, spills, combustibles)",
+    "Inherent safety / design"
+   ],
+   "accident_barriers_failed": [
+    "Atmosphere / gas testing",
+    "Housekeeping (dust, spills, combustibles)",
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)",
+    "Operating procedure / checklist",
+    "Personal protective equipment"
+   ],
+   "same_barrier": [
+    "Housekeeping (dust, spills, combustibles)",
+    "Inherent safety / design"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Housekeeping (dust, spills, combustibles)"
+   ]
+  },
+  {
+   "warning": "R069",
+   "accident": "C3583",
+   "accident_title": "Tesoro Martinez Sulfuric Acid Spill",
+   "year": "2014",
+   "deaths": 0,
+   "url": "https://www.csb.gov/tesoro-martinez-sulfuric-acid-spill/",
+   "warning_summary": "Closed-loop acid sample stations taken out of service; operators back on old samplers with PPE only, PPE incomplete and incompatible.",
+   "csb_quote": "Due to reliability problems with these upgraded sample systems, however, Tesoro ceased efforts to make them functional and took them out of service.",
+   "warning_scenario": "Opening equipment not isolated",
+   "accident_scenario": "Leak from corroded or failed equipment",
+   "scenario_match": false,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 54% of accidents",
+   "warning_barriers_not_held": [
+    "Competence, supervision and staffing",
+    "Inherent safety / design",
+    "Personal protective equipment"
+   ],
+   "accident_barriers_failed": [
+    "Hazard identification and risk assessment",
+    "Inspection and testing (mechanical integrity)",
+    "Isolation and energy control",
+    "Maintenance quality (right parts, assembly)",
+    "Permit to work",
+    "Personal protective equipment"
+   ],
+   "same_barrier": [
+    "Personal protective equipment"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Inspection and testing (mechanical integrity)"
+   ]
+  },
+  {
+   "warning": "R070",
+   "accident": "C3574",
+   "accident_title": "Horsehead Holding Company Fatal Explosion and Fire",
+   "year": "2010",
+   "deaths": 2,
+   "url": "https://www.csb.gov/horsehead-holding-company-fatal-explosion-and-fire/",
+   "warning_summary": "Column B backed up with liquid zinc from sump blockage (fire seen through nostril boxes) and was shut down early; known oxide-column problem.",
+   "csb_quote": "The events leading up to the previous B column premature shutdown are described [Ref: Int. 8], and show that the column clearly backed up.",
+   "warning_scenario": "Overfill or overpressure",
+   "accident_scenario": "Overfill or overpressure",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 28% of accidents",
+   "warning_barriers_not_held": [
+    "Process control and operating limits"
+   ],
+   "accident_barriers_failed": [
+    "Alarm and operator response",
+    "Competence, supervision and staffing",
+    "Inherent safety / design",
+    "Maintenance quality (right parts, assembly)",
+    "Operating procedure / checklist",
+    "Process control and operating limits"
+   ],
+   "same_barrier": [
+    "Process control and operating limits"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R071",
+   "accident": "C3499",
+   "accident_title": "Hoeganaes Corporation Fatal Flash Fires",
+   "year": "2011",
+   "deaths": 5,
+   "url": "https://www.csb.gov/hoeganaes-corporation-fatal-flash-fires/",
+   "warning_summary": "Insurance audit asked for better housekeeping and a dust explosion study; base iron, furnace-feed and baghouse dust all tested explosible.",
+   "csb_quote": "The audit report noted that improved housekeeping was needed in several areas of the facility.",
+   "warning_scenario": "Combustible dust explosion",
+   "accident_scenario": "Combustible dust explosion",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 53% of accidents",
+   "warning_barriers_not_held": [
+    "Housekeeping (dust, spills, combustibles)"
+   ],
+   "accident_barriers_failed": [
+    "Atmosphere / gas testing",
+    "Housekeeping (dust, spills, combustibles)",
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)",
+    "Operating procedure / checklist",
+    "Personal protective equipment"
+   ],
+   "same_barrier": [
+    "Housekeeping (dust, spills, combustibles)"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Housekeeping (dust, spills, combustibles)"
+   ]
+  },
+  {
+   "warning": "R072",
+   "accident": "C3570",
+   "accident_title": "DuPont Belle Toxic Chemical Releases",
+   "year": "2010",
+   "deaths": 1,
+   "url": "https://www.csb.gov/dupont-belle-toxic-chemical-releases-/",
+   "warning_summary": "Audit found non-recommended hoses and externally corroded liquid phosgene lines in a damp shed; logged as observations, hoses unchanged.",
+   "csb_quote": "The team found, and noted as an observation, that the hoses used on the phosgene feed system were not one of the three types recommended for phosgene service by the DuPont P3H Standard, but did not require the Belle facility to use the appropriate hoses.",
+   "warning_scenario": "Leak from corroded or failed equipment",
+   "accident_scenario": "Leak from corroded or failed equipment",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential",
+   "warning_barriers_not_held": [
+    "Maintenance quality (right parts, assembly)"
+   ],
+   "accident_barriers_failed": [
+    "Alarm and operator response",
+    "Hazard identification and risk assessment",
+    "Inspection and testing (mechanical integrity)",
+    "Leak / gas detection",
+    "Maintenance quality (right parts, assembly)",
+    "Operating procedure / checklist"
+   ],
+   "same_barrier": [
+    "Maintenance quality (right parts, assembly)"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Inspection and testing (mechanical integrity)",
+    "Management of change"
+   ]
+  },
+  {
+   "warning": "R073",
+   "accident": "C3598",
+   "accident_title": "Kuraray Pasadena Release and Fire",
+   "year": "2018",
+   "deaths": 0,
+   "url": "https://www.csb.gov/kuraray-pasadena-release-and-fire/",
+   "warning_summary": "Vessel overpressured about 200 psi above MAWP with pressure control left in manual and alarms missed; relief vented ethylene to air, cloud did not ignite.",
+   "csb_quote": "More recently, Kuraray records show that on March 22, 2015, another emergency pressure-relief system discharged high-pressure ethylene horizontally into the air. As with the incident from the 1980s, the ethylene vapor cloud did not ignite.",
+   "warning_scenario": "Overfill or overpressure",
+   "accident_scenario": "Overfill or overpressure",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential; stopped by chance; pattern deadly in 38% of accidents",
+   "warning_barriers_not_held": [
+    "Alarm and operator response",
+    "Process control and operating limits"
+   ],
+   "accident_barriers_failed": [
+    "Hazard identification and risk assessment",
+    "Management of change",
+    "Operating procedure / checklist",
+    "Pressure relief / overflow protection",
+    "Safety instrumented function / interlock / trip",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [],
+   "barrier_match": false,
+   "stopped_by_chance": true,
+   "derived_barriers": [
+    "Inherent safety / design",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R074",
+   "accident": "C3626",
+   "accident_title": "Honeywell Geismar Chlorine and Hydrogen Fluoride Releases",
+   "year": "2023",
+   "deaths": 1,
+   "url": "https://www.csb.gov/honeywell-geismar-chlorine-and-hydrogen-fluoride-releases/",
+   "warning_summary": "HF reboiler shell found warped and thinned below Tmin five months before planned retirement; taken out of service with no release.",
+   "csb_quote": "Honeywell removed the reboiler from service and found that the shell had thinned to less than 0.100 inches, which was less than the Tmin, although no loss of containment had occurred.",
+   "warning_scenario": "Leak from corroded or failed equipment",
+   "accident_scenario": "Leak from corroded or failed equipment",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential",
+   "warning_barriers_not_held": [
+    "Inspection and testing (mechanical integrity)"
+   ],
+   "accident_barriers_failed": [
+    "Hazard identification and risk assessment",
+    "Inspection and testing (mechanical integrity)",
+    "Isolation and energy control",
+    "Leak / gas detection",
+    "Management of change",
+    "Operating procedure / checklist",
+    "Personal protective equipment"
+   ],
+   "same_barrier": [
+    "Inspection and testing (mechanical integrity)"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Inspection and testing (mechanical integrity)",
+    "Management of change",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R075",
+   "accident": "C3541",
+   "accident_title": "Georgia-Pacific Corp. Hydrogen Sulfide Poisoning",
+   "year": "2002",
+   "deaths": 2,
+   "url": "https://www.csb.gov/georgia-pacific-corp-hydrogen-sulfide-poisoning/",
+   "warning_summary": "Chlorine dioxide gas repeatedly seen leaking from a fiberglass manway on the acid sewer near the truck unloading station; repairs do not hold.",
+   "csb_quote": "Interviewed employees had observed leaking chlorine dioxide from the fiberglass manway on previous occasions and recalled repairs that were sometimes documented by work orders.",
+   "warning_scenario": "Leak from corroded or failed equipment",
+   "accident_scenario": "Incompatible chemicals mixed",
+   "scenario_match": false,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential",
+   "warning_barriers_not_held": [
+    "Inherent safety / design",
+    "Maintenance quality (right parts, assembly)"
+   ],
+   "accident_barriers_failed": [
+    "Competence, supervision and staffing",
+    "Emergency response and rescue",
+    "Inherent safety / design",
+    "Leak / gas detection",
+    "Management of change"
+   ],
+   "same_barrier": [
+    "Inherent safety / design"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Management of change"
+   ]
+  },
+  {
+   "warning": "R076",
+   "accident": "C3547",
+   "accident_title": "Morton International Inc. Runaway Chemical Reaction",
+   "year": "1998",
+   "deaths": 0,
+   "url": "https://www.csb.gov/morton-international-inc-runaway-chemical-reaction/",
+   "warning_summary": "Yellow 96 batch temperature overrode to 120 C during the hold as manual cooling could not control it; operators regained control.",
+   "csb_quote": "Batch 5 (November 1991): The operators noted “Temp override to 120 ... cooling inadequate to control temp” during a specified temperature hold at 108 to 110 °C.",
+   "warning_scenario": "Runaway or decomposition reaction",
+   "accident_scenario": "Runaway or decomposition reaction",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 35% of accidents",
+   "warning_barriers_not_held": [
+    "Inherent safety / design",
+    "Process control and operating limits"
+   ],
+   "accident_barriers_failed": [
+    "Hazard identification and risk assessment",
+    "Management of change",
+    "Operating procedure / checklist",
+    "Pressure relief / overflow protection",
+    "Process control and operating limits",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "same_barrier": [
+    "Process control and operating limits"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R077",
+   "accident": "C3545",
+   "accident_title": "Bethlehem Steel Corporation Gas Condensate Fire",
+   "year": "2001",
+   "deaths": 2,
+   "url": "https://www.csb.gov/bethlehem-steel-corporation-gas-condensate-fire/",
+   "warning_summary": "COG condensate reached #2 furnace burners; fire surged from doors and burning liquid engulfed a walkway with employees nearby; frozen, uninsulated drains.",
+   "csb_quote": "On January 30, flammable COG condensate reached the burners at the #2 continuous furnace (located to the north of the demolished #4 furnace), causing a large surge of fire that escaped from the doors of the furnace.",
+   "warning_scenario": "Fired equipment explosion",
+   "accident_scenario": "Opening equipment not isolated",
+   "scenario_match": false,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential; stopped by chance; pattern deadly in 33% of accidents",
+   "warning_barriers_not_held": [
+    "Inherent safety / design",
+    "Maintenance quality (right parts, assembly)"
+   ],
+   "accident_barriers_failed": [
+    "Hazard identification and risk assessment",
+    "Isolation and energy control",
+    "Maintenance quality (right parts, assembly)",
+    "Management of change",
+    "Operating procedure / checklist"
+   ],
+   "same_barrier": [
+    "Maintenance quality (right parts, assembly)"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": true,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Isolation and energy control",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R078",
+   "accident": "C3525",
+   "accident_title": "Sterigenics Ethylene Oxide Explosion",
+   "year": "2004",
+   "deaths": 0,
+   "url": "https://www.csb.gov/sterigenics-ethylene-oxide-explosion/",
+   "warning_summary": "PHA recommended an LFL monitor and alarm on the EO emission oxidizer to prevent catalyst overheating; management declined, not acted on.",
+   "csb_quote": "the team recommended the installation of a “LFL [Lower Flammability Level] monitor and alarm”",
+   "warning_scenario": "Fired equipment explosion",
+   "accident_scenario": "Fired equipment explosion",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 35% of accidents",
+   "warning_barriers_not_held": [
+    "Leak / gas detection"
+   ],
+   "accident_barriers_failed": [
+    "Competence, supervision and staffing",
+    "Hazard identification and risk assessment",
+    "Leak / gas detection",
+    "Safety instrumented function / interlock / trip",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [
+    "Leak / gas detection"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R079",
+   "accident": "C3592",
+   "accident_title": "Didion Milling Company Explosion and Fire",
+   "year": "2017",
+   "deaths": 5,
+   "url": "https://www.csb.gov/didion-milling-company-explosion-and-fire-/",
+   "warning_summary": "OSHA follow-up: Dry Grit Filter lacks deflagration isolation into the facility and dust analysis/MEC calculations questioned; 2010 citation abatement unclear.",
+   "csb_quote": "The explosion protection provided for the Grit dust collector did not include elements of deflagration isolation protection to prevent a potential deflagration occurring within the collector from returning back into the facility",
+   "warning_scenario": "Combustible dust explosion",
+   "accident_scenario": "Combustible dust explosion",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 53% of accidents",
+   "warning_barriers_not_held": [
+    "Fire and explosion protection",
+    "Hazard identification and risk assessment"
+   ],
+   "accident_barriers_failed": [
+    "Emergency response and rescue",
+    "Fire and explosion protection",
+    "Hazard identification and risk assessment",
+    "Housekeeping (dust, spills, combustibles)",
+    "Management of change",
+    "Personal protective equipment"
+   ],
+   "same_barrier": [
+    "Fire and explosion protection",
+    "Hazard identification and risk assessment"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Emergency response and rescue",
+    "Housekeeping (dust, spills, combustibles)",
+    "Management of change"
+   ]
+  },
+  {
+   "warning": "R080",
+   "accident": "C3501",
+   "accident_title": "Bayer CropScience Pesticide Waste Tank Explosion",
+   "year": "2008",
+   "deaths": 2,
+   "url": "https://www.csb.gov/bayer-cropscience-pesticide-waste-tank-explosion/",
+   "warning_summary": "Routine bypass of two safety interlocks at residue treater startup because the heater cannot reach the 135 C setpoint; heater not fixed.",
+   "csb_quote": "To resolve the issue during start-ups, some board operators bypassed the minimum temperature safety interlock and manually opened the flasher bottoms feed valve when the residue treater solvent temperature was within about 5-10 degrees of the operating temperature.",
+   "warning_scenario": "Runaway or decomposition reaction",
+   "accident_scenario": "Runaway or decomposition reaction",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 33% of accidents",
+   "warning_barriers_not_held": [
+    "Inherent safety / design",
+    "Operating procedure / checklist",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "accident_barriers_failed": [
+    "Competence, supervision and staffing",
+    "Emergency response and rescue",
+    "Hazard identification and risk assessment",
+    "Leak / gas detection",
+    "Operating procedure / checklist",
+    "Pressure relief / overflow protection",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "same_barrier": [
+    "Operating procedure / checklist",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Management of change",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R081",
+   "accident": "C3626",
+   "accident_title": "Honeywell Geismar Chlorine and Hydrogen Fluoride Releases",
+   "year": "2023",
+   "deaths": 1,
+   "url": "https://www.csb.gov/honeywell-geismar-chlorine-and-hydrogen-fluoride-releases/",
+   "warning_summary": "Carbon steel shell of the HF reboiler leaked through the wall before its next UT after the UT interval was lengthened; replaced in kind.",
+   "csb_quote": "In April 2008, however, the reboiler shell developed a leak through the shell wall",
+   "warning_scenario": "Leak from corroded or failed equipment",
+   "accident_scenario": "Leak from corroded or failed equipment",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential",
+   "warning_barriers_not_held": [
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)"
+   ],
+   "accident_barriers_failed": [
+    "Hazard identification and risk assessment",
+    "Inspection and testing (mechanical integrity)",
+    "Isolation and energy control",
+    "Leak / gas detection",
+    "Management of change",
+    "Operating procedure / checklist",
+    "Personal protective equipment"
+   ],
+   "same_barrier": [
+    "Inspection and testing (mechanical integrity)"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Inspection and testing (mechanical integrity)",
+    "Management of change",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R082",
+   "accident": "C3626",
+   "accident_title": "Honeywell Geismar Chlorine and Hydrogen Fluoride Releases",
+   "year": "2023",
+   "deaths": 1,
+   "url": "https://www.csb.gov/honeywell-geismar-chlorine-and-hydrogen-fluoride-releases/",
+   "warning_summary": "Recurring corrosion of 304 SS gaskets and flange faces in recycle HF service; MOC to change gaskets has no completion date.",
+   "csb_quote": "Shortly after the 245 unit was commissioned in 2002, Honeywell began observing corrosion damage to spiral wound gaskets and piping flange faces in recycle HF service.",
+   "warning_scenario": "Leak from corroded or failed equipment",
+   "accident_scenario": "Leak from corroded or failed equipment",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential",
+   "warning_barriers_not_held": [
+    "Maintenance quality (right parts, assembly)",
+    "Management of change"
+   ],
+   "accident_barriers_failed": [
+    "Hazard identification and risk assessment",
+    "Inspection and testing (mechanical integrity)",
+    "Isolation and energy control",
+    "Leak / gas detection",
+    "Management of change",
+    "Operating procedure / checklist",
+    "Personal protective equipment"
+   ],
+   "same_barrier": [
+    "Management of change"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Inspection and testing (mechanical integrity)",
+    "Management of change",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R083",
+   "accident": "C3633",
+   "accident_title": "Givaudan Sense Colour Explosion",
+   "year": "2024",
+   "deaths": 2,
+   "url": "https://www.csb.gov/givaudan-sense-colour-explosion-/",
+   "warning_summary": "Caramel colouring vessel with no alarm or relief overheated and ruptured; one fatality, 26,000 lb aqueous ammonia released, 1,500 sheltered.",
+   "csb_quote": "4/11/2003 2:10 a.m. Previous fatal incident at D.D. Williamson site. A vessel explosion fatally injured one operator,",
+   "warning_scenario": "Overfill or overpressure",
+   "accident_scenario": "Runaway or decomposition reaction",
+   "scenario_match": false,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential; pattern deadly in 38% of accidents",
+   "warning_barriers_not_held": [
+    "Alarm and operator response",
+    "Competence, supervision and staffing",
+    "Pressure relief / overflow protection",
+    "Process control and operating limits"
+   ],
+   "accident_barriers_failed": [
+    "Alarm and operator response",
+    "Competence, supervision and staffing",
+    "Hazard identification and risk assessment",
+    "Management of change",
+    "Pressure relief / overflow protection",
+    "Process control and operating limits",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [
+    "Alarm and operator response",
+    "Competence, supervision and staffing",
+    "Pressure relief / overflow protection",
+    "Process control and operating limits"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R084",
+   "accident": "C3498",
+   "accident_title": "AL Solutions Fatal Dust Explosion",
+   "year": "2010",
+   "deaths": 3,
+   "url": "https://www.csb.gov/al-solutions-fatal-dust-explosion/",
+   "warning_summary": "Supervisor fatally injured when residual zirconium metal ignited while he was shovelling it out inside the mill tank.",
+   "csb_quote": "In July 2006, a supervisor was fatally injured while cleaning out the inside of the mill tank when residual metal in the mill ignited.",
+   "warning_scenario": "Combustible dust explosion",
+   "accident_scenario": "Combustible dust explosion",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential; pattern deadly in 53% of accidents",
+   "warning_barriers_not_held": [
+    "Inherent safety / design",
+    "Operating procedure / checklist",
+    "Permit to work",
+    "Personal protective equipment"
+   ],
+   "accident_barriers_failed": [
+    "Fire and explosion protection",
+    "Hazard identification and risk assessment",
+    "Housekeeping (dust, spills, combustibles)",
+    "Inherent safety / design",
+    "Maintenance quality (right parts, assembly)",
+    "Personal protective equipment"
+   ],
+   "same_barrier": [
+    "Inherent safety / design",
+    "Personal protective equipment"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Housekeeping (dust, spills, combustibles)",
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)"
+   ]
+  },
+  {
+   "warning": "R085",
+   "accident": "C3525",
+   "accident_title": "Sterigenics Ethylene Oxide Explosion",
+   "year": "2004",
+   "deaths": 0,
+   "url": "https://www.csb.gov/sterigenics-ethylene-oxide-explosion/",
+   "warning_summary": "Operator opened the wrong sterilizer door mid-cycle; backvent sent EO-laden air to the oxidizer, which exploded. No injuries.",
+   "csb_quote": "he discovered his mistake quickly and closed the door, but not before initiating the backvent and causing airflow to the oxidizer. An explosion followed, but no one was injured, and damage was limited to the oxidizer and ventilation ducting.",
+   "warning_scenario": "Fired equipment explosion",
+   "accident_scenario": "Fired equipment explosion",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential; pattern deadly in 35% of accidents",
+   "warning_barriers_not_held": [
+    "Equipment and line identification",
+    "Fire and explosion protection",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "accident_barriers_failed": [
+    "Competence, supervision and staffing",
+    "Hazard identification and risk assessment",
+    "Leak / gas detection",
+    "Safety instrumented function / interlock / trip",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [
+    "Safety instrumented function / interlock / trip"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R086",
+   "accident": "C3501",
+   "accident_title": "Bayer CropScience Pesticide Waste Tank Explosion",
+   "year": "2008",
+   "deaths": 2,
+   "url": "https://www.csb.gov/bayer-cropscience-pesticide-waste-tank-explosion/",
+   "warning_summary": "Flow indicator malfunction caused over-chlorination and violent decomposition in the CAO reactor loop; explosion and fire killed one, injured two.",
+   "csb_quote": "Investigators concluded that a flow indicator malfunction led to over-chlorination of acetaldoxime, which led to a violent decomposition.",
+   "warning_scenario": "Runaway or decomposition reaction",
+   "accident_scenario": "Runaway or decomposition reaction",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential; pattern deadly in 33% of accidents",
+   "warning_barriers_not_held": [
+    "Alarm and operator response",
+    "Process control and operating limits",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "accident_barriers_failed": [
+    "Competence, supervision and staffing",
+    "Emergency response and rescue",
+    "Hazard identification and risk assessment",
+    "Leak / gas detection",
+    "Operating procedure / checklist",
+    "Pressure relief / overflow protection",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "same_barrier": [
+    "Safety instrumented function / interlock / trip"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Management of change",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R087",
+   "accident": "C3543",
+   "accident_title": "BP Amoco Thermal Decomposition Incident",
+   "year": "2001",
+   "deaths": 3,
+   "url": "https://www.csb.gov/bp-amoco-thermal-decomposition-incident/",
+   "warning_summary": "Polymer catch tank drains plug with solid plastic, so absence of pressure or chemicals cannot be verified before opening; no preparation practice.",
+   "csb_quote": "Operating experience revealed that the design of the polymer catch tank did not afford a practical and reliable method for workers to check for hazards before opening the vessel.",
+   "warning_scenario": "Opening equipment not isolated",
+   "accident_scenario": "Opening equipment not isolated",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 53% of accidents",
+   "warning_barriers_not_held": [
+    "Inherent safety / design",
+    "Isolation and energy control",
+    "Operating procedure / checklist"
+   ],
+   "accident_barriers_failed": [
+    "Hazard identification and risk assessment",
+    "Isolation and energy control",
+    "Management of change",
+    "Operating procedure / checklist",
+    "Pressure relief / overflow protection",
+    "Process control and operating limits"
+   ],
+   "same_barrier": [
+    "Isolation and energy control",
+    "Operating procedure / checklist"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Isolation and energy control"
+   ]
+  },
+  {
+   "warning": "R088",
+   "accident": "C3570",
+   "accident_title": "DuPont Belle Toxic Chemical Releases",
+   "year": "2010",
+   "deaths": 1,
+   "url": "https://www.csb.gov/dupont-belle-toxic-chemical-releases-/",
+   "warning_summary": "About 40 lb oleum leaked from tower circulation piping; ESD and fume alert judged unnecessary; PM recommendation for oleum piping not completed.",
+   "csb_quote": "On January 27, 2009, almost a year to the day prior to the incident, a leak developed in the Oleum Tower circulation piping.",
+   "warning_scenario": "Leak from corroded or failed equipment",
+   "accident_scenario": "Leak from corroded or failed equipment",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential",
+   "warning_barriers_not_held": [
+    "Emergency isolation / shutdown",
+    "Inspection and testing (mechanical integrity)"
+   ],
+   "accident_barriers_failed": [
+    "Alarm and operator response",
+    "Hazard identification and risk assessment",
+    "Inspection and testing (mechanical integrity)",
+    "Leak / gas detection",
+    "Maintenance quality (right parts, assembly)",
+    "Operating procedure / checklist"
+   ],
+   "same_barrier": [
+    "Inspection and testing (mechanical integrity)"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Inspection and testing (mechanical integrity)",
+    "Management of change"
+   ]
+  },
+  {
+   "warning": "R089",
+   "accident": "C3576",
+   "accident_title": "US Ink Fire",
+   "year": "2012",
+   "deaths": 0,
+   "url": "https://www.csb.gov/us-ink-fire/",
+   "warning_summary": "New pre-mix room dust collection system ran all night because its automatic shutoff does not work; switched off by hand and reported.",
+   "csb_quote": "the dust collection system had run all night, a departure from the initial design intent of automatic start-up and shutdown, in sync with the mixing tanks.",
+   "warning_scenario": "Combustible dust explosion",
+   "accident_scenario": "Combustible dust explosion",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "pattern deadly in 59% of accidents",
+   "warning_barriers_not_held": [
+    "Contractor control",
+    "Process control and operating limits"
+   ],
+   "accident_barriers_failed": [
+    "Competence, supervision and staffing",
+    "Emergency response and rescue",
+    "Inspection and testing (mechanical integrity)",
+    "Management of change",
+    "Personal protective equipment",
+    "Process control and operating limits"
+   ],
+   "same_barrier": [
+    "Process control and operating limits"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Inherent safety / design",
+    "Management of change"
+   ]
+  },
+  {
+   "warning": "R090",
+   "accident": "C3633",
+   "accident_title": "Givaudan Sense Colour Explosion",
+   "year": "2024",
+   "deaths": 2,
+   "url": "https://www.csb.gov/givaudan-sense-colour-explosion-/",
+   "warning_summary": "Relief valves enlarged after reactivity tests: Reactor 3 HAZOP update still open, Reactor 4 changed without MOC, other reactors keep original reliefs.",
+   "csb_quote": "In the Reactor 3 Management of Change, D.D. Williamson created an action item to update the HAZOP with the relief system changes but then did not implement the action,",
+   "warning_scenario": "Runaway or decomposition reaction",
+   "accident_scenario": "Runaway or decomposition reaction",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 31% of accidents",
+   "warning_barriers_not_held": [
+    "Hazard identification and risk assessment",
+    "Management of change",
+    "Pressure relief / overflow protection"
+   ],
+   "accident_barriers_failed": [
+    "Alarm and operator response",
+    "Competence, supervision and staffing",
+    "Hazard identification and risk assessment",
+    "Management of change",
+    "Pressure relief / overflow protection",
+    "Process control and operating limits",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [
+    "Hazard identification and risk assessment",
+    "Management of change",
+    "Pressure relief / overflow protection"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R091",
+   "accident": "C3590",
+   "accident_title": "ExxonMobil Baton Rouge Refinery Chemical Release and Fire",
+   "year": "2016",
+   "deaths": 0,
+   "url": "https://www.csb.gov/exxonmobil-baton-rouge-refinery-chemical-release-and-fire/",
+   "warning_summary": "Plug valve gearboxes in the alkylation unit keep failing so handwheels do not move the stem; several removed; cause not investigated.",
+   "csb_quote": "some Baton Rouge refinery operators told the CSB that they previously encountered numerous difficulties while trying to operate gearboxes in the refinery’s alkylation unit, such as a free spinning or stuck handwheel.",
+   "warning_scenario": "Other or unclear",
+   "accident_scenario": "Opening equipment not isolated",
+   "scenario_match": false,
+   "flagged": false,
+   "why_flagged": "",
+   "warning_barriers_not_held": [
+    "Isolation and energy control",
+    "Maintenance quality (right parts, assembly)"
+   ],
+   "accident_barriers_failed": [
+    "Competence, supervision and staffing",
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Operating procedure / checklist"
+   ],
+   "same_barrier": [],
+   "barrier_match": false,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R092",
+   "accident": "C3543",
+   "accident_title": "BP Amoco Thermal Decomposition Incident",
+   "year": "2001",
+   "deaths": 3,
+   "url": "https://www.csb.gov/bp-amoco-thermal-decomposition-incident/",
+   "warning_summary": "Diverted reactor effluent overfilled catch tank or knockout pot at least twice, plugging the common vent; relief found fouled; no reliable level.",
+   "csb_quote": "On at least two prior occasions, this resulted in overfilling one of the two vessels and plugging their common vent line.",
+   "warning_scenario": "Overfill or overpressure",
+   "accident_scenario": "Opening equipment not isolated",
+   "scenario_match": false,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 38% of accidents",
+   "warning_barriers_not_held": [
+    "Pressure relief / overflow protection",
+    "Process control and operating limits"
+   ],
+   "accident_barriers_failed": [
+    "Hazard identification and risk assessment",
+    "Isolation and energy control",
+    "Management of change",
+    "Operating procedure / checklist",
+    "Pressure relief / overflow protection",
+    "Process control and operating limits"
+   ],
+   "same_barrier": [
+    "Pressure relief / overflow protection",
+    "Process control and operating limits"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Isolation and energy control"
+   ]
+  },
+  {
+   "warning": "R093",
+   "accident": "C3629",
+   "accident_title": "TS USA Molten Salt Eruption",
+   "year": "2024",
+   "deaths": 1,
+   "url": "https://www.csb.gov/ts-usa-molten-salt-eruption/",
+   "warning_summary": "Water trapped in a roller's cooling coil flashed in a 1,040°F salt bath, ejecting cap and molten salt; three employees burned.",
+   "csb_quote": "On January 25, 2018, an explosion occurred at a TS ETSA facility in Aguascalientes, Mexico, that injured three workers and caused serious damage at the facility.",
+   "warning_scenario": "Fired equipment explosion",
+   "accident_scenario": "Fired equipment explosion",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential; pattern deadly in 32% of accidents",
+   "warning_barriers_not_held": [
+    "Maintenance quality (right parts, assembly)",
+    "Material receipt and compatibility control",
+    "Operating procedure / checklist"
+   ],
+   "accident_barriers_failed": [
+    "Competence, supervision and staffing",
+    "Fire and explosion protection",
+    "Hazard identification and risk assessment",
+    "Management of change",
+    "Material receipt and compatibility control",
+    "Operating procedure / checklist"
+   ],
+   "same_barrier": [
+    "Material receipt and compatibility control",
+    "Operating procedure / checklist"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R094",
+   "accident": "C3567",
+   "accident_title": "Caribbean Petroleum Corporation (CAPECO) Refinery Tank Explosion and Fire",
+   "year": "2009",
+   "deaths": 0,
+   "url": "https://www.csb.gov/caribbean-petroleum-corporation-capeco-refinery-tank-explosion-and-fire/",
+   "warning_summary": "Tank 409 level transmitter out of service and other gauging faults open; levels read manually and fill times calculated by hand.",
+   "csb_quote": "During October 2009, the level transmitter for Tank 409 was out of service from the week prior, and maintenance personnel were waiting for repair parts.",
+   "warning_scenario": "Overfill or overpressure",
+   "accident_scenario": "Overfill or overpressure",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "pattern deadly in 30% of accidents",
+   "warning_barriers_not_held": [
+    "Maintenance quality (right parts, assembly)",
+    "Process control and operating limits"
+   ],
+   "accident_barriers_failed": [
+    "Alarm and operator response",
+    "Containment (bund, drains, secondary)",
+    "Emergency response and rescue",
+    "Inspection and testing (mechanical integrity)",
+    "Operating procedure / checklist",
+    "Process control and operating limits",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "same_barrier": [
+    "Process control and operating limits"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Inspection and testing (mechanical integrity)"
+   ]
+  },
+  {
+   "warning": "R095",
+   "accident": "C3625",
+   "accident_title": "Marathon Martinez Renewable Fuels Fire",
+   "year": "2023",
+   "deaths": 0,
+   "url": "https://www.csb.gov/marathon-martinez-renewable-fuels-fire-/",
+   "warning_summary": "At startup, open bypass valves diverted flow from a fired heater; bypass downstream of SIS flow meter defeated the low-flow trip; tubes coked.",
+   "csb_quote": "the low-flow condition was not detected because the bypass line was installed downstream of the SIS flow meter […], essentially defeating the safety system.",
+   "warning_scenario": "Fired equipment explosion",
+   "accident_scenario": "Fired equipment explosion",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 40% of accidents",
+   "warning_barriers_not_held": [
+    "Hazard identification and risk assessment",
+    "Management of change",
+    "Operating procedure / checklist",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "accident_barriers_failed": [
+    "Competence, supervision and staffing",
+    "Equipment and line identification",
+    "Hazard identification and risk assessment",
+    "Operating procedure / checklist",
+    "Process control and operating limits",
+    "Safety instrumented function / interlock / trip",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [
+    "Hazard identification and risk assessment",
+    "Operating procedure / checklist",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R096",
+   "accident": "C3542",
+   "accident_title": "Motiva Enterprises Sulfuric Acid Tank Explosion",
+   "year": "2001",
+   "deaths": 1,
+   "url": "https://www.csb.gov/motiva-enterprises-sulfuric-acid-tank-explosion/",
+   "warning_summary": "New hole found in Tank 393 shell above two earlier leaks; patched; overdue external inspection and thickness checks never done.",
+   "csb_quote": "September 1999 Due to recent tank failure, it is recommended that this tank be taken out of",
+   "warning_scenario": "Leak from corroded or failed equipment",
+   "accident_scenario": "Hot work ignites flammables",
+   "scenario_match": false,
+   "flagged": false,
+   "why_flagged": "",
+   "warning_barriers_not_held": [
+    "Inspection and testing (mechanical integrity)"
+   ],
+   "accident_barriers_failed": [
+    "Atmosphere / gas testing",
+    "Fire and explosion protection",
+    "Hot work precautions",
+    "Inspection and testing (mechanical integrity)",
+    "Management of change",
+    "Pressure relief / overflow protection"
+   ],
+   "same_barrier": [
+    "Inspection and testing (mechanical integrity)"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hot work precautions",
+    "Inspection and testing (mechanical integrity)",
+    "Management of change"
+   ]
+  },
+  {
+   "warning": "R097",
+   "accident": "C3494",
+   "accident_title": "Chevron Richmond Refinery Fire",
+   "year": "2012",
+   "deaths": 0,
+   "url": "https://www.csb.gov/chevron-richmond-refinery-fire/",
+   "warning_summary": "Carbon steel 4-sidecut line above 600°F at high sulfidation risk: 9-Chrome replacement denied and required 100% inspection not done.",
+   "csb_quote": "to replace the 4-sidecut piping to 9-Chrome resulted in a recommendation to replace the piping during the 2011 turnaround. However, the IMPACT Core Team ultimately denied replacement",
+   "warning_scenario": "Leak from corroded or failed equipment",
+   "accident_scenario": "Leak from corroded or failed equipment",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential",
+   "warning_barriers_not_held": [
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)"
+   ],
+   "accident_barriers_failed": [
+    "Emergency response and rescue",
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)",
+    "Operating procedure / checklist",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Emergency response and rescue",
+    "Inspection and testing (mechanical integrity)"
+   ]
+  },
+  {
+   "warning": "R098",
+   "accident": "C3598",
+   "accident_title": "Kuraray Pasadena Release and Fire",
+   "year": "2018",
+   "deaths": 0,
+   "url": "https://www.csb.gov/kuraray-pasadena-release-and-fire/",
+   "warning_summary": "PHA found ethylene relief releases from EVAL Reactor 2 could cause a VCE with fatalities; study rejected and automation postponed.",
+   "csb_quote": "The PHA team also recommended that Kuraray perform a study to evaluate potential ethylene releases from emergency pressure-relief systems and their impact on personnel. Kuraray management did not accept the PHA team’s recommendation, however, and Kuraray never performed the proposed study.",
+   "warning_scenario": "Overfill or overpressure",
+   "accident_scenario": "Overfill or overpressure",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 30% of accidents",
+   "warning_barriers_not_held": [
+    "Alarm and operator response",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "accident_barriers_failed": [
+    "Hazard identification and risk assessment",
+    "Management of change",
+    "Operating procedure / checklist",
+    "Pressure relief / overflow protection",
+    "Safety instrumented function / interlock / trip",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [
+    "Safety instrumented function / interlock / trip"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Inherent safety / design",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R099",
+   "accident": "C3525",
+   "accident_title": "Sterigenics Ethylene Oxide Explosion",
+   "year": "2004",
+   "deaths": 0,
+   "url": "https://www.csb.gov/sterigenics-ethylene-oxide-explosion/",
+   "warning_summary": "PHA revalidation found a catastrophic oxidizer explosion scenario but only recommended studying explosion relief; industry events reviewed without actions; nothing installed.",
+   "csb_quote": "It identified a catastrophic explosion scenario involving the oxidizer, but recommended only that the facility investigate the prospect of equipping the oxidizer with explosion relief equipment.",
+   "warning_scenario": "Fired equipment explosion",
+   "accident_scenario": "Fired equipment explosion",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 35% of accidents",
+   "warning_barriers_not_held": [
+    "Fire and explosion protection",
+    "Hazard identification and risk assessment"
+   ],
+   "accident_barriers_failed": [
+    "Competence, supervision and staffing",
+    "Hazard identification and risk assessment",
+    "Leak / gas detection",
+    "Safety instrumented function / interlock / trip",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [
+    "Hazard identification and risk assessment"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R100",
+   "accident": "C3517",
+   "accident_title": "Formosa Plastics Vinyl Chloride Explosion",
+   "year": "2004",
+   "deaths": 5,
+   "url": "https://www.csb.gov/formosa-plastics-vinyl-chloride-explosion/",
+   "warning_summary": "Operator bypassed reactor bottom valve interlock and transferred an operating reactor to the stripper tank; relief lifted and vented VCM to atmosphere.",
+   "csb_quote": "an operator mistakenly transferred the contents of an operating reactor to a stripper tank. Consequently, pressure in the stripper tank exceeded its relief device setpoint and VCM released through the vent pipe to the atmosphere.",
+   "warning_scenario": "Overfill or overpressure",
+   "accident_scenario": "Opening equipment not isolated",
+   "scenario_match": false,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential; pattern deadly in 38% of accidents",
+   "warning_barriers_not_held": [
+    "Competence, supervision and staffing",
+    "Operating procedure / checklist",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "accident_barriers_failed": [
+    "Competence, supervision and staffing",
+    "Emergency response and rescue",
+    "Equipment and line identification",
+    "Hazard identification and risk assessment",
+    "Operating procedure / checklist",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "same_barrier": [
+    "Competence, supervision and staffing",
+    "Operating procedure / checklist",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Alarm and operator response",
+    "Emergency response and rescue",
+    "Inherent safety / design"
+   ]
+  },
+  {
+   "warning": "R101",
+   "accident": "C3567",
+   "accident_title": "Caribbean Petroleum Corporation (CAPECO) Refinery Tank Explosion and Fire",
+   "year": "2009",
+   "deaths": 0,
+   "url": "https://www.csb.gov/caribbean-petroleum-corporation-capeco-refinery-tank-explosion-and-fire/",
+   "warning_summary": "EPA SPCC inspections 1992-2004 found leaking valves and lines, weak secondary containment, unlocked valves and oil sheen migrating through dike drains.",
+   "csb_quote": "For the 12-year period, SPCC inspections revealed problems with leaking transfer valves, leaking product lines, insufficient secondary containment, failure to lock valves that could release content, and oil sheen present in dikes and adjacent dikes",
+   "warning_scenario": "Leak from corroded or failed equipment",
+   "accident_scenario": "Overfill or overpressure",
+   "scenario_match": false,
+   "flagged": false,
+   "why_flagged": "",
+   "warning_barriers_not_held": [
+    "Containment (bund, drains, secondary)",
+    "Isolation and energy control"
+   ],
+   "accident_barriers_failed": [
+    "Alarm and operator response",
+    "Containment (bund, drains, secondary)",
+    "Emergency response and rescue",
+    "Inspection and testing (mechanical integrity)",
+    "Operating procedure / checklist",
+    "Process control and operating limits",
+    "Safety instrumented function / interlock / trip"
+   ],
+   "same_barrier": [
+    "Containment (bund, drains, secondary)"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Inspection and testing (mechanical integrity)"
+   ]
+  },
+  {
+   "warning": "R102",
+   "accident": "C3568",
+   "accident_title": "NDK Crystal Inc. Explosion with Offsite Fatality",
+   "year": "2009",
+   "deaths": 1,
+   "url": "https://www.csb.gov/ndk-crystal-inc-explosion-with-offsite-fatality-/",
+   "warning_summary": "Crystal-growing pressure vessel with caustic never internally inspected in six years; state inspections external only because vessels approved for non-corrosive service.",
+   "csb_quote": "NDK has no documentation of any internal inspections of Vessel No. 2 throughout its six-year service life.",
+   "warning_scenario": "Leak from corroded or failed equipment",
+   "accident_scenario": "Leak from corroded or failed equipment",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential",
+   "warning_barriers_not_held": [
+    "Hazard identification and risk assessment",
+    "Inspection and testing (mechanical integrity)"
+   ],
+   "accident_barriers_failed": [
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [
+    "Hazard identification and risk assessment",
+    "Inspection and testing (mechanical integrity)"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)"
+   ]
+  },
+  {
+   "warning": "R103",
+   "accident": "C3590",
+   "accident_title": "ExxonMobil Baton Rouge Refinery Chemical Release and Fire",
+   "year": "2016",
+   "deaths": 0,
+   "url": "https://www.csb.gov/exxonmobil-baton-rouge-refinery-chemical-release-and-fire/",
+   "warning_summary": "Operators remove plug valve gearboxes without procedure or training; on older valves the bracket bolts also hold the pressure-retaining top-cap.",
+   "csb_quote": "when alkylation unit operators encountered a malfunctioning gearbox on a plug valve, it was an accepted practice for the operator to remove the gearbox to open or close the valve with a pipe wrench.",
+   "warning_scenario": "Opening equipment not isolated",
+   "accident_scenario": "Opening equipment not isolated",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 55% of accidents",
+   "warning_barriers_not_held": [
+    "Competence, supervision and staffing",
+    "Inherent safety / design",
+    "Operating procedure / checklist"
+   ],
+   "accident_barriers_failed": [
+    "Competence, supervision and staffing",
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Operating procedure / checklist"
+   ],
+   "same_barrier": [
+    "Competence, supervision and staffing",
+    "Inherent safety / design",
+    "Operating procedure / checklist"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R104",
+   "accident": "C3598",
+   "accident_title": "Kuraray Pasadena Release and Fire",
+   "year": "2018",
+   "deaths": 0,
+   "url": "https://www.csb.gov/kuraray-pasadena-release-and-fire/",
+   "warning_summary": "Relief system review found some vents could release liquid ethylene to air (VCE potential); $10M flare redesign awaiting decision.",
+   "csb_quote": "the firm found that for some of Kuraray’s systems, liquid ethylene could be released into the air, creating the potential for a vapor cloud explosion.",
+   "warning_scenario": "Overfill or overpressure",
+   "accident_scenario": "Overfill or overpressure",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "major/catastrophic potential; pattern deadly in 30% of accidents",
+   "warning_barriers_not_held": [
+    "Pressure relief / overflow protection"
+   ],
+   "accident_barriers_failed": [
+    "Hazard identification and risk assessment",
+    "Management of change",
+    "Operating procedure / checklist",
+    "Pressure relief / overflow protection",
+    "Safety instrumented function / interlock / trip",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [
+    "Pressure relief / overflow protection"
+   ],
+   "barrier_match": true,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Inherent safety / design",
+    "Operating procedure / checklist"
+   ]
+  },
+  {
+   "warning": "R105",
+   "accident": "C3592",
+   "accident_title": "Didion Milling Company Explosion and Fire",
+   "year": "2017",
+   "deaths": 5,
+   "url": "https://www.csb.gov/didion-milling-company-explosion-and-fire-/",
+   "warning_summary": "Blocked gap mill developed embers and fire, flames out of discharge line; fire department responded; mechanic's sheet metal stopped spread to Torit filter.",
+   "csb_quote": "On October 18, 2012, smoke and burning embers were observed in the bottom of the South BM gap mill in 1B.",
+   "warning_scenario": "Combustible dust explosion",
+   "accident_scenario": "Combustible dust explosion",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential; stopped by chance; pattern deadly in 53% of accidents",
+   "warning_barriers_not_held": [
+    "Process control and operating limits"
+   ],
+   "accident_barriers_failed": [
+    "Emergency response and rescue",
+    "Fire and explosion protection",
+    "Hazard identification and risk assessment",
+    "Housekeeping (dust, spills, combustibles)",
+    "Management of change",
+    "Personal protective equipment"
+   ],
+   "same_barrier": [],
+   "barrier_match": false,
+   "stopped_by_chance": true,
+   "derived_barriers": [
+    "Emergency response and rescue",
+    "Housekeeping (dust, spills, combustibles)",
+    "Management of change"
+   ]
+  },
+  {
+   "warning": "R106",
+   "accident": "C3532",
+   "accident_title": "Isotec/Sigma Aldrich Nitric Oxide Explosion",
+   "year": "2003",
+   "deaths": 0,
+   "url": "https://www.csb.gov/isotec/sigma-aldrich-nitric-oxide-explosion/",
+   "warning_summary": "Nitric oxide leaked from column piping into the vacuum jacket of column N2 and detonated below ground; cause unknown; column abandoned.",
+   "csb_quote": "Although the Isotec investigation team concluded that a detonation had occurred in the distillation column assembly, they were unable to recover the damaged section to identify the cause or exact location of the failure",
+   "warning_scenario": "Leak from corroded or failed equipment",
+   "accident_scenario": "Runaway or decomposition reaction",
+   "scenario_match": false,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential",
+   "warning_barriers_not_held": [],
+   "accident_barriers_failed": [
+    "Emergency response and rescue",
+    "Fire and explosion protection",
+    "Hazard identification and risk assessment",
+    "Pressure relief / overflow protection",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [],
+   "barrier_match": false,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)"
+   ]
+  },
+  {
+   "warning": "R107",
+   "accident": "C3515",
+   "accident_title": "BP America (Texas City) Refinery Explosion",
+   "year": "2005",
+   "deaths": 15,
+   "url": "https://www.csb.gov/bp-america-texas-city-refinery-explosion/",
+   "warning_summary": "DIH tower overfilled; relief valves sent hydrocarbon to a blowdown stack venting to atmosphere; flammable readings high; unit shut down and area fogged.",
+   "csb_quote": "In an incident on February 12, 1994, overfilling the 115-foot (35-meter) tall Deisohexanizer (DIH) distillation tower resulted in hydrocarbon vapor being released to the atmosphere from emergency relief valves that opened to the ISOM blowdown system.",
+   "warning_scenario": "Overfill or overpressure",
+   "accident_scenario": "Overfill or overpressure",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential; pattern deadly in 28% of accidents",
+   "warning_barriers_not_held": [
+    "Inherent safety / design"
+   ],
+   "accident_barriers_failed": [
+    "Alarm and operator response",
+    "Competence, supervision and staffing",
+    "Inspection and testing (mechanical integrity)",
+    "Operating procedure / checklist",
+    "Pressure relief / overflow protection",
+    "Safety instrumented function / interlock / trip",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [],
+   "barrier_match": false,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Alarm and operator response",
+    "Inspection and testing (mechanical integrity)",
+    "Operating procedure / checklist",
+    "Siting and separation of people"
+   ]
+  },
+  {
+   "warning": "R108",
+   "accident": "C3572",
+   "accident_title": "Tesoro Anacortes Refinery Fatal Explosion and Fire",
+   "year": "2010",
+   "deaths": 7,
+   "url": "https://www.csb.gov/tesoro-anacortes-refinery-fatal-explosion-and-fire-/",
+   "warning_summary": "NHT exchanger flanges repeatedly leak hydrocarbon at startup after cleaning, sometimes igniting; reports not always filed; fixes stopped when engineer left.",
+   "csb_quote": "During startup following cleaning, the NHT heat exchangers would frequently leak from flanges, occasionally resulting in fires that created hazardous conditions for workers.",
+   "warning_scenario": "Leak from corroded or failed equipment",
+   "accident_scenario": "Leak from corroded or failed equipment",
+   "scenario_match": true,
+   "flagged": true,
+   "why_flagged": "possible Tier 1/2; major/catastrophic potential",
+   "warning_barriers_not_held": [
+    "Competence, supervision and staffing",
+    "Fire and explosion protection"
+   ],
+   "accident_barriers_failed": [
+    "Hazard identification and risk assessment",
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)",
+    "Process control and operating limits",
+    "Siting and separation of people"
+   ],
+   "same_barrier": [],
+   "barrier_match": false,
+   "stopped_by_chance": false,
+   "derived_barriers": [
+    "Inherent safety / design",
+    "Inspection and testing (mechanical integrity)"
+   ]
+  }
+ ]
+}

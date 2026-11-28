@@ -1,10 +1,20 @@
 {
   "name": "process-safety-lessons",
-  "version": "0.1.0",
-  "description": "Learn from 1,376 real chemical accidents (EU eMARS + US CSB): tag your own near-miss reports and compare them with deadly accident patterns, and write cited pre-job briefings.",
+  "version": "0.2.0",
+  "description": "Barrier analysis of near-miss reports against 1,376 real chemical accidents (EU eMARS + US CSB): which barrier held, which failed, whether it was luck, and where the same barrier failed before. Backtested on the earlier warnings the CSB documented.",
   "author": {
     "name": "Luis Antezana Tomasi"
   },
   "license": "MIT",
-  "keywords": ["process-safety", "near-miss", "incident", "chemical-engineering", "CSB", "eMARS", "API-RP-754", "toolbox-talk"]
+  "keywords": [
+    "process-safety",
+    "near-miss",
+    "barrier-analysis",
+    "bow-tie",
+    "incident",
+    "chemical-engineering",
+    "CSB",
+    "eMARS",
+    "API-RP-754"
+  ]
 }

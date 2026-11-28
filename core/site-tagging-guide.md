@@ -3,7 +3,7 @@
 How to tag a site's own near-miss, incident and observation reports so they can be compared one-to-one
 with the 1,376 accidents in `data/accidents.csv`. Whoever does the tagging (you, or a sub-agent you start) reads this whole file first.
 
-Contents: 1. Principles · 2. Output format · 3. Process safety classification (API RP 754 / IOGP 456) ·
+Contents: 1. Principles · 2. Output format · 3. Process safety classification (API RP 754 / IOGP 456) · 3b. Barriers ·
 4. Accident-side fields · 5. Detail tags · 6. Evidence quotes · 7. Hard cases · 8. Worked examples
 
 ## 1. Principles (why the rules are strict)
@@ -46,6 +46,9 @@ P-101B started dripping hexane. Seal faces were worn. Pump isolated and spare st
  "evidence": {"scenario": "mechanical seal on P-101B started dripping hexane",
               "loss_of_containment": "started dripping hexane",
               "leak_failure_point": "mechanical seal", "leak_mechanism": "Seal faces were worn"},
+ "barriers": [{"barrier": "Maintenance quality (right parts, assembly)", "status": "failed", "evidence": "Seal faces were worn"},
+              {"barrier": "Emergency isolation / shutdown", "status": "held", "evidence": "Pump isolated and spare started"}],
+ "stopped_by": "Emergency isolation / shutdown", "stopped_by_design": "Yes - a planned barrier stopped it",
  "confidence": "medium", "notes": ""}
 ```
 
@@ -63,6 +66,7 @@ P-101B started dripping hexane. Seal faces were worn. Pump isolated and spare st
 | `repeat_mentioned` | `true` only if the report itself says this happened before ("third time this month", "known issue"). Quote it as `evidence.repeat_mentioned`. |
 | `evidence` | Quotes; see section 6. |
 | `confidence` | How sure you are **of the tags**, not how serious the event is. `high`: text is clear. `medium`: some judgement calls. `low`: thin or vague text. Reports under 8 words are always `low`. A clear occupational report (a slip) can be `high`. |
+| `barriers`, `stopped_by`, `stopped_by_design` | See section 3b. |
 | `notes` | Short reason for every judgement call: severity choice, tier choice, disagreement with `site_code`, assumptions. |
 
 ## 3. Process safety classification
@@ -135,6 +139,71 @@ If **neither** the material **nor** the situation tells you the potential, use `
 worst fluid. Some situations set the potential whatever the material: a reactor relief lift during a batch, an
 oxygen-poor atmosphere at entry, hot work in a flammable atmosphere. Tag those from the situation. The report
 ranks `Cannot tell` alongside `Serious`, so these reports aren't buried.
+
+## 3b. Barriers: what held, what failed, what stopped it
+
+This is the most important part of the tagging. A near miss is an accident in which at least one barrier held.
+Professionals don't ask what category an event belongs to. They ask which barriers failed, which one held, and
+whether the one that held was a planned barrier or luck. The report then lines each failed barrier up against the
+accidents in which that same barrier failed.
+
+`barriers` is a list. Each item is `{"barrier": <type>, "status": <status>, "evidence": <quote>}`.
+Tag only barriers the text mentions or clearly describes. A typical near miss has 2-4.
+
+**Statuses**
+- `held`: it worked and stopped or limited the event.
+- `failed`: it was there and called on, but it did not work (an alarm that sounded and was ignored is the alarm and operator response failing).
+- `missing`: it was needed and did not exist (no gas test on the permit, no high-level trip).
+- `bypassed or degraded`: it existed but was known to be impaired, defeated or out of date (gauge reading 6% low, interlock bypassed, procedure not updated).
+
+**Barrier types** (`python scripts/psl.py vocab` prints the list)
+
+Prevention (stop the loss of control):
+- `Inherent safety / design`: materials, layout or inventory that remove or reduce the hazard.
+- `Process control and operating limits`: control loops, instruments and limits that keep the process normal.
+- `Alarm and operator response`: an alarm sounds and someone acts in time.
+- `Safety instrumented function / interlock / trip`: an automatic shutdown independent of control.
+- `Pressure relief / overflow protection`
+- `Inspection and testing (mechanical integrity)`
+- `Maintenance quality (right parts, assembly)`
+- `Isolation and energy control`: lockout, double block and bleed, blinds, draining, depressurising, purging.
+- `Equipment and line identification`: tags, labels, checking the item at the job site.
+- `Permit to work`
+- `Atmosphere / gas testing`
+- `Hot work precautions`: fire watch, covering drains, removing combustibles.
+- `Operating procedure / checklist`
+- `Competence, supervision and staffing`
+- `Management of change`
+- `Hazard identification and risk assessment`: HAZOP, reactivity testing, risk assessment.
+- `Material receipt and compatibility control`: sampling, paperwork checks, keyed couplings at delivery.
+- `Housekeeping (dust, spills, combustibles)`
+- `Contractor control`
+- `Follow-up of earlier warnings`: acting on earlier leaks, near misses and known defects.
+
+Mitigation (limit the harm once control is lost):
+`Leak / gas detection` · `Emergency isolation / shutdown` · `Containment (bund, drains, secondary)` ·
+`Fire and explosion protection` · `Personal protective equipment` · `Emergency response and rescue` · `Siting and separation of people`
+
+Special: `Chance / unplanned human detection` (always `held`). Use it when what stopped the event was not a designed
+barrier: a driver who happened to read a label, a passer-by who smelled gas, an operator who looked up at the right moment.
+
+**`stopped_by`**: the barrier (one you tagged `held`) that stopped the event, or `Not stated`.
+
+**`stopped_by_design`** (one):
+- `Yes - a planned barrier stopped it`: an alarm, trip, permit check, gas test or inspection worked as designed.
+- `No - chance or an unplanned human action`: nothing designed stopped it. The report ranks these near the top: next time, the luck may not be there.
+- `Not stopped - harm occurred`
+- `Not stated`
+
+Rules:
+- A routine human check that the system relies on (a permit issuer's gas test, a supervisor's pre-entry check) is a planned barrier.
+  A person who noticed something by chance, outside any check, is `Chance / unplanned human detection`.
+- If the report says "this happened before" and nothing was done, tag `Follow-up of earlier warnings` as `failed`.
+- Quote each barrier from the report, exactly as written. If you can't quote it, don't tag it.
+
+Example (NM-24-008): `{"barrier": "Material receipt and compatibility control", "status": "missing", "evidence": "Road tanker with sodium hypochlorite was connected to the line for the hydrochloric acid tank"}`,
+`{"barrier": "Chance / unplanned human detection", "status": "held", "evidence": "Driver noticed the label before opening the valve"}`;
+`stopped_by: "Chance / unplanned human detection"`, `stopped_by_design: "No - chance or an unplanned human action"`.
 
 ## 4. Accident-side fields (same lists as the accident data)
 

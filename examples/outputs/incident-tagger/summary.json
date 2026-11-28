@@ -42,16 +42,6 @@
  ],
  "watchlist_top": [
   {
-   "id": "IR-0457",
-   "pattern": "Opening equipment not isolated + Piping",
-   "deaths_share": "17 of 27",
-   "precedents": [
-    "E001303",
-    "E000385",
-    "E000747"
-   ]
-  },
-  {
    "id": "NM-24-003",
    "pattern": "Opening equipment not isolated",
    "deaths_share": "30 of 56",
@@ -72,13 +62,13 @@
    ]
   },
   {
-   "id": "NM-24-005",
-   "pattern": "Hot work ignites flammables + Storage tank",
-   "deaths_share": "14 of 18",
+   "id": "IR-0457",
+   "pattern": "Opening equipment not isolated + Piping",
+   "deaths_share": "17 of 27",
    "precedents": [
-    "E001305",
-    "E000921",
-    "E001422"
+    "E001303",
+    "E000385",
+    "E000747"
    ]
   },
   {
@@ -89,6 +79,26 @@
     "E000443",
     "E000594",
     "E000346"
+   ]
+  },
+  {
+   "id": "shift-logbook-3",
+   "pattern": "Hot work ignites flammables",
+   "deaths_share": "19 of 28",
+   "precedents": [
+    "E000231",
+    "E000951",
+    "E000278"
+   ]
+  },
+  {
+   "id": "NM-24-005",
+   "pattern": "Hot work ignites flammables + Storage tank",
+   "deaths_share": "14 of 18",
+   "precedents": [
+    "E001305",
+    "E000921",
+    "E001422"
    ]
   },
   {
@@ -112,16 +122,6 @@
    ]
   },
   {
-   "id": "shift-logbook-3",
-   "pattern": "Hot work ignites flammables",
-   "deaths_share": "19 of 28",
-   "precedents": [
-    "E000231",
-    "E000951",
-    "E000278"
-   ]
-  },
-  {
    "id": "NM-24-009",
    "pattern": "Runaway or decomposition reaction + Reactor",
    "deaths_share": "9 of 27",
@@ -142,6 +142,27 @@
    ]
   }
  ],
+ "stopped_by_chance": [
+  "NM-24-003",
+  "NM-24-008",
+  "PA-2024-11",
+  "shift-logbook-3"
+ ],
+ "barriers_not_held": {
+  "Operating procedure / checklist": 2,
+  "Maintenance quality (right parts, assembly)": 2,
+  "Process control and operating limits": 2,
+  "Isolation and energy control": 2,
+  "Permit to work": 2,
+  "Housekeeping (dust, spills, combustibles)": 2,
+  "Inherent safety / design": 1,
+  "Competence, supervision and staffing": 1,
+  "Alarm and operator response": 1,
+  "Atmosphere / gas testing": 1,
+  "Follow-up of earlier warnings": 1,
+  "Material receipt and compatibility control": 1,
+  "Hot work precautions": 1
+ },
  "repeat_assets": {
   "P-101B": [
    "NM-24-001",
@@ -153,5 +174,7 @@
   "high": 8,
   "low": 1
  },
- "validator_warnings": []
+ "validator_warnings": [
+  "NM-24-010: no barriers tagged - the barrier analysis cannot use this report"
+ ]
 }

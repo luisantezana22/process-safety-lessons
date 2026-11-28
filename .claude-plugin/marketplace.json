@@ -7,7 +7,7 @@
     {
       "name": "process-safety-lessons",
       "source": "./",
-      "description": "Tag near-miss reports against 1,376 real chemical accidents and write cited pre-job briefings."
+      "description": "Barrier analysis of near-miss reports against 1,376 real chemical accidents, backtested on CSB-documented warnings."
     }
   ]
 }

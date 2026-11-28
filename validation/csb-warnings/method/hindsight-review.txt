@@ -1,0 +1,9 @@
+W-C3598-3 PHA finding predicting fatalities, written at the time (2015)
+W-C3567-3 'later inspections' = later EPA inspections in 1992-2004
+W-C3605-1 'our investigation' = site investigation of the 2014 drum explosion
+W-C3494-3 'two days later' = the same 2010 leak getting worse
+W-C3570-2 'investigation found' = site investigation of the 2009 oleum leak
+W-C3583-1 'two months later' = management review of the 2010 burn
+W-C3583-2 'the investigation found' = site investigation of the 2012 injury
+W-C3501-1 'killed' = the 1993 explosion itself
+W-C3541-1 'later fitted' = history of the manway cover

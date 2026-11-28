@@ -1,103 +1,274 @@
 {
-  "_note": "Controlled vocabulary. Accident-side lists are copied from the EU/US dataset (eMARS + CSB) so that site tags can be compared one-to-one. Copy strings character for character.",
-  "phase": [
-    "Normal operation", "Startup", "Shutdown", "Maintenance / repair", "Hot work",
-    "Cleaning / decontamination", "Commissioning / first run", "Upset / troubleshooting",
-    "Loading / unloading / transfer", "Storage / idle", "Unknown"
+ "_note": "Controlled vocabulary. Accident-side lists are copied from the EU/US dataset (eMARS + CSB) so that site tags can be compared one-to-one. Copy strings character for character.",
+ "phase": [
+  "Normal operation",
+  "Startup",
+  "Shutdown",
+  "Maintenance / repair",
+  "Hot work",
+  "Cleaning / decontamination",
+  "Commissioning / first run",
+  "Upset / troubleshooting",
+  "Loading / unloading / transfer",
+  "Storage / idle",
+  "Unknown"
+ ],
+ "scenario": [
+  "Hot work ignites flammables",
+  "Runaway or decomposition reaction",
+  "Incompatible chemicals mixed",
+  "Leak from corroded or failed equipment",
+  "Opening equipment not isolated",
+  "Overfill or overpressure",
+  "Loss of control at startup, shutdown or upset",
+  "Combustible dust explosion",
+  "Warehouse or storage fire",
+  "Release during loading or transfer",
+  "Fired equipment explosion",
+  "Toxic or oxygen-poor confined space",
+  "Natural event or utility failure",
+  "Explosives or ammonium nitrate",
+  "Other or unclear"
+ ],
+ "equipment": [
+  "Piping",
+  "Storage tank",
+  "Pressure vessel / drum",
+  "Reactor",
+  "Valve",
+  "Heat exchanger",
+  "Column / tower",
+  "Pump / compressor",
+  "Hose",
+  "Relief / vent system",
+  "Furnace / heater",
+  "Dust handling equipment",
+  "Drum / tote / cylinder",
+  "Railcar / truck",
+  "Building / enclosed space",
+  "Well",
+  "Other equipment"
+ ],
+ "hazards": [
+  "Flammable gas / vapour",
+  "Flammable liquid",
+  "Reactive chemicals",
+  "Toxic or corrosive chemicals",
+  "Stored pressure",
+  "Combustible dust",
+  "Inert gas (asphyxiant)",
+  "Molten / hot material",
+  "Explosives",
+  "Hazardous to the environment"
+ ],
+ "events": [
+  "Explosion",
+  "Fire",
+  "Toxic release",
+  "Equipment rupture",
+  "Runaway / decomposition reaction",
+  "Flash fire",
+  "Dust explosion",
+  "Spill",
+  "Asphyxiation"
+ ],
+ "causes": [
+  "Missing or failed safeguards",
+  "Procedures / training",
+  "Hazard not identified",
+  "Design deficiency",
+  "Earlier warnings not acted on",
+  "Gap in regulation or standards",
+  "Equipment integrity / inspection",
+  "Safety management / culture",
+  "Emergency planning / response",
+  "Reactive chemistry not understood",
+  "Isolation / line opening / lockout",
+  "Change not managed",
+  "Contractor management",
+  "Siting of people / occupied buildings",
+  "Corrosion",
+  "Hot work control",
+  "Dust housekeeping",
+  "Human factors / alarms / HMI"
+ ],
+ "detail": {
+  "leak_failure_point": [
+   "Pipe wall",
+   "Flange or gasket",
+   "Weld",
+   "Small-bore connection",
+   "Threaded or screwed joint",
+   "Valve",
+   "Pump or compressor",
+   "Hose, coupling or loading arm",
+   "Tank shell, roof or bottom",
+   "Vessel, column or reactor shell or nozzle",
+   "Heat exchanger",
+   "Expansion joint or bellows",
+   "Other",
+   "Not stated"
   ],
-  "scenario": [
-    "Hot work ignites flammables",
-    "Runaway or decomposition reaction",
-    "Incompatible chemicals mixed",
-    "Leak from corroded or failed equipment",
-    "Opening equipment not isolated",
-    "Overfill or overpressure",
-    "Loss of control at startup, shutdown or upset",
-    "Combustible dust explosion",
-    "Warehouse or storage fire",
-    "Release during loading or transfer",
-    "Fired equipment explosion",
-    "Toxic or oxygen-poor confined space",
-    "Natural event or utility failure",
-    "Explosives or ammonium nitrate",
-    "Other or unclear"
+  "leak_mechanism": [
+   "Internal corrosion",
+   "External corrosion",
+   "Corrosion, type not stated",
+   "Erosion",
+   "Fatigue or vibration",
+   "Cracking",
+   "Seal or gasket failure / wear",
+   "Wrong material or part",
+   "Poor assembly or installation",
+   "Overpressure or thermal stress",
+   "Mechanical impact",
+   "Ageing or wear, not specified",
+   "Not stated"
   ],
-  "equipment": [
-    "Piping", "Storage tank", "Pressure vessel / drum", "Reactor", "Valve", "Heat exchanger",
-    "Column / tower", "Pump / compressor", "Hose", "Relief / vent system", "Furnace / heater",
-    "Dust handling equipment", "Drum / tote / cylinder", "Railcar / truck",
-    "Building / enclosed space", "Well", "Other equipment"
+  "line_opening_what_opened": [
+   "Pipe or flange",
+   "Valve",
+   "Filter, strainer or sight glass",
+   "Pump or compressor",
+   "Vessel, tank or reactor",
+   "Hose or coupling",
+   "Other",
+   "Not stated"
   ],
-  "hazards": [
-    "Flammable gas / vapour", "Flammable liquid", "Reactive chemicals", "Toxic or corrosive chemicals",
-    "Stored pressure", "Combustible dust", "Inert gas (asphyxiant)", "Molten / hot material",
-    "Explosives", "Hazardous to the environment"
+  "line_opening_isolation_gap": [
+   "Not isolated at all",
+   "Single valve leaked or was opened",
+   "Wrong equipment opened",
+   "Not drained, depressurised or purged",
+   "Isolation removed early or by someone else",
+   "Other",
+   "Not stated"
   ],
-  "events": [
-    "Explosion", "Fire", "Toxic release", "Equipment rupture", "Runaway / decomposition reaction",
-    "Flash fire", "Dust explosion", "Spill", "Asphyxiation"
+  "overfill_barriers_failed": [
+   "Level or pressure reading wrong or failed",
+   "High alarm failed or absent",
+   "Alarm ignored or not noticed",
+   "No independent automatic shutdown",
+   "Relief or overflow inadequate",
+   "Wrong tank or route",
+   "Transfer not monitored",
+   "Not stated"
   ],
-  "causes": [
-    "Missing or failed safeguards", "Procedures / training", "Hazard not identified", "Design deficiency",
-    "Earlier warnings not acted on", "Gap in regulation or standards", "Equipment integrity / inspection",
-    "Safety management / culture", "Emergency planning / response", "Reactive chemistry not understood",
-    "Isolation / line opening / lockout", "Change not managed", "Contractor management",
-    "Siting of people / occupied buildings", "Corrosion", "Hot work control", "Dust housekeeping",
-    "Human factors / alarms / HMI"
+  "hot_work_target": [
+   "Storage tank",
+   "Piping",
+   "Vessel or drum",
+   "Building or area",
+   "Other",
+   "Not stated"
   ],
-  "detail": {
-    "leak_failure_point": [
-      "Pipe wall", "Flange or gasket", "Weld", "Small-bore connection", "Threaded or screwed joint", "Valve",
-      "Pump or compressor", "Hose, coupling or loading arm", "Tank shell, roof or bottom",
-      "Vessel, column or reactor shell or nozzle", "Heat exchanger", "Expansion joint or bellows", "Other", "Not stated"
-    ],
-    "leak_mechanism": [
-      "Internal corrosion", "External corrosion", "Corrosion, type not stated", "Erosion", "Fatigue or vibration",
-      "Cracking", "Seal or gasket failure / wear", "Wrong material or part", "Poor assembly or installation",
-      "Overpressure or thermal stress", "Mechanical impact", "Ageing or wear, not specified", "Not stated"
-    ],
-    "line_opening_what_opened": [
-      "Pipe or flange", "Valve", "Filter, strainer or sight glass", "Pump or compressor",
-      "Vessel, tank or reactor", "Hose or coupling", "Other", "Not stated"
-    ],
-    "line_opening_isolation_gap": [
-      "Not isolated at all", "Single valve leaked or was opened", "Wrong equipment opened",
-      "Not drained, depressurised or purged", "Isolation removed early or by someone else", "Other", "Not stated"
-    ],
-    "overfill_barriers_failed": [
-      "Level or pressure reading wrong or failed", "High alarm failed or absent", "Alarm ignored or not noticed",
-      "No independent automatic shutdown", "Relief or overflow inadequate", "Wrong tank or route",
-      "Transfer not monitored", "Not stated"
-    ],
-    "hot_work_target": ["Storage tank", "Piping", "Vessel or drum", "Building or area", "Other", "Not stated"],
-    "hot_work_fuel": [
-      "Vapour inside the equipment worked on", "Vapour from nearby equipment, drain or sewer",
-      "Release during the work", "Other", "Not stated"
-    ],
-    "hot_work_gas_test": ["Not done", "Done but missed the hazard", "Done and adequate", "Not stated"]
-  },
-  "detail_applies_to": {
-    "leak_failure_point": "Leak from corroded or failed equipment",
-    "leak_mechanism": "Leak from corroded or failed equipment",
-    "line_opening_what_opened": "Opening equipment not isolated",
-    "line_opening_isolation_gap": "Opening equipment not isolated",
-    "overfill_barriers_failed": "Overfill or overpressure",
-    "hot_work_target": "Hot work ignites flammables",
-    "hot_work_fuel": "Hot work ignites flammables",
-    "hot_work_gas_test": "Hot work ignites flammables"
-  },
-  "site_only": {
-    "record_type": [
-      "Near miss", "Unsafe condition / observation", "Process safety event", "Injury / illness",
-      "Environmental release", "Equipment damage", "Other / unclear"
-    ],
-    "pse_tier": [
-      "Tier 1/2 candidate - verify", "Tier 3 - demand on safety system", "Tier 3 - LOPC below threshold",
-      "Tier 3 - safe operating limit excursion", "Tier 3 - inspection or test out of tolerance",
-      "Tier 4 - operating discipline / management system", "Not a process safety event", "Cannot tell"
-    ],
-    "loss_of_containment": ["Yes", "No", "Not stated"],
-    "potential_severity": ["Catastrophic (multiple fatalities or major off-site impact)", "Major (single fatality or permanent disability)", "Serious (lost-time injury, significant fire or release)", "Minor", "Cannot tell"],
-    "confidence": ["high", "medium", "low"]
-  }
+  "hot_work_fuel": [
+   "Vapour inside the equipment worked on",
+   "Vapour from nearby equipment, drain or sewer",
+   "Release during the work",
+   "Other",
+   "Not stated"
+  ],
+  "hot_work_gas_test": [
+   "Not done",
+   "Done but missed the hazard",
+   "Done and adequate",
+   "Not stated"
+  ]
+ },
+ "detail_applies_to": {
+  "leak_failure_point": "Leak from corroded or failed equipment",
+  "leak_mechanism": "Leak from corroded or failed equipment",
+  "line_opening_what_opened": "Opening equipment not isolated",
+  "line_opening_isolation_gap": "Opening equipment not isolated",
+  "overfill_barriers_failed": "Overfill or overpressure",
+  "hot_work_target": "Hot work ignites flammables",
+  "hot_work_fuel": "Hot work ignites flammables",
+  "hot_work_gas_test": "Hot work ignites flammables"
+ },
+ "site_only": {
+  "record_type": [
+   "Near miss",
+   "Unsafe condition / observation",
+   "Process safety event",
+   "Injury / illness",
+   "Environmental release",
+   "Equipment damage",
+   "Other / unclear"
+  ],
+  "pse_tier": [
+   "Tier 1/2 candidate - verify",
+   "Tier 3 - demand on safety system",
+   "Tier 3 - LOPC below threshold",
+   "Tier 3 - safe operating limit excursion",
+   "Tier 3 - inspection or test out of tolerance",
+   "Tier 4 - operating discipline / management system",
+   "Not a process safety event",
+   "Cannot tell"
+  ],
+  "loss_of_containment": [
+   "Yes",
+   "No",
+   "Not stated"
+  ],
+  "potential_severity": [
+   "Catastrophic (multiple fatalities or major off-site impact)",
+   "Major (single fatality or permanent disability)",
+   "Serious (lost-time injury, significant fire or release)",
+   "Minor",
+   "Cannot tell"
+  ],
+  "confidence": [
+   "high",
+   "medium",
+   "low"
+  ],
+  "stopped_by_design": [
+   "Yes - a planned barrier stopped it",
+   "No - chance or an unplanned human action",
+   "Not stopped - harm occurred",
+   "Not stated"
+  ]
+ },
+ "barriers": {
+  "prevention": [
+   "Inherent safety / design",
+   "Process control and operating limits",
+   "Alarm and operator response",
+   "Safety instrumented function / interlock / trip",
+   "Pressure relief / overflow protection",
+   "Inspection and testing (mechanical integrity)",
+   "Maintenance quality (right parts, assembly)",
+   "Isolation and energy control",
+   "Equipment and line identification",
+   "Permit to work",
+   "Atmosphere / gas testing",
+   "Hot work precautions",
+   "Operating procedure / checklist",
+   "Competence, supervision and staffing",
+   "Management of change",
+   "Hazard identification and risk assessment",
+   "Material receipt and compatibility control",
+   "Housekeeping (dust, spills, combustibles)",
+   "Contractor control",
+   "Follow-up of earlier warnings"
+  ],
+  "mitigation": [
+   "Leak / gas detection",
+   "Emergency isolation / shutdown",
+   "Containment (bund, drains, secondary)",
+   "Fire and explosion protection",
+   "Personal protective equipment",
+   "Emergency response and rescue",
+   "Siting and separation of people"
+  ],
+  "chance": [
+   "Chance / unplanned human detection"
+  ]
+ },
+ "barrier_status": [
+  "held",
+  "failed",
+  "missing",
+  "bypassed or degraded"
+ ]
 }

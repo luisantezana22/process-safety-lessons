@@ -33,3 +33,14 @@ in `accident-tagging-rules.md`.
 
 Data: eMARS (© European Union, reuse with acknowledgement) and the U.S. Chemical Safety Board (U.S.
 government work). Compiled and tagged by Luis Antezana Tomasi. Not affiliated with either source.
+
+## Barriers in the accident data
+The accident records carry no barrier tags of their own. The skill derives the barriers that failed in each accident
+from its root-cause and detail tags, using a fixed mapping in `psl.py` (`ROOT_CAUSE_TO_BARRIER`, `DETAIL_TO_BARRIER`).
+For example, `Isolation / line opening / lockout` maps to `Isolation and energy control`, and the overfill detail
+`No independent automatic shutdown` maps to `Safety instrumented function / interlock / trip`.
+
+Only tags that name one barrier are mapped. `Missing or failed safeguards`, `Safety management / culture` and
+`Gap in regulation or standards` are left out, and 145 of the 767 accidents end up with no derived barrier. The
+derived counts are therefore **minimums**. The backtest in `validation/` measures how well they agree with barriers
+read from the full CSB reports.

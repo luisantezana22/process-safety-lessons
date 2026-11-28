@@ -10,11 +10,6 @@ PLAN = {
         "references": [("site-tagging-guide.md", "site-tagging-guide.md"),
                        ("source-tagging-rules.md", "accident-tagging-rules.md"), ("data-notes.md", "data-notes.md")],
     },
-    "job-briefing": {
-        "scripts": ["psl.py"], "data": ["accidents.csv", "vocab.json"],
-        "references": [("checks-library.md", "checks-library.md"),
-                       ("source-tagging-rules.md", "accident-tagging-rules.md"), ("data-notes.md", "data-notes.md")],
-    },
 }
 for skill, parts in PLAN.items():
     for sub, files in parts.items():

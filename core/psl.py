@@ -15,7 +15,7 @@ Commands
   report   TAGS --records RECORDS --out DIR [--findings MD] [--site NAME]
   match    [--scenario S] [--phase P] [--equipment E;E] [--hazards H;H] [--keywords k;k] [--detail k=v] [--top N]
   profile  --scenario S [--phase P] [--equipment E]
-  briefing BRIEF.json --out DIR    render a job briefing, filling precedent facts from the data
+  backtest --records --tags --key --final --out DIR   blind backtest on documented earlier warnings
 
 Every number this script prints carries its count (n) and the data set it comes from. Shares based on
 fewer than MIN_N cases are not shown as percentages.
@@ -38,6 +38,73 @@ VOCAB_PATH = os.path.join(DATA_DIR, "vocab.json")
 MIN_N = 5          # below this, show counts only, never a percentage
 DATA_LABEL = "EU eMARS + US CSB accident data (statistics from 645 EU major accidents 1998-2025 and 122 CSB investigations)"
 MULTI = {"equipment", "events", "hazards", "root_causes", "fixes_named", "overfill_barriers_failed"}
+CHANCE = "Chance / unplanned human detection"
+# How the accident data's root-cause and detail tags map to barrier types. Coarse by design: it only maps tags that
+# name one barrier. "Missing or failed safeguards", "Safety management / culture" and "Gap in regulation" are not mapped.
+ROOT_CAUSE_TO_BARRIER = {
+    "Isolation / line opening / lockout": "Isolation and energy control",
+    "Hot work control": "Hot work precautions",
+    "Dust housekeeping": "Housekeeping (dust, spills, combustibles)",
+    "Change not managed": "Management of change",
+    "Contractor management": "Contractor control",
+    "Emergency planning / response": "Emergency response and rescue",
+    "Siting of people / occupied buildings": "Siting and separation of people",
+    "Earlier warnings not acted on": "Follow-up of earlier warnings",
+    "Hazard not identified": "Hazard identification and risk assessment",
+    "Reactive chemistry not understood": "Hazard identification and risk assessment",
+    "Equipment integrity / inspection": "Inspection and testing (mechanical integrity)",
+    "Corrosion": "Inspection and testing (mechanical integrity)",
+    "Procedures / training": "Operating procedure / checklist",
+    "Human factors / alarms / HMI": "Alarm and operator response",
+    "Design deficiency": "Inherent safety / design",
+}
+DETAIL_TO_BARRIER = {
+    ("overfill_barriers_failed", "Level or pressure reading wrong or failed"): "Process control and operating limits",
+    ("overfill_barriers_failed", "High alarm failed or absent"): "Alarm and operator response",
+    ("overfill_barriers_failed", "Alarm ignored or not noticed"): "Alarm and operator response",
+    ("overfill_barriers_failed", "No independent automatic shutdown"): "Safety instrumented function / interlock / trip",
+    ("overfill_barriers_failed", "Relief or overflow inadequate"): "Pressure relief / overflow protection",
+    ("overfill_barriers_failed", "Wrong tank or route"): "Equipment and line identification",
+    ("overfill_barriers_failed", "Transfer not monitored"): "Operating procedure / checklist",
+    ("line_opening_isolation_gap", "Wrong equipment opened"): "Equipment and line identification",
+    ("line_opening_isolation_gap", "Not isolated at all"): "Isolation and energy control",
+    ("line_opening_isolation_gap", "Single valve leaked or was opened"): "Isolation and energy control",
+    ("line_opening_isolation_gap", "Not drained, depressurised or purged"): "Isolation and energy control",
+    ("line_opening_isolation_gap", "Isolation removed early or by someone else"): "Isolation and energy control",
+    ("hot_work_gas_test", "Not done"): "Atmosphere / gas testing",
+    ("hot_work_gas_test", "Done but missed the hazard"): "Atmosphere / gas testing",
+}
+
+
+def accident_barriers(r):
+    """Barrier types that failed in an accident, derived from its root-cause and detail tags."""
+    out = {ROOT_CAUSE_TO_BARRIER[c] for c in r["root_causes"] if c in ROOT_CAUSE_TO_BARRIER}
+    for (k, v), b in DETAIL_TO_BARRIER.items():
+        vals = r.get(k) if isinstance(r.get(k), list) else split_multi(r.get(k, "")) if k == "overfill_barriers_failed" else [r.get(k, "")]
+        if v in vals:
+            out.add(b)
+    return out
+
+
+# barrier types the accident tags can express at all; for the others the data is silent, not zero
+DERIVABLE = set(ROOT_CAUSE_TO_BARRIER.values()) | set(DETAIL_TO_BARRIER.values())
+
+
+def all_barriers(vocab):
+    return [b for grp in vocab["barriers"].values() for b in grp]
+
+
+def not_held(t):
+    return [b for b in (t.get("barriers") or []) if b.get("status") != "held" and b.get("barrier") != CHANCE]
+
+
+BY_CHANCE = "No - chance or an unplanned human action"
+
+
+def stopped_by_chance(t):
+    return t.get("stopped_by_design", "") == BY_CHANCE
+
+
 DETAIL_KEYS = ["leak_failure_point", "leak_mechanism", "line_opening_what_opened", "line_opening_isolation_gap",
                "overfill_barriers_failed", "hot_work_target", "hot_work_fuel", "hot_work_gas_test"]
 
@@ -509,7 +576,7 @@ def load_jsonl(p):
 
 REQUIRED_TAG_KEYS = ["id", "date", "asset", "area", "summary", "site_code", "record_type", "pse_tier", "loss_of_containment",
                      "potential_severity", "phase", "scenario", "equipment", "hazards", "potential_events", "causes", "detail",
-                     "keywords", "repeat_mentioned", "evidence", "confidence", "notes"]
+                     "keywords", "repeat_mentioned", "evidence", "confidence", "notes", "barriers", "stopped_by", "stopped_by_design"]
 
 
 def cmd_skeleton(a):
@@ -520,7 +587,8 @@ def cmd_skeleton(a):
             t = {"id": r["id"], "date": r.get("date_iso") or r.get("date", ""), "asset": "", "area": "", "summary": "", "site_code": "",
                  "record_type": "", "pse_tier": "", "loss_of_containment": "", "potential_severity": "", "phase": "", "scenario": "",
                  "equipment": [], "hazards": [], "potential_events": [], "causes": [], "detail": {}, "keywords": [],
-                 "repeat_mentioned": False, "evidence": {"scenario": ""}, "confidence": "", "notes": ""}
+                 "repeat_mentioned": False, "evidence": {"scenario": ""}, "confidence": "", "notes": "",
+                 "barriers": [], "stopped_by": "Not stated", "stopped_by_design": "Not stated"}
             f.write(json.dumps(t, ensure_ascii=False) + "\n")
     print(f"Wrote {len(recs)} templates to {a.out} (duplicates skipped). Fill every value; keep the keys.")
 
@@ -604,6 +672,36 @@ def validate_tags(tags, records, vocab):
             for qq in qs:
                 if qq and norm_txt(qq) not in src:
                     errs.append(f"{tid}: evidence for {k} is not found word-for-word in the report: {qq[:70]!r}")
+        # barriers: every barrier is in the vocabulary, has a status and a quote found in the report
+        allb = all_barriers(vocab)
+        bl = t.get("barriers")
+        if not isinstance(bl, list):
+            errs.append(f"{tid}: barriers must be a list")
+            bl = []
+        for b in bl:
+            nm = b.get("barrier")
+            if nm not in allb:
+                errs.append(f"{tid}: barrier {nm!r} is not an allowed barrier type")
+            if b.get("status") not in vocab["barrier_status"]:
+                errs.append(f"{tid}: barrier {nm!r} has status {b.get('status')!r}; use one of {vocab['barrier_status']}")
+            if nm == CHANCE and b.get("status") != "held":
+                errs.append(f"{tid}: '{CHANCE}' can only be 'held' (it is what stopped the event)")
+            q = str(b.get("evidence", "")).strip()
+            if not q:
+                errs.append(f"{tid}: barrier {nm!r} has no evidence quote")
+            elif norm_txt(q) not in src:
+                errs.append(f"{tid}: evidence for barrier {nm!r} is not found word-for-word in the report: {q[:70]!r}")
+        one(t, "stopped_by_design", so["stopped_by_design"])
+        sb = t.get("stopped_by", "Not stated")
+        held = {b.get("barrier") for b in bl if b.get("status") == "held"}
+        if sb != "Not stated" and sb not in held:
+            errs.append(f"{tid}: stopped_by {sb!r} must be one of the barriers tagged 'held' (or 'Not stated')")
+        if sb == CHANCE and t.get("stopped_by_design", "") != BY_CHANCE:
+            errs.append(f"{tid}: stopped by chance, so stopped_by_design must be 'No - chance or an unplanned human action'")
+        if t.get("stopped_by_design", "").startswith("Yes") and sb in ("Not stated", CHANCE):
+            errs.append(f"{tid}: stopped_by_design says a planned barrier stopped it; name that barrier in stopped_by")
+        if t.get("record_type") in ("Near miss", "Process safety event") and t.get("scenario") != "Other or unclear" and not bl:
+            warns.append(f"{tid}: no barriers tagged - the barrier analysis cannot use this report")
         if rec[tid].get("words", 99) < 8 and t.get("confidence") == "high":
             warns.append(f"{tid}: very short report tagged high confidence - lowered to low")
             t["confidence"] = "low"
@@ -770,7 +868,7 @@ h3{font-size:16px;margin:20px 0 6px}.sub{color:#666;margin:0 0 20px}.box{backgro
 table{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff}th,td{border-bottom:1px solid #e5e5e5;padding:6px 8px;text-align:left;vertical-align:top}
 th{background:#f2f2ee;font-weight:600}td.n{text-align:right;white-space:nowrap}.bar{display:inline-block;height:10px;border-radius:2px;vertical-align:middle}
 .b-site{background:#2f6fde}.b-eu{background:#e8891c}.b-us{background:#c0392b}.small{font-size:12.5px;color:#555}.tag{display:inline-block;background:#eef;border-radius:3px;padding:0 5px;margin:1px;font-size:12px}
-a{color:#1d4fb8}q{font-style:italic;color:#333}.kpi{display:inline-block;margin-right:28px}.kpi b{font-size:24px;display:block}
+a{color:#1d4fb8}q{font-style:italic;color:#333}.kpi{display:inline-block;margin-right:28px}.barriers{background:#f7f6f2;border-radius:6px;padding:8px 10px;margin:6px 0 10px;font-size:13.5px}.flag{color:#c0392b}.kpi b{font-size:24px;display:block}
 @media print{body{background:#fff;margin:0}.box{break-inside:avoid}}
 """
 
@@ -898,14 +996,25 @@ def cmd_report(a):
     for t in tags:
         bp = best_pattern(t) if t["scenario"] != "Other or unclear" else None
         if not bp:
-            if high_pot(t):
+            if high_pot(t) or stopped_by_chance(t):
                 unmatched.append(t)
             continue
         q = {"scenario": t["scenario"], "phase": t["phase"], "equipment": t["equipment"], "hazards": t.get("hazards", []),
              "detail": {k: (v[0] if isinstance(v, list) else v) for k, v in (t.get("detail") or {}).items()},
              "keywords": t.get("keywords", [])}
         prec = match_cases(rows, q, top=3)
-        watch.append({"t": t, "bp": bp, "prec": prec})
+        # barrier insight: for each barrier that did not hold, how often it also failed in accidents of this scenario
+        same = [r for r in comp if r["scenario"] == t["scenario"]]
+        binfo = []
+        for b in not_held(t)[:3]:
+            if b["barrier"] not in DERIVABLE:
+                binfo.append({"barrier": b["barrier"], "status": b["status"], "k": None, "n": len(same), "examples": []})
+                continue
+            hit = [r for r in same if b["barrier"] in accident_barriers(r)]
+            ex = sorted(hit, key=lambda r: (-(r["deaths"] or 0), r["id"]))[:2]
+            binfo.append({"barrier": b["barrier"], "status": b["status"], "k": len(hit), "n": len(same),
+                          "examples": [(r["id"], r["source_url"], r["deaths"]) for r in ex]})
+        watch.append({"t": t, "bp": bp, "prec": prec, "binfo": binfo})
     # Priority watchlist: possible Tier 1/2, major/catastrophic potential, or a pattern where someone died in >= WATCH_SHARE% of
     # accidents. Purely occupational minor events never qualify. Everything else that matched is listed compactly.
     WATCH_SHARE = 25
@@ -914,12 +1023,33 @@ def cmd_report(a):
         t = w["t"]
         if t["pse_tier"] == "Not a process safety event" and t.get("potential_severity") == "Minor":
             return False
-        return high_pot(t) or w["bp"]["share"] >= WATCH_SHARE
+        return high_pot(t) or stopped_by_chance(t) or w["bp"]["share"] >= WATCH_SHARE
     # order: possible Tier 1/2 first, then potential severity, then the deadliness of the matching pattern
-    watch.sort(key=lambda w: (not w["t"]["pse_tier"].startswith("Tier 1/2"), sev_rank.get(w["t"].get("potential_severity"), 9),
+    watch.sort(key=lambda w: (not w["t"]["pse_tier"].startswith("Tier 1/2"), not stopped_by_chance(w["t"]), sev_rank.get(w["t"].get("potential_severity"), 9),
                               -w["bp"]["share"], w["t"]["id"]))
     other_matched = [w for w in watch if not priority(w)]
     watch = [w for w in watch if priority(w)]
+
+    def barrier_html(w):
+        t = w["t"]
+        held = [b for b in (t.get("barriers") or []) if b.get("status") == "held"]
+        parts = []
+        sb = t.get("stopped_by", "Not stated")
+        if stopped_by_chance(t):
+            parts.append(f"<b class='flag'>Stopped by chance:</b> {esc(sb if sb != 'Not stated' else 'not by a planned barrier')} "
+                         f"<q>{esc(next((b.get('evidence', '') for b in held if b.get('barrier') == sb), ''))}</q>")
+        elif sb != "Not stated":
+            parts.append(f"<b>Stopped by:</b> {esc(sb)} (planned barrier)")
+        for bi in w.get("binfo", []):
+            if bi["k"] is None:
+                parts.append(f"<b>{esc(bi['status'].capitalize())}:</b> {esc(bi['barrier'])} - the accident data has no tag for this barrier, so it cannot be traced there.")
+                continue
+            ex = ", ".join(f"<a href='{esc(u)}'>{esc(i)}</a>" + (f" ({d} dead)" if d else "") for i, u, d in bi["examples"])
+            parts.append(f"<b>{esc(bi['status'].capitalize())}:</b> {esc(bi['barrier'])} - this barrier also failed in "
+                         f"<b>{bi['k']} of {bi['n']}</b> '{esc(t['scenario'])}' accidents" + (f" (e.g. {ex})" if ex else "") + ".")
+        if not parts:
+            return ""
+        return "<div class=barriers>" + "<br>".join(parts) + "</div>"
 
     # repeats (earlier warnings in waiting) -------------------------------------
     def norm_asset(s):
@@ -978,6 +1108,7 @@ def cmd_report(a):
              f"<span class=kpi><b>{n}</b>reports tagged</span>"
              f"<span class=kpi><b>{lopc}</b>with loss of containment</span>"
              f"<span class=kpi><b>{len(tier12)}</b>possible Tier 1/2 events to verify</span>"
+             f"<span class=kpi><b>{sum(1 for t in tags if stopped_by_chance(t))}</b>stopped by chance, not by design</span>"
              f"<span class=kpi><b>{len(catastrophic)}</b>with major or catastrophic potential</span>"
              f"<span class=kpi><b>{len(repeats)}</b>{'asset' if len(repeats) == 1 else 'assets'} with repeat reports</span></div>")
     if a.findings and os.path.exists(a.findings):
@@ -992,7 +1123,7 @@ def cmd_report(a):
         H.append("</table>")
 
     H.append("<h2>2. Watchlist: your reports that match deadly accident patterns</h2>")
-    H.append(f"<p class=small>On the watchlist: possible Tier 1/2 events, reports with major or catastrophic potential, and reports whose accident pattern killed someone in at least {WATCH_SHARE}% of cases. Each report is matched to accident patterns (its scenario, alone and combined with its equipment or detail tags) that have at least 5 cases in the data; the pattern with the highest share of deaths is shown, with the scenario-wide figure for context. Order: possible Tier 1/2 events first, then potential severity, then that share. Three closest precedents are linked for each.</p>")
+    H.append(f"<p class=small>On the watchlist: possible Tier 1/2 events, events stopped only by chance, reports with major or catastrophic potential, and reports whose accident pattern killed someone in at least {WATCH_SHARE}% of cases. Each report is matched to accident patterns (its scenario, alone and combined with its equipment or detail tags) that have at least 5 cases in the data; the pattern with the highest share of deaths is shown, with the scenario-wide figure for context. Order: possible Tier 1/2 events first, then events stopped by chance, then potential severity, then that share. Three closest precedents are linked for each.</p>")
     for w in watch[: a.watch]:
         t, bp = w["t"], w["bp"]
         crit = " crit" if bp["share"] >= 30 else ""
@@ -1001,7 +1132,7 @@ def cmd_report(a):
                  f"{esc(t.get('summary', ''))}<br><span class=small>Evidence: <q>{esc((t.get('evidence') or {}).get('scenario', ''))}</q></span>"
                  f"<p><b>Matching accident pattern:</b> {esc(bp['pattern'])} - someone died in <b>{bp['with_deaths']} of {bp['n']}</b> of these accidents"
                  + (f" (all '{esc(t['scenario'])}' accidents: {bp['scenario_with_deaths']} of {bp['scenario_n']})" if bp['pattern'] != t['scenario'] else "")
-                 + ".</p>"
+                 + ".</p>" + barrier_html(w) +
                  "<table><tr><th>Precedent</th><th>What happened</th><th>Deaths</th></tr>")
         for p in w["prec"]:
             H.append(f"<tr><td><a href='{esc(p['url'])}'>{esc(p['id'])}</a><br><span class=small>{esc(p['source'])} {esc(p['year'])}</span></td>"
@@ -1025,7 +1156,32 @@ def cmd_report(a):
             H.append(f"<tr><td>{esc(t['id'])}</td><td>{esc(t.get('summary', ''))}</td><td>{esc(t['pse_tier'])}<br>{esc(t.get('potential_severity', ''))}</td></tr>")
         H.append("</table>")
 
-    H.append("<h2>3. Earlier warnings in waiting</h2>")
+    H.append("<h2>3. Barrier analysis</h2>")
+    H.append("<p class=small>A near miss is an accident where at least one barrier held. For each report, the tagger recorded which barriers held, "
+             "failed, were missing or were bypassed, each backed by a quote. The accident column shows how often the same barrier type failed in the "
+             "767 accidents (derived from their root-cause and detail tags, so it undercounts barriers the reports do not name).</p>")
+    chance = [t for t in tags if stopped_by_chance(t)]
+    if chance:
+        H.append("<div class='box crit'><b>Stopped by chance, not by design.</b> In these reports no planned barrier stopped the event; "
+                 "someone happened to notice, or the conditions happened to be right. The next time, that may not happen.<ul>")
+        for t in chance:
+            ev = next((b.get("evidence", "") for b in (t.get("barriers") or []) if b.get("barrier") == t.get("stopped_by")), "")
+            H.append(f"<li><b>{esc(t['id'])}</b>: {esc(t.get('summary', ''))} <span class=small><q>{esc(ev)}</q></span></li>")
+        H.append("</ul></div>")
+    bcount = defaultdict(lambda: Counter())
+    for t in tags:
+        for b in t.get("barriers") or []:
+            if b.get("barrier") != CHANCE:
+                bcount[b["barrier"]]["held" if b["status"] == "held" else "weak"] += 1
+    acc_b = Counter(b for r in comp for b in accident_barriers(r))
+    if bcount:
+        H.append("<table><tr><th>Barrier</th><th>Failed, missing or bypassed in your reports</th><th>Held in your reports</th><th>Failed in the accidents (n=767)</th></tr>")
+        for bname, c in sorted(bcount.items(), key=lambda kv: (-kv[1]["weak"], kv[0])):
+            accc = f"{acc_b.get(bname, 0)} of {len(comp)}" if bname in DERIVABLE else "not in the accident tags"
+            H.append(f"<tr><td>{esc(bname)}</td><td class=n>{c['weak']}</td><td class=n>{c['held']}</td><td class=n>{accc}</td></tr>")
+        H.append("</table>")
+
+    H.append("<h2>4. Earlier warnings in waiting</h2>")
     H.append("<p class=small>In the US data, 41 of 122 CSB investigations (34%) found earlier warnings nobody acted on; those accidents killed 78 people. Repeat reports on the same equipment are the warnings to act on now.</p>")
     if repeats:
         H.append("<table><tr><th>Asset / location</th><th>Reports</th><th>Scenarios</th><th>IDs</th></tr>")
@@ -1040,7 +1196,7 @@ def cmd_report(a):
             H.append(f"<tr><td>{esc(t['id'])}</td><td><q>{esc((t.get('evidence') or {}).get('repeat_mentioned', ''))}</q></td></tr>")
         H.append("</table>")
 
-    H.append("<h2>4. Your profile next to the accident data</h2>")
+    H.append("<h2>5. Your profile next to the accident data</h2>")
     H.append(f"<p>Outside normal operation (startup, shutdown, maintenance, hot work, cleaning, commissioning, upsets): "
              f"<b>{pct(nr_site, n)}</b> of your reports vs <b>{pct(nr_comp, len(comp))}</b> of the accidents.</p>")
     H.append("<h3>Accident pattern (scenario)</h3>")
@@ -1075,7 +1231,7 @@ def cmd_report(a):
                 H.append(f"<tr><td>{esc(k.replace('_', ' '))}: {esc(v)}</td><td class=n>{c}</td><td class=n>{pct(base.get(v, 0), nb)}</td></tr>")
         H.append("</table>")
 
-    H.append("<h2>5. Classification summary</h2><table><tr><th>Process safety tier (API RP 754 / IOGP 456)</th><th>Reports</th></tr>")
+    H.append("<h2>6. Classification summary</h2><table><tr><th>Process safety tier (API RP 754 / IOGP 456)</th><th>Reports</th></tr>")
     for k in vocab["site_only"]["pse_tier"]:
         if tier.get(k):
             H.append(f"<tr><td>{esc(k)}</td><td class=n>{tier[k]}</td></tr>")
@@ -1084,7 +1240,7 @@ def cmd_report(a):
         H.append(f"<tr><td>{esc(k)}</td><td class=n>{v}</td></tr>")
     H.append("</table>")
 
-    H.append("<h2>6. Data quality</h2><div class=box>")
+    H.append("<h2>7. Data quality</h2><div class=box>")
     H.append(f"<p>Tag confidence: high {conf.get('high', 0)}, medium {conf.get('medium', 0)}, low {conf.get('low', 0)}. "
              f"Reports that fit none of the 15 accident patterns ('Other or unclear', e.g. occupational events or vague texts): {sc_site.get('Other or unclear', 0)}.</p>")
     ir = os.path.join(os.path.dirname(a.records), "ingest_report.json")
@@ -1113,7 +1269,7 @@ def cmd_report(a):
     on_watch = {w["t"]["id"] for w in watch}
     cols = ["id", "date", "asset", "area", "summary", "record_type", "pse_tier", "loss_of_containment", "potential_severity",
             "phase", "scenario", "equipment", "hazards", "potential_events", "causes"] + DETAIL_KEYS + \
-           ["keywords", "repeat_mentioned", "confidence", "watchlist", "pattern_with_deaths", "top_precedents", "evidence", "site_code", "notes", "source"]
+           ["keywords", "stopped_by", "stopped_by_design", "barriers", "repeat_mentioned", "confidence", "watchlist", "pattern_with_deaths", "top_precedents", "evidence", "site_code", "notes", "source"]
     with open(os.path.join(a.out, "tagged-reports.csv"), "w", encoding="utf-8-sig", newline="") as f:
         wr = csv.writer(f)
         wr.writerow(cols)
@@ -1124,7 +1280,9 @@ def cmd_report(a):
                    t["record_type"], t["pse_tier"], t["loss_of_containment"], t.get("potential_severity", ""), t["phase"], t["scenario"],
                    "; ".join(t["equipment"]), "; ".join(t.get("hazards", [])), "; ".join(t.get("potential_events", [])), "; ".join(t.get("causes", []))]
             row += ["; ".join(d[k]) if isinstance(d.get(k), list) else d.get(k, "") for k in DETAIL_KEYS]
-            row += ["; ".join(t.get("keywords", [])), t.get("repeat_mentioned", False), t["confidence"],
+            row += ["; ".join(t.get("keywords", [])), t.get("stopped_by", ""), t.get("stopped_by_design", ""),
+                    "; ".join(f"{b.get('barrier')}: {b.get('status')}" for b in t.get("barriers") or []),
+                    t.get("repeat_mentioned", False), t["confidence"],
                     "yes" if t["id"] in on_watch or t in unmatched or t["pse_tier"].startswith("Tier 1/2") else "",
                     f"{w['bp']['pattern']}: deaths in {w['bp']['with_deaths']} of {w['bp']['n']} accidents" if w else "",
                     " | ".join(f"{p['id']} {p['url']}" for p in w["prec"]) if w else "",
@@ -1142,6 +1300,8 @@ def cmd_report(a):
                "other_matched": [w["t"]["id"] for w in other_matched],
                "watchlist_top": [{"id": w["t"]["id"], "pattern": w["bp"]["pattern"], "deaths_share": f"{w['bp']['with_deaths']} of {w['bp']['n']}",
                                   "precedents": [p["id"] for p in w["prec"]]} for w in watch[:10]],
+               "stopped_by_chance": [t["id"] for t in tags if stopped_by_chance(t)],
+               "barriers_not_held": dict(Counter(b["barrier"] for t in tags for b in not_held(t)).most_common()),
                "repeat_assets": {k: [x["id"] for x in v] for k, v in repeats}, "confidence": dict(conf),
                "validator_warnings": warns}
     json.dump(summary, open(os.path.join(a.out, "summary.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
@@ -1150,203 +1310,179 @@ def cmd_report(a):
           f"possible Tier 1/2 {len(tier12)}, repeat assets {len(repeats)}. Details in summary.json.")
 
 
-# ----------------------------------------------------------------------------- briefing
-# "k of n" in the languages a briefing may be written in (en, es/fr/pt "de/sur", de "von", it "su/di", nl "van")
-KOFN = re.compile(r"\b(\d+)\s+(?:of|de|sur|von|su|di|van)\s+(\d+)\b", re.I)
-PCT = re.compile(r"\d+(?:[.,]\d+)?(?:\s*-\s*\d+(?:[.,]\d+)?)?\s*%")
+# ----------------------------------------------------------------------------- backtest
+def cmd_backtest(a):
+    """Blind backtest on earlier warnings documented by the CSB.
 
-LABELS = {
-    "en": {"title": "Pre-job briefing", "job": "Job", "meta": "Site / date / by", "cls": "Classified as", "data": "What the data says",
-           "source": "source", "checks": "Before you start: checks", "why": "Why", "gp": "Also standard good practice (not drawn from the accident data)",
-           "stop": "Stop the job if", "before": "It happened before", "relevance": "Relevance", "killed": "killed", "nodeath": "no deaths reported",
-           "old": "older/other eMARS record", "lesson": "Lesson from the investigation", "limits": "Limits of this briefing",
-           "case": "Case", "what": "What happened", "matters": "Why it matters here", "signoff": "Sign-off", "name": "Name", "role": "Role", "sig": "Signature",
-           "note_en": ""},
-    "es": {"title": "Charla previa al trabajo", "job": "Trabajo", "meta": "Planta / fecha / autor", "cls": "Clasificado como", "data": "Lo que dicen los datos",
-           "source": "fuente", "checks": "Antes de empezar: comprobaciones", "why": "Por qué", "gp": "Otras buenas prácticas habituales (no proceden de los datos de accidentes)",
-           "stop": "Parar el trabajo si", "before": "Ya pasó antes", "relevance": "Relevancia", "killed": "muertos", "nodeath": "sin muertos registrados",
-           "old": "registro eMARS antiguo/otro", "lesson": "Lección de la investigación", "limits": "Límites de esta charla",
-           "case": "Caso", "what": "Qué pasó", "matters": "Por qué importa aquí", "signoff": "Firmas", "name": "Nombre", "role": "Función", "sig": "Firma",
-           "note_en": "Los títulos y resúmenes de los casos se citan en inglés, tal como están en los datos."},
-    "fr": {"title": "Briefing avant travaux", "job": "Travail", "meta": "Site / date / auteur", "cls": "Classé comme", "data": "Ce que disent les données",
-           "source": "source", "checks": "Avant de commencer : vérifications", "why": "Pourquoi", "gp": "Autres bonnes pratiques courantes (hors données d'accidents)",
-           "stop": "Arrêter le travail si", "before": "C'est déjà arrivé", "relevance": "Pertinence", "killed": "morts", "nodeath": "aucun mort signalé",
-           "old": "ancien/autre dossier eMARS", "lesson": "Leçon de l'enquête", "limits": "Limites de ce briefing",
-           "case": "Cas", "what": "Ce qui s'est passé", "matters": "Pourquoi c'est important ici", "signoff": "Signatures", "name": "Nom", "role": "Fonction", "sig": "Signature",
-           "note_en": "Les titres et résumés des cas sont cités en anglais, tels qu'ils figurent dans les données."},
-    "pt": {"title": "Conversa de segurança antes do trabalho", "job": "Trabalho", "meta": "Local / data / autor", "cls": "Classificado como", "data": "O que dizem os dados",
-           "source": "fonte", "checks": "Antes de começar: verificações", "why": "Porquê", "gp": "Outras boas práticas habituais (não vêm dos dados de acidentes)",
-           "stop": "Parar o trabalho se", "before": "Já aconteceu antes", "relevance": "Relevância", "killed": "mortos", "nodeath": "sem mortes registadas",
-           "old": "registo eMARS antigo/outro", "lesson": "Lição da investigação", "limits": "Limites desta conversa",
-           "case": "Caso", "what": "O que aconteceu", "matters": "Porque importa aqui", "signoff": "Assinaturas", "name": "Nome", "role": "Função", "sig": "Assinatura",
-           "note_en": "Os títulos e resumos dos casos são citados em inglês, tal como estão nos dados."},
-    "de": {"title": "Arbeitsvorbesprechung", "job": "Arbeit", "meta": "Standort / Datum / von", "cls": "Eingestuft als", "data": "Was die Daten zeigen",
-           "source": "Quelle", "checks": "Vor Arbeitsbeginn: Prüfungen", "why": "Warum", "gp": "Weitere übliche gute Praxis (nicht aus den Unfalldaten)",
-           "stop": "Arbeit stoppen, wenn", "before": "Das ist schon passiert", "relevance": "Bezug", "killed": "Tote", "nodeath": "keine Toten gemeldet",
-           "old": "älterer/anderer eMARS-Eintrag", "lesson": "Lehre aus der Untersuchung", "limits": "Grenzen dieser Besprechung",
-           "case": "Fall", "what": "Was geschah", "matters": "Warum es hier wichtig ist", "signoff": "Unterschriften", "name": "Name", "role": "Funktion", "sig": "Unterschrift",
-           "note_en": "Titel und Zusammenfassungen der Fälle werden auf Englisch zitiert, wie sie in den Daten stehen."},
-}
-
-
-def allowed_pairs(rows, queries):
-    """Every 'k of n' pair that the given profile queries produce. Statistics in a briefing must be one of these."""
-    pairs = set()
-    for q in queries:
-        prof = profile(rows, q.get("scenario"), q.get("phase"), q.get("equipment"))
-        txt = json.dumps(prof, ensure_ascii=False)
-        pairs |= {(int(k), int(n)) for k, n in KOFN.findall(txt)}
-        for reg in ("Europe", "USA"):
-            pairs.add((prof[reg]["with_deaths_k"], prof[reg]["n"]))
-    pairs |= {(41, 122), (56, 645)}  # earlier-warning headline figures (verified by selfcheck)
-    return pairs
-
-
-def cmd_briefing(a):
+    Inputs: records (the warning texts, written as near-miss reports), tags (made blind, without knowing the accident),
+    key (warning id -> accident id, with the CSB quote it came from) and final (barriers that failed in each accident,
+    tagged from the CSB report). Measures whether the tool would have flagged each warning, whether it pointed to the
+    accident type that followed, and whether the barrier that failed in the warning failed again in the accident.
+    A permutation test (warnings re-paired with random other accidents) gives the agreement expected by chance."""
+    import random
+    vocab = load_vocab()
     rows = load_accidents()
     by_id = {r["id"]: r for r in rows}
-    vocab = load_vocab()
-    b = json.load(open(a.brief, encoding="utf-8-sig"))
-    errs = []
-    queries = b.get("profiles") or []
-    if not queries:
-        errs.append("'profiles' is missing: list the profile queries you used, e.g. [{\"scenario\": \"...\", \"phase\": null, \"equipment\": null}]")
-    for q in queries:
-        if q.get("scenario") and q["scenario"] not in vocab["scenario"]:
-            errs.append(f"profile scenario {q['scenario']!r} is not allowed")
-    pairs = allowed_pairs(rows, queries) if queries else set()
-
-    def check_numbers(where, text, case_ids=None):
-        for tok in PCT.findall(str(text)):
-            ok = False
-            if case_ids:  # a figure quoted from a cited case (e.g. "8-10%" oxygen) is fine
-                blob = " ".join((by_id[c]["what_happened"] or "") + " " + (by_id[c]["lesson"] or "") + " " + by_id[c]["title"]
-                                for c in case_ids if c in by_id).replace(" ", "")
-                ok = tok.replace(" ", "") in blob
-            if not ok:
-                errs.append(f"{where}: '{tok}' - write data figures as 'k of n' so they can be checked "
-                            f"(a percentage is only allowed when quoted from a cited case): {str(text)[:70]!r}")
-        for k, n in KOFN.findall(str(text)):
-            if (int(k), int(n)) not in pairs:
-                errs.append(f"{where}: '{k} of {n}' is not in the output of the listed profile queries")
-
-    check_numbers("headline", b.get("headline", ""))
-    for p in b.get("precedents", []):
-        if p.get("id") not in by_id:
-            errs.append(f"precedent {p.get('id')} is not in the data")
-    for i, c in enumerate(b.get("checks", []), 1):
-        for cid in c.get("cases", []):
-            if cid not in by_id:
-                errs.append(f"check {i} cites {cid}, which is not in the data")
-        if not c.get("cases") and not c.get("stat"):
-            errs.append(f"check {i} '{c.get('check', '')[:50]}' cites no case and no statistic")
-        check_numbers(f"check {i} why", c.get("why", ""), c.get("cases", []))
-        check_numbers(f"check {i} stat", c.get("stat", ""))
-    for p in b.get("precedents", []):
-        check_numbers(f"precedent {p.get('id')} why_relevant", p.get("why_relevant", ""), [p.get("id")])
-    for k, n in KOFN.findall(str(b.get("limits", ""))):
-        if (int(k), int(n)) not in pairs:
-            errs.append(f"limits: '{k} of {n}' is not in the output of the listed profile queries")
-    lang = (b.get("language") or "en").lower()[:2]
-    if lang not in LABELS:
-        errs.append(f"language {lang!r} has no labels; use one of {sorted(LABELS)} (write the content in the user's language anyway)")
-        lang = "en"
-    L = LABELS[lang]
-    for s in b.get("stats", []):
-        if not s.get("source"):
-            errs.append(f"statistic '{s.get('text', '')[:50]}' has no source line")
-        check_numbers("stats", s.get("text", ""))
+    comp = comparison_set(rows)
+    records = load_jsonl(a.records)
+    tags = {t["id"]: t for t in load_jsonl(a.tags)}
+    key = {k["id"]: k for k in load_jsonl(a.key)}
+    # "Follow-up of earlier warnings" is left out of the barrier comparison: every accident in this set had earlier
+    # warnings by selection, so matching on it would be circular.
+    CIRC = "Follow-up of earlier warnings"
+    final = {f["accident_id"]: {b["barrier"] for b in f.get("barriers_failed", []) if b["barrier"] != CIRC} for f in load_jsonl(a.final)}
+    errs, warns = validate_tags(list(tags.values()), records, vocab)
     if errs:
-        for e in errs:
+        for e in errs[:20]:
             print("ERROR", e)
-        sys.exit("Briefing not rendered: every precedent, check and number must trace to the data.")
+        sys.exit("Backtest tags are not valid.")
+    allb = set(all_barriers(vocab))
+    for acc, bs in final.items():
+        bad = bs - allb
+        if bad:
+            sys.exit(f"final barriers for {acc} not in vocabulary: {bad}")
+
+    def pattern_share(t, exclude):
+        """Highest share of deaths among patterns matching this warning (n >= MIN_N), excluding the accident it preceded."""
+        pool = [r for r in comp if r["id"] != exclude and r["scenario"] == t["scenario"]]
+        cands = [pool] + [[r for r in pool if e in r["equipment"]] for e in t["equipment"]]
+        best = 0.0
+        for sel in cands:
+            if len(sel) >= MIN_N:
+                best = max(best, sum(1 for r in sel if (r["deaths"] or 0) > 0) / len(sel))
+        return best
+
+    def high_pot(t):
+        return t["pse_tier"].startswith("Tier 1/2") or t.get("potential_severity", "").startswith(("Catastrophic", "Major"))
+
+    cases = []
+    for wid, k in key.items():
+        t = tags.get(wid)
+        acc = by_id.get(k["accident_id"])
+        if not t or not acc:
+            continue
+        nh = {b["barrier"] for b in not_held(t)} - {CIRC}
+        share = pattern_share(t, acc["id"]) if t["scenario"] != "Other or unclear" else 0.0
+        flagged = high_pot(t) or stopped_by_chance(t) or share >= 0.25
+        fb = final.get(acc["id"], set())
+        cases.append({"warning": wid, "accident": acc["id"], "accident_title": acc["title"], "year": acc["year"], "deaths": acc["deaths"],
+                      "url": acc["source_url"], "warning_summary": t.get("summary", ""), "csb_quote": k.get("csb_quote", ""),
+                      "warning_scenario": t["scenario"], "accident_scenario": acc["scenario"],
+                      "scenario_match": t["scenario"] == acc["scenario"], "flagged": flagged,
+                      "why_flagged": "; ".join(x for x, c in [("possible Tier 1/2", t["pse_tier"].startswith("Tier 1/2")),
+                                                              ("major/catastrophic potential", t.get("potential_severity", "").startswith(("Catastrophic", "Major"))),
+                                                              ("stopped by chance", stopped_by_chance(t)),
+                                                              (f"pattern deadly in {round(100 * share)}% of accidents", share >= 0.25)] if c),
+                      "warning_barriers_not_held": sorted(nh), "accident_barriers_failed": sorted(fb),
+                      "same_barrier": sorted(nh & fb), "barrier_match": bool(nh & fb),
+                      "stopped_by_chance": stopped_by_chance(t), "derived_barriers": sorted(accident_barriers(acc) - {CIRC})})
+    if not cases:
+        sys.exit("No warning could be paired with its accident.")
+    n = len(cases)
+    accs = sorted({c["accident"] for c in cases})
+
+    # permutation baseline: pair each warning with a random accident from the set (excluding its own)
+    rnd = random.Random(42)
+    scen_of = {c["accident"]: c["accident_scenario"] for c in cases}
+    obs_s = sum(c["scenario_match"] for c in cases)
+    obs_b = sum(c["barrier_match"] for c in cases)
+    perm_s, perm_b = [], []
+    for _ in range(a.permutations):
+        ss = bb = 0
+        for c in cases:
+            other = rnd.choice([x for x in accs if x != c["accident"]] or accs)
+            ss += c["warning_scenario"] == scen_of[other]
+            bb += bool(set(c["warning_barriers_not_held"]) & final.get(other, set()))
+        perm_s.append(ss)
+        perm_b.append(bb)
+    # accident-level: how many accidents have at least one warning sharing a failed barrier, observed vs by chance
+    by_acc = defaultdict(list)
+    for c in cases:
+        by_acc[c["accident"]].append(set(c["warning_barriers_not_held"]))
+    obs_a = sum(1 for acc_, ws in by_acc.items() if any(w & final.get(acc_, set()) for w in ws))
+    perm_a = []
+    for _ in range(a.permutations):
+        shuffled = accs[:]
+        rnd.shuffle(shuffled)
+        perm_a.append(sum(1 for acc_, other in zip(accs, shuffled) if any(w & final.get(other, set()) for w in by_acc[acc_])))
+    p_a = (1 + sum(1 for x in perm_a if x >= obs_a)) / (1 + len(perm_a))
+    p_s = (1 + sum(1 for x in perm_s if x >= obs_s)) / (1 + len(perm_s))
+    p_b = (1 + sum(1 for x in perm_b if x >= obs_b)) / (1 + len(perm_b))
+
+    # how well do the coarse derived barriers (from tags) agree with barriers read from the full CSB reports?
+    tp = sum(len(set(c["derived_barriers"]) & set(c["accident_barriers_failed"])) for c in {c["accident"]: c for c in cases}.values())
+    nd = sum(len(c["derived_barriers"]) for c in {c["accident"]: c for c in cases}.values())
+    nr = sum(len(c["accident_barriers_failed"]) for c in {c["accident"]: c for c in cases}.values())
+
+    res = {"warnings": n, "accidents": len(accs), "deaths_in_these_accidents": sum((by_id[x]["deaths"] or 0) for x in accs),
+           "flagged": f"{sum(c['flagged'] for c in cases)} of {n}",
+           "accidents_with_at_least_one_flagged_warning": f"{len({c['accident'] for c in cases if c['flagged']})} of {len(accs)}",
+           "stopped_by_chance": f"{sum(c['stopped_by_chance'] for c in cases)} of {n}",
+           "scenario_match": f"{obs_s} of {n}", "scenario_match_by_chance_mean": round(sum(perm_s) / len(perm_s), 1), "scenario_p_value": round(p_s, 4),
+           "barrier_match": f"{obs_b} of {n}", "barrier_match_by_chance_mean": round(sum(perm_b) / len(perm_b), 1), "barrier_p_value": round(p_b, 4),
+           "accidents_where_a_warning_showed_the_barrier_that_later_failed": f"{obs_a} of {len(accs)}",
+           "accidents_barrier_match_by_chance_mean": round(sum(perm_a) / len(perm_a), 1), "accidents_barrier_p_value": round(p_a, 4),
+           "same_barrier_counts": dict(Counter(b for c in cases for b in c["same_barrier"]).most_common()),
+           "derived_vs_report_barriers": {"derived": nd, "from_reports": nr, "agree": tp,
+                                          "precision": f"{tp} of {nd}", "recall": f"{tp} of {nr}"},
+           "permutations": a.permutations, "validator_warnings": len(warns)}
     os.makedirs(a.out, exist_ok=True)
-    prec = [(p, case_facts(by_id[p["id"]])) for p in b.get("precedents", [])]
+    json.dump({"results": res, "cases": cases}, open(os.path.join(a.out, "backtest.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    with open(os.path.join(a.out, "backtest-cases.csv"), "w", encoding="utf-8-sig", newline="") as f:
+        wr = csv.writer(f)
+        cols = ["warning", "accident", "accident_title", "year", "deaths", "warning_summary", "csb_quote", "flagged", "why_flagged",
+                "warning_scenario", "accident_scenario", "scenario_match", "warning_barriers_not_held", "accident_barriers_failed", "same_barrier", "url"]
+        wr.writerow(cols)
+        for c in cases:
+            wr.writerow(["; ".join(c[k]) if isinstance(c[k], list) else c[k] for k in cols])
 
-    def summary_of(f):
-        return f["what_happened"] or (L["lesson"] + ": " + f["lesson"])
-
-    def cite_txt(c):
-        links = ", ".join(f"[{x}]({by_id[x]['source_url']})" for x in c.get("cases", []))
-        return "; ".join(x for x in [links, c.get("stat", "")] if x)
-
-    tg = b.get("tags", {})
-    cls = " · ".join(x for x in [tg.get("scenario", ""), tg.get("phase", ""), ", ".join(tg.get("equipment", [])),
-                                 ", ".join(tg.get("hazards", []))] if x)
-    meta = " · ".join(x for x in [b.get("site", ""), b.get("date", ""), b.get("prepared_by", "")] if x)
-    foot = ("Generated with process-safety-lessons. Precedent facts are copied from the data set (AI-written summaries of the "
-            "original reports, checked as described in the data notes), not written for this briefing; every 'k of n' figure was "
-            f"recomputed from the data by script. Source: {DATA_LABEL}. Older eMARS records outside the statistics set are marked. "
-            "This briefing supports, and does not replace, the permit-to-work, JSA/JHA and the site's own procedures. "
-            "Data: eMARS (© European Union) and U.S. CSB.")
-
-    # markdown --------------------------------------------------------------
-    M = [f"# {L['title']}: {b.get('job_title', '')}", "", f"**{L['job']}:** {b.get('job', '')}  "]
-    if meta:
-        M.append(f"**{L['meta']}:** {meta}  ")
-    M += [f"**{L['cls']}:** {cls}", "", f"> {b.get('headline', '')}", ""]
-    if b.get("stats"):
-        M.append(f"## {L['data']}")
-        M += [f"- {s['text']} *({L['source']}: {s['source']})*" for s in b["stats"]]
-        M.append("")
-    M.append(f"## {L['checks']}")
-    for i, c in enumerate(b.get("checks", []), 1):
-        M.append(f"{i}. [ ] **{c['check']}**  \n   {L['why']}: {c.get('why', '')} *[{cite_txt(c)}]*")
-    M.append("")
-    if b.get("good_practice"):
-        M.append(f"## {L['gp']}")
-        M += [f"- [ ] {g}" for g in b["good_practice"]]
-        M.append("")
-    if b.get("stop_conditions"):
-        M.append(f"## {L['stop']}")
-        M += [f"- {s}" for s in b["stop_conditions"]]
-        M.append("")
-    M.append(f"## {L['before']}")
-    for p, f in prec:
-        d = f"{f['deaths']} {L['killed']}" if f["deaths"] else L["nodeath"]
-        old = "" if f["in_comparison_set"] else f", {L['old']}"
-        M.append(f"- **[{f['id']}]({f['url']}) {f['title']}** ({f['source']}, {f['region']}, {f['year']}, {d}{old})  \n  {summary_of(f)}  \n  *{L['relevance']}:* {p.get('why_relevant', '')}")
-    M.append("")
-    if b.get("limits"):
-        M += [f"## {L['limits']}", b["limits"] + (" " + L["note_en"] if L["note_en"] else ""), ""]
-    M.append(f"*{foot}*")
-    with open(os.path.join(a.out, "briefing.md"), "w", encoding="utf-8") as f:
-        f.write("\n".join(M))
-
-    # printable HTML -------------------------------------------------------
-    H = [f"<!doctype html><html><head><meta charset='utf-8'><title>{esc(L['title'])} - {esc(b.get('job_title', ''))}</title><style>{CSS}"
-         "body{max-width:800px}.chk td:first-child{width:28px;font-size:18px}@page{size:A4;margin:14mm}</style></head><body>"]
-    H.append(f"<h1>{esc(L['title'])}: {esc(b.get('job_title', ''))}</h1><p class=sub>{esc(b.get('job', ''))}<br>{esc(meta)}</p>")
-    H.append("<p>" + "".join(f"<span class=tag>{esc(x)}</span>" for x in [tg.get("scenario", ""), tg.get("phase", "")] + tg.get("equipment", []) + tg.get("hazards", []) if x) + "</p>")
-    H.append(f"<div class='box crit'><b>{esc(b.get('headline', ''))}</b></div>")
-    if b.get("stats"):
-        H.append(f"<h2>{esc(L['data'])}</h2><ul>" + "".join(f"<li>{esc(s['text'])} <span class=small>({esc(L['source'])}: {esc(s['source'])})</span></li>" for s in b["stats"]) + "</ul>")
-    H.append(f"<h2>{esc(L['checks'])}</h2><table class=chk>")
-    for c in b.get("checks", []):
-        cites = [f"<a href='{esc(by_id[x]['source_url'])}'>{esc(x)}</a>" for x in c.get("cases", [])]
-        if c.get("stat"):
-            cites.append(esc(c["stat"]))
-        H.append(f"<tr><td>&#9744;</td><td><b>{esc(c['check'])}</b><br><span class=small>{esc(L['why'])}: {esc(c.get('why', ''))} [{'; '.join(cites)}]</span></td></tr>")
+    # page ---------------------------------------------------------------------------------------
+    H = [f"<!doctype html><html><head><meta charset='utf-8'><title>Backtest on CSB earlier warnings</title><style>{CSS}</style></head><body>"]
+    H.append("<h1>Would it have flagged the warnings?</h1>")
+    H.append(f"<p class=sub>Blind backtest on earlier warnings documented in {len(accs)} U.S. Chemical Safety Board investigations "
+             f"({res['deaths_in_these_accidents']} deaths). Generated {dt.date.today().isoformat()} with process-safety-lessons.</p>")
+    H.append("<div class='box warn'><b>Method.</b> The CSB found earlier warnings nobody acted on in 41 of 122 investigations. Each warning described in the "
+             "full CSB final report was rewritten as a near-miss report of the time, without any mention of the later accident, and backed by a quote from the "
+             "report. A separate tagger, who never saw the accident, tagged each warning with the same rules the skill uses on site reports. The accident "
+             "itself was excluded from every statistic used to judge its own warning. The barriers that failed in each accident were tagged separately from the "
+             "CSB report. A permutation test (each warning re-paired at random with another accident in the set, "
+             f"{a.permutations:,} times) shows how much agreement chance alone would give. 'Follow-up of earlier warnings' is left out of the barrier comparison, "
+             "because every accident in the set had earlier warnings by selection.</div>")
+    H.append("<div class=box>"
+             f"<span class=kpi><b>{res['flagged']}</b>warnings put on the watchlist</span>"
+             f"<span class=kpi><b>{res['accidents_where_a_warning_showed_the_barrier_that_later_failed']}</b>accidents where a warning already showed a barrier that later failed (chance: {res['accidents_barrier_match_by_chance_mean']})</span>"
+             f"<span class=kpi><b>{res['barrier_match']}</b>warnings showing a barrier that failed again in the accident (chance: {res['barrier_match_by_chance_mean']})</span>"
+             f"<span class=kpi><b>{res['scenario_match']}</b>warnings pointing to the accident type that followed (chance: {res['scenario_match_by_chance_mean']})</span>"
+             "</div>")
+    H.append("<h2>What the numbers mean</h2><ul>"
+             f"<li><b>Flagged:</b> the warning met the watchlist rule (possible Tier 1/2, major or catastrophic potential, stopped by chance, or a pattern in which someone died in at least 25% of accidents). "
+             "This measures sensitivity only: without a full site log of ordinary near misses, it cannot say how many false alarms the rule raises.</li>"
+             f"<li><b>Same barrier:</b> a barrier that failed, was missing or was bypassed in the warning was among the barriers that failed in the accident. "
+             f"Observed {res['barrier_match']} vs {res['barrier_match_by_chance_mean']} expected by chance (one-sided p = {res['barrier_p_value']}).</li>"
+             f"<li><b>Per accident:</b> {res['accidents_where_a_warning_showed_the_barrier_that_later_failed']} accidents had at least one warning showing a barrier that later failed, "
+             f"against {res['accidents_barrier_match_by_chance_mean']} expected by chance (p = {res['accidents_barrier_p_value']}). The margin is small because a few barriers "
+             "(hazard identification, procedures, inspection) fail in most accidents. The per-warning comparison above is the more informative one.</li>"
+             f"<li><b>Same accident type:</b> the warning's scenario equals the accident's. Observed {res['scenario_match']} vs {res['scenario_match_by_chance_mean']} by chance (p = {res['scenario_p_value']}).</li>"
+             f"<li><b>Derived barriers check:</b> the skill derives the barriers that failed in all 767 accidents from their root-cause tags. Against barriers read from the full CSB reports, "
+             f"{res['derived_vs_report_barriers']['precision']} derived barriers were confirmed and they cover {res['derived_vs_report_barriers']['recall']} of the report barriers. "
+             "The derived counts are therefore minimums.</li></ul>")
+    if res["same_barrier_counts"]:
+        H.append("<h2>The barriers that failed twice</h2><table><tr><th>Barrier</th><th>Warnings where it failed and then failed again in the accident</th></tr>")
+        for b, c in res["same_barrier_counts"].items():
+            H.append(f"<tr><td>{esc(b)}</td><td class=n>{c}</td></tr>")
+        H.append("</table>")
+    H.append("<h2>Every case</h2><table><tr><th>Accident</th><th>The warning (as tagged blind)</th><th>Flagged?</th><th>Barrier that failed twice</th></tr>")
+    for c in sorted(cases, key=lambda c: (c["accident"], c["warning"])):
+        H.append(f"<tr><td><a href='{esc(c['url'])}'>{esc(c['accident_title'])}</a><br><span class=small>{esc(c['year'])} · {esc(c['deaths'])} dead</span></td>"
+                 f"<td>{esc(c['warning_summary'])}<br><span class=small>CSB: <q>{esc(c['csb_quote'][:220])}</q></span></td>"
+                 f"<td>{'yes' if c['flagged'] else 'no'}<br><span class=small>{esc(c['why_flagged'])}</span></td>"
+                 f"<td>{esc('; '.join(c['same_barrier']) or '-')}</td></tr>")
     H.append("</table>")
-    if b.get("good_practice"):
-        H.append(f"<h3>{esc(L['gp'])}</h3><table class=chk>"
-                 + "".join(f"<tr><td>&#9744;</td><td>{esc(g)}</td></tr>" for g in b["good_practice"]) + "</table>")
-    if b.get("stop_conditions"):
-        H.append(f"<h2>{esc(L['stop'])}</h2><ul>" + "".join(f"<li>{esc(s)}</li>" for s in b["stop_conditions"]) + "</ul>")
-    H.append(f"<h2>{esc(L['before'])}</h2><table><tr><th>{esc(L['case'])}</th><th>{esc(L['what'])}</th><th>{esc(L['matters'])}</th></tr>")
-    for p, f in prec:
-        d = f"{f['deaths']} {L['killed']}" if f["deaths"] else L["nodeath"]
-        old = "" if f["in_comparison_set"] else f"<br>{esc(L['old'])}"
-        H.append(f"<tr><td><a href='{esc(f['url'])}'>{esc(f['id'])}</a><br><span class=small>{esc(f['source'])} {esc(f['year'])}<br>{esc(d)}{old}</span></td>"
-                 f"<td><b>{esc(f['title'])}</b><br><span class=small>{esc(summary_of(f))}</span></td><td class=small>{esc(p.get('why_relevant', ''))}</td></tr>")
-    H.append("</table>")
-    if b.get("limits"):
-        H.append(f"<h2>{esc(L['limits'])}</h2><p class=small>{esc(b['limits'] + (' ' + L['note_en'] if L['note_en'] else ''))}</p>")
-    H.append(f"<h2>{esc(L['signoff'])}</h2><table><tr><th>{esc(L['name'])}</th><th>{esc(L['role'])}</th><th>{esc(L['sig'])}</th></tr>" + "<tr><td>&nbsp;</td><td></td><td></td></tr>" * 4 + "</table>")
-    H.append(f"<p class=small>{esc(foot)}</p></body></html>")
-    with open(os.path.join(a.out, "briefing.html"), "w", encoding="utf-8") as f:
-        f.write("\n".join(H))
-    print(f"Wrote {os.path.join(a.out, 'briefing.md')} and briefing.html (all numbers and case IDs verified against the data)")
+    H.append("<h2>Limits</h2><div class='box small'><p>The warnings are the ones the CSB chose to document after the fact, so they are the clearest precursors, not a random sample of near misses. "
+             "The rewritten warnings and both sets of tags were made by AI agents; the tagger was blind to the accident but used the same model family. "
+             "Agreement with independent human experts has not been measured yet. Small numbers: read the counts, not percentages.</p></div></body></html>")
+    open(os.path.join(a.out, "backtest.html"), "w", encoding="utf-8").write("\n".join(H))
+    print(json.dumps(res, indent=1, ensure_ascii=False))
 
 
 # ----------------------------------------------------------------------------- main
@@ -1372,7 +1508,9 @@ def main():
         if name == "match":
             s.add_argument("--hazards"); s.add_argument("--keywords"); s.add_argument("--detail", action="append"); s.add_argument("--top", type=int, default=8)
         s.set_defaults(func=fn)
-    s = sp.add_parser("briefing"); s.add_argument("brief"); s.add_argument("--out", required=True); s.set_defaults(func=cmd_briefing)
+    s = sp.add_parser("backtest"); s.add_argument("--records", required=True); s.add_argument("--tags", required=True)
+    s.add_argument("--key", required=True); s.add_argument("--final", required=True); s.add_argument("--out", required=True)
+    s.add_argument("--permutations", type=int, default=10000); s.set_defaults(func=cmd_backtest)
     a = p.parse_args()
     a.func(a)
 
