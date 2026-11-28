@@ -34,7 +34,8 @@ They can be in any language. For each report, Claude:
 4. **Finds earlier warnings in waiting:** repeat reports on the same equipment.
 
 The output is an HTML report (verify first → watchlist → barrier analysis → repeats → profile) and a CSV you can load
-back into your system. See [`examples/demo.html`](examples/demo.html) for a full run on fictional reports.
+back into your system. See [`examples/input-output.html`](examples/input-output.html) for reports side by side with what the
+skill wrote, and [`examples/demo.html`](examples/demo.html) for a full run.
 
 ## Does it work? A blind backtest on real warnings
 The U.S. Chemical Safety Board found earlier warnings nobody acted on in 41 of its 122 investigations. We took the

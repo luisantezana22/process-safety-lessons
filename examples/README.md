@@ -9,3 +9,5 @@ and `tagged-reports.csv`. The precedents cited are real accidents from the bundl
 linked to their original reports.
 
 `demo.html` walks through the run from the user's message to Claude's answer, and shows the CSB backtest.
+
+`input-output.html` puts four reports side by side with what the skill wrote (rebuilt from the real files by `tools/make_input_output.py`).
